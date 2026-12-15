@@ -1,16 +1,20 @@
-# Relatório Final — INF01046 (UFRGS — 2026/2)
-## Reconhecimento Automático do Valor de Resistência e Faixa de Tolerância de Resistores
+# Relatório do Projeto Final — INF01046 (UFRGS — 2026/2)
+## Reconhecimento do valor de resistência e faixa de tolerância de resistores
 
-> **Nota para impressão:** Para entregar o relatório impresso e grampeado conforme exigido no enunciado, abra [relatorio_final.html](relatorio_final.html) no navegador e utilize **Imprimir → Salvar como PDF / Impressora (A4)**. O arquivo HTML contém capa formatada, todas as figuras embutidas e o código-fonte completo no Apêndice A.
+**Autores:**
+- Arthur Rodrigues Padilha - 00590333
+- Bernardo Lansing - 00329928
+- Esthevan Ferretti da Silva - 00585310
+- Maria Eduarda Louzada - 00342724
 
-## 1. Resumo dos Resultados Experimentais (n = 60 imagens)
+**Professor:** Jacob Scharcanski — Dezembro de 2026
 
-- **Acurácia Completa (Resistência + Tolerância):** 80.0%
-- **Acurácia de Contagem de Faixas:** 93.3%
-- **Acurácia na Classificação de Cores:** 94.2% (241 faixas avaliadas)
-- **Resistores de 4 Faixas (Bege):** 81.0% (42 imagens)
-- **Resistores de 5 Faixas (Azul):** 77.8% (18 imagens)
-- **Tempo Médio por Imagem:** 511.8 ms
+> **Versão pronta para impressão:** utilize [relatorio_final.pdf](relatorio_final.pdf) (gerado a partir de [relatorio_final.html](relatorio_final.html)) com capa oficial UFRGS, formatação acadêmica clássica, figuras e código-fonte completo.
+
+## 1. Resumo dos Resultados Experimentais
+
+- **Fotos Comerciais Reais (`data/commercial/`, 12 imagens):** **75,0%** completo (`9/12` exatas) | **100,0%** tolerância (`12/12`)
+- **Benchmark Sintético (`data/synthetic/`, 60 imagens):** **85,0%** em Ω | **85,0%** tolerância | **80,0%** completo | **94,2%** por cor (241 faixas) | **512 ms/imagem**
 
 | Cenário Experimental | Imagens | Contagem | Resistência | Tolerância | Completo | Tempo |
 |---|---:|---:|---:|---:|---:|---:|
@@ -22,22 +26,14 @@
 | Cenário adverso combinado (limite) | 10 | 80.0% | 60.0% | 80.0% | **60.0%** | 488 ms |
 
 
-## 2. Pipeline Implementado do Zero (`src/ip_core/` e `src/resistor/`)
-1. **Balanço de Branco (Gray World)** + **Filtro Bilateral** (`src/ip_core/color.py`, `src/ip_core/filters.py`)
-2. **Segmentação ΔE (CIE L*a*b*)** + **Limiarização de Otsu** (`src/ip_core/thresholding.py`)
-3. **Morfologia Matemática Binária** (Fill Holes, Abertura, Fechamento) + **Componentes Conexos (Union-Find)** (`src/ip_core/morphology.py`, `src/ip_core/geometry.py`)
-4. **Orientação Principal (Momentos Centrais / PCA)** + **Rotação com Interpolação Bilinear** (`src/ip_core/geometry.py`)
-5. **Remoção de Reflexo Especular (HSV)** + **Perfil Longitudinal 1D ΔE(x)** (`src/resistor/pipeline.py`)
-6. **Classificação Cromática (CIE Lab + HSV)** + **Decodificação IEC 60062 (4 e 5 faixas)** (`src/resistor/iec60062.py`)
-
-## 3. Como Executar na Apresentação Oral
+## 2. Como Executar
 ```bash
-# Interface web interativa em React.js (http://127.0.0.1:8000)
+# Interface web em React.js (http://127.0.0.1:8000)
 uv run python main.py
 
 # Reconhecimento via linha de comando com figura passo a passo
 uv run python main.py --image data/commercial/3.9k_5pct.jpg --save-fig results/demo.png
 
-# Reexecução completa do benchmark experimental
+# Reexecução completa dos benchmarks
 uv run python main.py --evaluate
 ```

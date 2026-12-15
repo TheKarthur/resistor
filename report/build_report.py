@@ -1,8 +1,8 @@
 """
-Gera o Relatório Final Completo do Projeto de INF01046 (UFRGS - 2026-2)
-em formato HTML estilizado para impressão em A4 (pronto para imprimir/PDF e grampear)
-e em Markdown, incorporando automaticamente as métricas reais da avaliação,
-todas as figuras geradas e o código-fonte completo desenvolvido do zero no Apêndice.
+Gera o Relatório Final do Projeto de INF01046 (UFRGS - 2026/2) no padrão acadêmico
+clássico (estilo LaTeX) do grupo, com capa oficial da UFRGS, fonte serifada,
+tabelas limpas com bordas finas, legendas centralizadas abaixo das figuras/tabelas,
+fundamentação matemática detalhada, análise crítica, referências e código-fonte completo.
 """
 
 import html
@@ -25,32 +25,6 @@ def build_report() -> None:
     ov = summary["overall"]
     by_cond = summary["by_condition"]
     by_bands = summary["by_num_bands"]
-
-    real_section_html = ""
-    if comm_summary is not None:
-        real_section_html = f"""
-<h2 class="page-break">4.2 Validação em Fotografias Comerciais Reais (Lojas / Catálogos)</h2>
-<p>
-  Além do benchmark sintético com perturbações controladas (60 imagens), o pipeline foi avaliado sobre um conjunto
-  complementar de <strong>{comm_summary['total_images']} fotografias comerciais reais</strong> obtidas de catálogos de
-  lojas de eletrônica (<code>data/commercial/</code>, abrangendo valores de 10 Ω a 10 MΩ com rotações a ±45°, selos de
-  potência, marcas d'água e diferentes cores de corpo).
-</p>
-<div class="kpi-grid">
-  <div class="kpi"><div class="val">{comm_summary['total_images']}</div><div class="lbl">Fotos Comerciais Reais</div></div>
-  <div class="kpi"><div class="val">{comm_summary['resistance_acc']:.1f}%</div><div class="lbl">Acurácia em Ω</div></div>
-  <div class="kpi"><div class="val">{comm_summary['tolerance_acc']:.1f}%</div><div class="lbl">Acurácia de Tolerância</div></div>
-  <div class="kpi"><div class="val">{comm_summary['full_acc']:.1f}%</div><div class="lbl">Acerto Completo</div></div>
-</div>
-<figure>
-  <img src="../results/examples/ex_commercial_4band.png" alt="Foto comercial real 3.9 kOhm" />
-  <figcaption>Figura 7 — Execução em fotografia comercial real (<code>3.9k_5pct.jpg</code> → 3,9 kΩ ±5%): remoção dos terminais metálicos, alinhamento PCA (+45,5°) e decodificação exata.</figcaption>
-</figure>
-<figure>
-  <img src="../results/examples/ex_commercial_5band.png" alt="Foto comercial real 3.3 MOhm" />
-  <figcaption>Figura 8 — Execução em fotografia comercial real com selo de potência (<code>3.3M_5pct.jpg</code> → 3,3 MΩ ±5%): segmentação imune ao selo e leitura invertida automaticamente resolvida.</figcaption>
-</figure>
-"""
 
     cond_labels = {
         "clean": "Iluminação neutra controlada",
@@ -77,22 +51,60 @@ def build_report() -> None:
             f"**{st['full_acc']:.1f}%** | {st['avg_ms']:.0f} ms |\n"
         )
 
+    comm_rows_html = ""
+    if comm_summary is not None:
+        comm_rows_html = f"""
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Conjunto Avaliado</th>
+        <th>Imagens</th>
+        <th>Acurácia em Ω</th>
+        <th>Acurácia da Tolerância</th>
+        <th>Acerto Completo</th>
+        <th>Tempo Médio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Fotografias comerciais reais (<code>data/commercial/</code>)</td>
+        <td>{comm_summary['total_images']}</td>
+        <td>{comm_summary['resistance_acc']:.1f}%</td>
+        <td>{comm_summary['tolerance_acc']:.1f}%</td>
+        <td><strong>{comm_summary['full_acc']:.1f}%</strong></td>
+        <td>{comm_summary['avg_ms']:.0f} ms</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="caption">Tabela 2: Métricas obtidas no conjunto de fotografias comerciais reais (10 Ω a 10 MΩ).</div>
+</div>
+<figure>
+  <img src="../results/examples/ex_commercial_4band.png" alt="Foto comercial real 3.9 kOhm" />
+  <figcaption>Figura 7: Execução em fotografia comercial real (<code>3.9k_5pct.jpg</code> → 3,9 kΩ ±5%): remoção dos terminais metálicos, alinhamento PCA (+45,5°) e decodificação exata.</figcaption>
+</figure>
+<figure>
+  <img src="../results/examples/ex_commercial_5band.png" alt="Foto comercial real 3.3 MOhm" />
+  <figcaption>Figura 8: Execução em fotografia comercial real com selo de potência (<code>3.3M_5pct.jpg</code> → 3,3 MΩ ±5%): segmentação imune ao selo e leitura invertida automaticamente resolvida.</figcaption>
+</figure>
+"""
+
     code_files = [
-        ("src/ip_core/color.py", "Conversão de espaços de cor (Grayscale, HSV, CIE L*a*b*), Gray World e ΔE"),
+        ("src/ip_core/color.py", "Conversão de espaços de cor (Grayscale, HSV, CIE L*a*b*), Gray World e distância ΔE"),
         ("src/ip_core/filters.py", "Convolução 2D, Filtro Gaussiano separável, Mediana, Filtro Bilateral e Sobel"),
         ("src/ip_core/thresholding.py", "Histograma e Limiarização Automática de Otsu"),
-        ("src/ip_core/morphology.py", "Morfologia Matemática Binária (Erosão, Dilatação, Abertura, Fechamento, Fill Holes)"),
-        ("src/ip_core/geometry.py", "Rotulagem de Componentes Conexos (Union-Find), PCA/Momentos e Rotação Bilinear"),
-        ("src/resistor/iec60062.py", "Tabela IEC 60062, Classificador Cromático e Resolução de Orientação"),
+        ("src/ip_core/morphology.py", "Morfologia Matemática Binária (Erosão, Dilatação, Abertura, Fechamento e Fill Holes)"),
+        ("src/ip_core/geometry.py", "Rotulagem de Componentes Conexos (Union-Find), Momentos Centrais/PCA e Rotação Bilinear"),
+        ("src/resistor/iec60062.py", "Tabela IEC 60062, Classificador Cromático Híbrido, Série E24 e 5ª Faixa Preta"),
         ("src/resistor/pipeline.py", "Pipeline Completo de Reconhecimento de Resistores"),
-        ("main.py", "Ponto de Entrada Unificado (CLI, Avaliação e GUI)"),
+        ("main.py", "Ponto de Entrada Unificado (API Web React, CLI, Avaliação e Documentos)"),
     ]
 
     appendix_html = ""
     for fpath, desc in code_files:
         src_text = html.escape(_read_code(fpath))
         appendix_html += f"""
-        <div class="code-block-section">
+        <div class="code-section">
           <h3>{fpath} — {desc}</h3>
           <pre><code>{src_text}</code></pre>
         </div>
@@ -102,483 +114,476 @@ def build_report() -> None:
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>Relatório Final — INF01046 — Reconhecimento de Resistores</title>
+  <title>Relatório do Projeto Final — INF01046 — Reconhecimento de Resistores</title>
   <style>
     @page {{
       size: A4;
-      margin: 20mm 18mm 20mm 18mm;
+      margin: 24mm 22mm 24mm 22mm;
     }}
     body {{
-      font-family: "Segoe UI", "Liberation Sans", Arial, sans-serif;
-      color: #1c2833;
+      font-family: Georgia, "Cambria", "Times New Roman", serif;
+      color: #111111;
       line-height: 1.55;
-      font-size: 10.5pt;
-      max-width: 900px;
+      font-size: 11pt;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 0 12px;
       background: #ffffff;
     }}
+
+    /* CAPA NO PADRÃO EXATO DO RELATÓRIO DA DISCIPLINA */
     .cover {{
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 245mm;
       text-align: center;
-      border: 2px solid #1b4f72;
-      padding: 55px 35px;
-      margin-bottom: 35px;
       page-break-after: always;
+      padding: 8mm 0 10mm 0;
+      box-sizing: border-box;
     }}
-    .cover .uni {{
-      font-size: 13pt;
-      font-weight: 700;
-      color: #1b4f72;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+    .cover-logo {{
+      margin-top: 4mm;
     }}
-    .cover .dept {{
-      font-size: 11pt;
-      color: #34495e;
-      margin-top: 4px;
+    .cover-logo img {{
+      width: 118px;
+      height: auto;
     }}
-    .cover .course {{
-      margin-top: 38px;
-      font-size: 12pt;
-      font-weight: 600;
-      color: #2c3e50;
+    .cover-center {{
+      width: 100%;
+      margin: auto 0;
     }}
-    .cover h1 {{
-      margin-top: 24px;
-      font-size: 21pt;
-      color: #154360;
+    .cover-rule {{
       border: none;
+      border-top: 1px solid #111111;
+      margin: 0;
+      width: 100%;
     }}
-    .cover .subtitle {{
+    .cover-title-block {{
+      padding: 18px 8px;
+    }}
+    .cover-discipline {{
       font-size: 12pt;
-      color: #566573;
-      margin-top: 10px;
+      margin-bottom: 14px;
     }}
-    .cover .meta {{
-      margin-top: 70px;
-      font-size: 10.5pt;
-      color: #2c3e50;
+    .cover-title {{
+      font-size: 20pt;
+      font-weight: 700;
+      margin: 0 0 14px 0;
+      color: #000000;
+    }}
+    .cover-subtitle {{
+      font-size: 11.5pt;
+      margin: 0;
+    }}
+    .cover-authors {{
+      margin-top: 22px;
+      font-size: 11.5pt;
+      line-height: 1.65;
+    }}
+    .cover-footer {{
+      font-size: 11.5pt;
       line-height: 1.9;
+      margin-bottom: 4mm;
     }}
-    h1, h2, h3 {{
-      color: #1b4f72;
+
+    /* CORPO DO TEXTO EM ESTILO LATEX CLÁSSICO */
+    h1 {{
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 22px 0 10px 0;
       page-break-after: avoid;
     }}
-    h1 {{
-      font-size: 15.5pt;
-      border-bottom: 2px solid #1b4f72;
-      padding-bottom: 4px;
-      margin-top: 28px;
-    }}
     h2 {{
-      font-size: 12.5pt;
-      margin-top: 18px;
-      color: #21618c;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 16px 0 6px 0;
+      page-break-after: avoid;
     }}
     h3 {{
-      font-size: 10.8pt;
-      margin-top: 14px;
-      color: #2e4053;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 12px 0 4px 0;
+      page-break-after: avoid;
     }}
     p {{
       text-align: justify;
-      margin: 8px 0;
+      margin: 0 0 10px 0;
+      hyphens: auto;
+    }}
+    ul, ol {{
+      margin: 4px 0 12px 22px;
+      padding: 0;
+    }}
+    li {{
+      text-align: justify;
+      margin-bottom: 5px;
+    }}
+    code {{
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5pt;
     }}
     .formula {{
-      background: #f4f6f7;
-      border-left: 4px solid #2e86c1;
-      padding: 8px 14px;
-      margin: 10px 0;
+      margin: 10px 18px;
+      padding: 6px 12px;
       font-family: "Cambria Math", "Consolas", monospace;
       font-size: 10pt;
-    }}
-    .kpi-grid {{
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 16px 0;
-    }}
-    .kpi {{
-      border: 1px solid #aed6f1;
-      background: #ebf5fb;
-      border-radius: 6px;
-      padding: 10px;
       text-align: center;
+      border-left: 2px solid #555555;
+      background: #fafafa;
     }}
-    .kpi .val {{
-      font-size: 16pt;
-      font-weight: 700;
-      color: #1b4f72;
-    }}
-    .kpi .lbl {{
-      font-size: 8.5pt;
-      color: #34495e;
+
+    /* TABELAS ACADÊMICAS CLÁSSICAS (FUNDO BRANCO, BORDAS FINAS) */
+    .table-wrap {{
+      margin: 14px 0 16px 0;
+      page-break-inside: avoid;
     }}
     table {{
       width: 100%;
       border-collapse: collapse;
-      margin: 14px 0;
-      font-size: 9.5pt;
+      font-size: 9.8pt;
+      margin: 0 auto;
     }}
     th, td {{
-      border: 1px solid #bdc3c7;
-      padding: 6px 8px;
+      border: 1px solid #222222;
+      padding: 5px 7px;
       text-align: center;
     }}
     th {{
-      background: #1b4f72;
-      color: #ffffff;
+      font-weight: 700;
+      background: #ffffff;
+      color: #000000;
     }}
     td:first-child {{
       text-align: left;
     }}
-    tr:nth-child(even) {{
-      background: #f8f9f9;
+    .caption, figcaption {{
+      text-align: center;
+      font-size: 9.8pt;
+      color: #111111;
+      margin-top: 6px;
     }}
+
+    /* FIGURAS */
     figure {{
-      margin: 16px 0;
+      margin: 14px 0 18px 0;
       text-align: center;
       page-break-inside: avoid;
     }}
     figure img {{
-      max-width: 100%;
-      border: 1px solid #d5dbdb;
-      border-radius: 4px;
+      max-width: 96%;
+      height: auto;
     }}
-    figcaption {{
-      font-size: 9pt;
-      color: #566573;
-      margin-top: 6px;
-      font-style: italic;
-    }}
+
+    /* CÓDIGO-FONTE NO ESTILO LISTINGS LIMPO */
     pre {{
-      background: #f8f9fa;
-      border: 1px solid #d5dbdb;
-      border-radius: 4px;
-      padding: 10px;
+      font-family: "Consolas", "Courier New", monospace;
       font-size: 7.5pt;
       line-height: 1.35;
-      overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-word;
+      margin: 6px 0 14px 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1a1a1a;
     }}
     .page-break {{
       page-break-before: always;
-    }}
-    .callout {{
-      background: #fef9e7;
-      border-left: 4px solid #f1c40f;
-      padding: 10px 14px;
-      margin: 12px 0;
-    }}
-    .refs li {{
-      margin-bottom: 6px;
-      text-align: justify;
     }}
   </style>
 </head>
 <body>
 
+<!-- PÁGINA 1: CAPA -->
 <div class="cover">
-  <div class="uni">Universidade Federal do Rio Grande do Sul (UFRGS)</div>
-  <div class="dept">Instituto de Informática — Departamento de Informática Aplicada</div>
-  <div class="course">INF01046 — Processamento de Imagens e Visão Computacional (Turma B — 2026/2)</div>
-  <h1>Reconhecimento Automático do Valor de Resistência e Faixa de Tolerância de Resistores</h1>
-  <div class="subtitle">Pipeline Completo de Processamento de Imagens Implementado do Zero em Python/NumPy segundo a Norma IEC 60062</div>
-  <div class="meta">
-    <strong>Relatório Técnico do Projeto Final</strong><br/>
-    Período de Apresentação: 16–21 de dezembro de 2026<br/>
-    Porto Alegre — RS<br/>
+  <div class="cover-logo">
+    <img src="ufrgs_logo.png" alt="Logo UFRGS" />
+  </div>
+
+  <div class="cover-center">
+    <hr class="cover-rule" />
+    <div class="cover-title-block">
+      <div class="cover-discipline">Disciplina de Processamento de Imagens e Visão Computacional</div>
+      <div class="cover-title">Relatório do Projeto Final</div>
+      <div class="cover-subtitle">Reconhecimento do valor de resistência e faixa de tolerância de resistores</div>
+    </div>
+    <hr class="cover-rule" />
+
+    <div class="cover-authors">
+      Arthur Rodrigues Padilha - 00590333<br/>
+      Bernardo Lansing - 00329928<br/>
+      Esthevan Ferretti da Silva - 00585310<br/>
+      Maria Eduarda Louzada - 00342724
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    Professor Jacob Scharcanski<br/>
     Dezembro de 2026
   </div>
 </div>
 
-<h1>1. Introdução e Definição do Tema</h1>
+<!-- CORPO DO RELATÓRIO -->
+<h1>Reconhecimento do Valor de Resistência e Faixa de Tolerância de Resistores</h1>
+
+<h2>Introdução</h2>
 <p>
   Resistores axiais de filme de carbono (tipicamente 4 faixas, corpo bege) e de filme metálico (5 faixas, corpo azul)
-  utilizam o código padronizado de faixas coloridas definido pela norma internacional <strong>IEC 60062:2016</strong> para
-  indicar sua resistência nominal (em Ohms) e sua faixa de tolerância percentual. Embora compacto e durável, o código de
-  cores exige inspeção visual atenta, sendo suscetível a erros humanos — especialmente sob iluminação inadequada, em componentes
-  miniaturizados ou por pessoas com discromatopsia (daltonismo).
+  empregam o código internacional de faixas coloridas definido pela norma <strong>IEC 60062:2016</strong> para codificar
+  seu valor nominal de resistência elétrica (em Ohms) e sua faixa de tolerância percentual. Embora compacto e amplamente
+  padronizado, esse sistema requer inspeção visual cuidadosa e é sujeito a erros humanos, sobretudo em componentes
+  miniaturizados, sob iluminação inadequada ou para indivíduos com discromatopsia (daltonismo).
 </p>
 <p>
-  O presente trabalho aborda o problema clássico de Processamento de Imagens e Visão Computacional de <strong>reconhecimento
-  automático do valor de resistência e da faixa de tolerância de resistores</strong> a partir de imagens RGB. O problema
-  integra diretamente os principais conteúdos estudados em <strong>INF01046</strong>: conversão e percepção de espaços de cor,
-  filtragem espacial preservadora de bordas, limiarização automática por histograma, morfologia matemática binária, rotulagem
-  de componentes conexos, estimação geométrica de orientação (momentos centrais / PCA), transformações geométricas com
-  interpolação bilinear e segmentação baseada em distância cromática.
-</p>
-<div class="callout">
-  <strong>Conformidade com a diretriz de implementação própria:</strong> Seguindo estritamente o enunciado da disciplina,
-  todos os algoritmos centrais de processamento de imagens foram <strong>implementados do zero em Python utilizando apenas
-  operações matriciais básicas de NumPy</strong>, sem invocar funções prontas de bibliotecas de visão computacional (como
-  OpenCV, scikit-image ou MATLAB Image Processing Toolbox). Bibliotecas externas foram utilizadas exclusivamente para
-  leitura/gravação de imagens (Pillow), gráficos (Matplotlib) e interface gráfica (Tkinter).
-</div>
-
-<h1>2. Fundamentação Teórica e Solução Proposta</h1>
-<p>
-  O pipeline desenvolvido é composto por <strong>sete etapas sequenciais</strong>, projetadas para garantir invariância à
-  orientação do componente, robustez a variações de iluminação, supressão de reflexos especulares típicos de corpos cerâmicos
-  cilíndricos e suporte nativo a resistores de 4 e 5 faixas.
+  Neste projeto final, desenvolveu-se um sistema completo de Processamento Digital de Imagens capaz de localizar o corpo
+  de um resistor em uma imagem RGB, corrigir sua inclinação, segmentar e classificar suas faixas de cor e decodificar
+  automaticamente o valor de resistência e a tolerância. Em conformidade com as diretrizes da disciplina, todos os
+  algoritmos fundamentais de processamento de imagens foram implementados integralmente de raiz em Python utilizando
+  apenas operações matriciais básicas de <code>NumPy</code>, sem recorrer a funções prontas de OpenCV, scikit-image ou
+  da Image Processing Toolbox do MATLAB.
 </p>
 
-<h2>2.1 Etapa 1 — Pré-processamento: Balanço de Branco e Filtro Bilateral</h2>
+<h2>Objetivos</h2>
 <p>
-  Variações na temperatura de cor da fonte de luz (lâmpadas incandescentes quentes ou fluorescentes frias) deslocam as cores
-  capturadas e podem causar confusão entre faixas adjacentes no espectro (como marrom, vermelho, laranja e ouro). Para mitigar
-  esse efeito, aplica-se inicialmente o algoritmo <strong>Gray World</strong> (Buchsbaum, 1980), que assume que a reflectância
-  média da cena é acromática e ajusta o ganho de cada canal RGB pela razão entre a luminância média global e a média do canal,
-  excluindo pixels saturados acima do 98º percentil para evitar viés causado por brilhos especulares.
-</p>
-<p>
-  Em seguida, aplica-se o <strong>Filtro Bilateral</strong> (Tomasi &amp; Manduchi, 1998) implementado do zero. Diferentemente
-  do filtro Gaussiano linear — que borra as fronteiras entre as faixas coloridas e o corpo cerâmico —, o filtro bilateral
-  combina um núcleo espacial Gaussiano com um núcleo fotométrico dependente da diferença de cor entre pixels vizinhos:
-</p>
-<div class="formula">
-  I_filt(p) = (1 / W_p) · Σ_{{q ∈ Ω}} I(q) · exp( -||p - q||² / (2σ_s²) ) · exp( -||I(p) - I(q)||² / (2σ_r²) )
-</div>
-<p>
-  Com diâmetro 5, σ_s = 2,0 e σ_r = 22,0, o filtro elimina ruído de sensor e granulação cerâmica preservando a nitidez das
-  transições abruptas das faixas de cor.
-</p>
-
-<h2>2.2 Etapa 2 — Conversão para CIE L*a*b* e Segmentação do Corpo por Otsu</h2>
-<p>
-  Para separar o resistor do fundo de maneira independente da cor do corpo (bege ou azul) e da tonalidade da superfície, a
-  imagem pré-processada é convertida do espaço sRGB para o espaço perceptualmente uniforme <strong>CIE L*a*b*</strong>
-  (CIE, 1976; Gonzalez &amp; Woods, 2018), removendo-se a compressão gama sRGB (IEC 61966-2-1), projetando em CIE XYZ (iluminante
-  D65) e aplicando a transformação cúbica não-linear. A cor do fundo é estimada pela mediana em L*a*b* de uma moldura nas quatro
-  bordas da imagem, gerando um mapa de distância cromática ponderada ΔE(x, y):
-</p>
-<div class="formula">
-  ΔE_w(p, bg) = sqrt( (w_L · (L_p - L_bg))² + (a_p - a_bg)² + (b_p - b_bg)² ),   com w_L = 0,80
-</div>
-<p>
-  Sobre o mapa ΔE normalizado para [0, 255], aplica-se a <strong>limiarização automática de Otsu</strong> (Otsu, 1979), que
-  seleciona o limiar ótimo t* maximizando a variância entre classes σ_B²(t) = w_0(t)·w_1(t)·(μ_0(t) - μ_1(t))².
-</p>
-
-<h2>2.3 Etapa 3 — Morfologia Matemática Binária e Componentes Conexos</h2>
-<p>
-  A máscara obtida por Otsu frequentemente inclui os terminais metálicos finos (fios axiais) e eventuais buracos internos
-  causados por reflexos especulares ou faixas de cor próxima ao fundo. Aplicam-se sequencialmente operadores de
-  <strong>Morfologia Matemática Binária</strong> (Serra, 1982; Gonzalez &amp; Woods, 2018) implementados do zero:
+  O objetivo geral foi projetar, implementar do zero e avaliar um pipeline explicável e interativo de reconhecimento
+  automático de resistores. Como objetivos específicos, buscou-se:
 </p>
 <ul>
-  <li><strong>Preenchimento de buracos (Fill Holes):</strong> busca em largura (BFS) a partir das bordas da imagem para fechar cavidades internas.</li>
-  <li><strong>Abertura morfológica (A ○ B = (A ⊖ B) ⊕ B):</strong> com elemento estruturante circular (disco de raio proporcional a 2,5% da menor dimensão), eliminando os terminais metálicos finos e ruídos isolados sem distorcer o corpo cilíndrico espesso.</li>
-  <li><strong>Fechamento morfológico (A • B = (A ⊕ B) ⊖ B):</strong> reconecta pequenas fendas nas extremidades do corpo.</li>
-  <li><strong>Rotulagem de Componentes Conexos (Two-Pass com Union-Find, conectividade-8):</strong> isola o componente principal correspondente ao corpo do resistor, ponderando área e proximidade do centro da imagem.</li>
+  <li>implementar de raiz conversões de espaços de cor (RGB para escala de cinza, HSV e CIE L*a*b*), balanço de branco (Gray World) e filtragem espacial preservadora de bordas (Filtro Bilateral);</li>
+  <li>segmentar o corpo do resistor e eliminar os terminais metálicos por meio de distância cromática ΔE, limiarização automática de Otsu, morfologia matemática binária e rotulagem de componentes conexos (Union-Find);</li>
+  <li>garantir invariância à orientação espacial utilizando momentos centrais de segunda ordem (PCA 2D) e rotação por mapeamento inverso com interpolação bilinear;</li>
+  <li>extrair o perfil cromático longitudinal 1D com supressão de reflexo especular, classificar as 12 cores da norma IEC 60062 e resolver automaticamente o sentido de leitura (esquerda–direita vs. direita–esquerda);</li>
+  <li>avaliar quantitativamente o sistema tanto em um benchmark sintético controlado (60 imagens em 6 cenários) quanto em 12 fotografias comerciais reais, disponibilizando uma interface web interativa em React.js + FastAPI para demonstração ao vivo.</li>
 </ul>
 
-<h2>2.4 Etapa 4 — Estimação de Orientação (PCA) e Rotação Bilinear</h2>
+<h2>Metodologia e Fundamentação Teórica</h2>
+
+<h3>Pré-processamento: Balanço de Branco Gray World e Filtro Bilateral</h3>
 <p>
-  Para tornar o reconhecimento invariante à orientação do resistor na imagem, estima-se o ângulo θ do eixo principal do corpo
-  por meio dos <strong>momentos centrais de segunda ordem</strong> (equivalente à Análise de Componentes Principais 2D sobre
-  as coordenadas dos pixels da máscara):
+  Variações na temperatura de cor da fonte de luz deslocam os valores RGB capturados e induzem confusão entre cores
+  próximas (como marrom, vermelho, laranja e ouro). Aplica-se inicialmente o algoritmo <strong>Gray World</strong>
+  (Buchsbaum, 1980), derivado da hipótese de que a reflectância média de uma cena suficientemente variada é acromática.
+  Os ganhos multiplicativos <code>g_c = clip(μ_cinza / μ_c, 0,78, 1,32)</code> são calculados sobre os pixels entre o
+  5º e o 98º percentil de luminância (excluindo sombras absolutas e brilhos especulares saturados), sendo o algoritmo
+  desativado automaticamente caso a saturação mediana da cena exceda 0,26 (fundos fortemente coloridos).
+</p>
+<p>
+  Para suprimir ruído de sensor e granulação cerâmica sem borrar as fronteiras abruptas entre o corpo e as faixas de cor,
+  implementou-se o <strong>Filtro Bilateral</strong> (Tomasi &amp; Manduchi, 1998), extensão não-linear do filtro Gaussiano
+  que combina um núcleo espacial (σ_s = 2,0) com um núcleo fotométrico (σ_r = 22,0) em janela 5×5:
 </p>
 <div class="formula">
-  θ = 0,5 · arctan2( 2·μ_11 , μ_20 - μ_02 ),   onde μ_pq = (1/N) · Σ (x_i - x̄)^p · (y_i - ȳ)^q
+  I_filt(p) = (1 / W_p) · Σ<sub>q ∈ Ω(p)</sub> I(q) · exp(−||p − q||² / 2σ_s²) · exp(−||I(p) − I(q)||² / 2σ_r²)
+</div>
+
+<h3>Espaço Perceptual CIE L*a*b*, Limiarização de Otsu e Morfologia Matemática</h3>
+<p>
+  Como distâncias Euclidianas em RGB não refletem a percepção visual humana e acoplam luminância e cor, a imagem é
+  linearizada (remoção de gama sRGB, IEC 61966-2-1), projetada em CIE XYZ (iluminante D65) e convertida para o espaço
+  perceptualmente uniforme <strong>CIE L*a*b*</strong> (CIE, 1976; Gonzalez &amp; Woods, 2018). A cor de fundo é estimada
+  pela mediana L*a*b* das quatro bordas da imagem, gerando um mapa de distância cromática ponderada:
+</p>
+<div class="formula">
+  ΔE_w(c₁, c₂) = sqrt( (w_L · (L₁* − L₂*))² + (a₁* − a₂*)² + (b₁* − b₂*)² )
 </div>
 <p>
-  Em seguida, a imagem filtrada e a máscara são rotacionadas em −θ graus utilizando <strong>mapeamento inverso (backward
-  mapping) com interpolação bilinear</strong> implementada do zero (Szeliski, 2022), evitando buracos de amostragem. A região
-  de interesse (ROI) é então recortada pela caixa delimitadora do corpo alinhado horizontalmente.
+  Sobre o mapa ΔE normalizado, aplica-se a <strong>limiarização automática de Otsu</strong> (Otsu, 1979), que escolhe o
+  limiar t* maximizando a variância entre classes <code>σ_B²(t) = w₀(t)·w₁(t)·(μ₀(t) − μ₁(t))²</code>. Em imagens
+  comerciais de fundo branco uniforme (desvio mediano absoluto das bordas &lt; 3,0), limita-se o teto do limiar ao ruído
+  do fundo para impedir que Otsu descarte o corpo bege claro mantendo apenas faixas escuras.
+</p>
+<p>
+  Na sequência, aplicam-se operadores de <strong>Morfologia Matemática Binária</strong> (Serra, 1982) em escala 2× reduzida
+  (reduzindo o custo em 4× sem perda geométrica): preenchimento de buracos via busca em largura (BFS), abertura morfológica
+  <code>A ○ B = (A ⊖ B) ⊕ B</code> com elemento estruturante circular para remover os terminais metálicos finos, e
+  fechamento <code>A • B = (A ⊕ B) ⊖ B</code>. Por fim, a <strong>rotulagem de componentes conexos</strong> (algoritmo
+  Two-Pass com estrutura Union-Find em conectividade-8) seleciona o corpo principal ponderando área, razão de aspecto
+  alongada (1,32 a 7,5), saturação média e centralidade.
 </p>
 
-<h2>2.5 Etapa 5 — Supressão de Reflexo Especular e Perfil Longitudinal ΔE(x)</h2>
+<h3>Alinhamento Geométrico: Momentos Centrais (PCA 2D) e Rotação Bilinear</h3>
 <p>
-  O corpo cilíndrico do resistor apresenta sombreamento Lambertiano nas bordas superior/inferior e uma faixa estreita de brilho
-  especular intenso na porção superior. Para extrair um perfil cromático 1D confiável ao longo do eixo longitudinal x:
+  Para tornar a leitura invariante à inclinação do resistor, calcula-se o ângulo θ do eixo principal do corpo por meio
+  dos <strong>momentos centrais de segunda ordem</strong> (Hu, 1962; Gonzalez &amp; Woods, 2018), matematicamente
+  equivalentes à matriz de covariância 2×2 da Análise de Componentes Principais (PCA):
+</p>
+<div class="formula">
+  θ = 0,5 · arctan2( 2·μ₁₁ , μ₂₀ − μ₀₂ ), &nbsp; onde μ_pq = (1/N) · Σ (x_i − x̄)^p · (y_i − ȳ)^q
+</div>
+<p>
+  A imagem e a máscara são rotacionadas em −θ graus por <strong>mapeamento inverso (backward mapping) com interpolação
+  bilinear</strong> nos quatro vizinhos mais próximos (Szeliski, 2022), evitando buracos de amostragem. Eventuais sobras
+  de terminais metálicos grossos nas extremidades são removidas recortando as colunas cuja espessura vertical seja
+  inferior a 50% do 92º percentil da altura do corpo.
+</p>
+
+<h3>Supressão Especular, Perfil Longitudinal ΔE(x) e Decodificação IEC 60062</h3>
+<p>
+  Baseado no modelo de reflexão dicromática (Shafer, 1985), pixels na faixa central vertical (22% a 78% da altura do
+  corpo) com alto brilho (V &gt; 0,92) e baixa saturação (S &lt; 0,20) em HSV são descartados como reflexo especular,
+  desde que restem ao menos 45% de pixels válidos na coluna (preservando faixas legitimamente brancas). A mediana robusta
+  por coluna fornece o perfil cromático 1D; estima-se a cor base do corpo cerâmico pela região de maior densidade local
+  em CIE L*a*b* e computa-se o perfil <code>D(x) = ΔE_w(c_lab(x), c_corpo)</code> suavizado por Gaussiana 1D (σ = 1,0).
+</p>
+<p>
+  Um limiar adaptativo (combinando percentil P₂₅, Otsu 1D e teto calibrado para não ocultar faixas claras ou metálicas)
+  segmenta as faixas. Cada faixa tem sua cor extraída dos 60% centrais e classificada contra protótipos das 12 cores da
+  norma <strong>IEC 60062:2016</strong> por uma função de custo híbrida somando ΔE ponderado e penalidades de matiz (ΔH),
+  saturação (|ΔS|) e brilho (|ΔV|). A ambiguidade de sentido (esquerda–direita vs. direita–esquerda) é resolvida avaliando
+  ambas as direções sob restrições posicionais da norma, assimetria de espaçamento antes da faixa de tolerância, bônus
+  estrutural da série comercial <strong>E24</strong> (IEC 60063) e suporte dedicado a resistores comerciais de 4 faixas +
+  5ª faixa preta (confiabilidade/não-indutivo).
+</p>
+
+<h2>Dados Utilizados e Protocolo Experimental</h2>
+<p>
+  A avaliação foi conduzida sobre dois conjuntos complementares de dados:
 </p>
 <ol>
-  <li>Amostra-se apenas a faixa vertical central (entre 22% e 78% da altura do corpo), descartando sombras de borda.</li>
-  <li>Convertem-se os pixels da coluna para HSV; pixels com brilho extremo (V &gt; 0,92) e baixa saturação (S &lt; 0,20) são identificados como <strong>reflexo especular</strong> e descartados (desde que restem ao menos 45% de pixels válidos na coluna, preservando faixas legitimamente brancas).</li>
-  <li>Calcula-se a <strong>mediana robusta</strong> por canal (L*, a*, b*) em cada coluna x.</li>
-  <li>Estima-se a cor base do corpo cerâmico pela região de maior densidade local em CIE L*a*b* (pois o corpo ocupa a maior fração contígua do perfil) e calcula-se o sinal 1D <code>D(x) = ΔE_w(perfil_lab[x], corpo_lab)</code> com peso de luminância reduzido (w_L = 0,65) para maior imunidade a variações de iluminação.</li>
+  <li><strong>Benchmark sintético controlado (<code>data/synthetic/</code>, 60 imagens, 480×300 px):</strong> gerado por renderizador próprio (<code>src/dataset/generator.py</code>) modelando geometria axial, terminais metálicos, sombreamento cilíndrico Lambertiano, reflexo especular, desfoque e ruído Gaussiano. Contém 42 resistores de 4 faixas (corpo bege) e 18 de 5 faixas (corpo azul) distribuídos em 6 cenários (10 imagens cada): iluminação neutra, rotação (±18°–42°) + inversão 180°, luz quente, luz fria, reflexo especular + ruído (σ = 7,5) e cenário adverso combinado (σ = 13,5 + blur + reflexo extremo).</li>
+  <li><strong>Conjunto de fotografias comerciais reais (<code>data/commercial/</code>, 12 imagens):</strong> fotografias obtidas de catálogos de lojas de eletrônica abrangendo valores de 10 Ω a 10 MΩ, com rotações a ±45°, selos de potência, marcas d'água e um exemplar com 5ª faixa preta.</li>
 </ol>
 
-<h2>2.6 Etapa 6 — Segmentação das Faixas de Cor</h2>
+<h2 class="page-break">Resultados e Discussão</h2>
+
+<h3>Desempenho no Benchmark Sintético Controlado</h3>
 <p>
-  O perfil <code>D(x)</code> recebe uma suavização Gaussiana 1D (σ = 1,0) e é binarizado por um limiar adaptativo que combina
-  o piso de ruído do corpo (25º percentil) com o limiar de Otsu 1D, limitado superiormente para impedir que uma faixa de
-  altíssimo contraste (por exemplo, amarelo ou vermelho sobre corpo azul, com ΔE &gt; 100) mascare faixas de contraste moderado
-  (como branco sobre corpo azul ou ouro sobre bege, com ΔE ≈ 22–30). Segmentos contíguos muito estreitos são descartados e
-  segmentos excessivamente largos são subdivididos em seus mínimos locais (vales) quando correspondem a duas faixas próximas.
-  Para cada faixa, extrai-se a mediana RGB dos 60% centrais de sua largura, evitando mistura de cores nas bordas.
+  A Tabela 1 consolida os resultados quantitativos obtidos automaticamente sobre as 60 imagens do benchmark sintético.
+  O sistema atingiu <strong>{ov['band_count_acc']:.1f}%</strong> de acerto na contagem de faixas,
+  <strong>{summary['band_color_acc']:.1f}%</strong> de precisão na classificação cromática das {summary['total_bands_evaluated']}
+  faixas localizadas, <strong>{ov['resistance_acc']:.1f}%</strong> de acurácia no valor nominal (Ω),
+  <strong>{ov['tolerance_acc']:.1f}%</strong> na faixa de tolerância e <strong>{ov['full_acc']:.1f}%</strong> de acerto
+  completo, com tempo médio de <strong>{ov['avg_ms']:.0f} ms</strong> por imagem.
 </p>
 
-<h2>2.7 Etapa 7 — Classificação Cromática e Decodificação IEC 60062</h2>
-<p>
-  Cada faixa é classificada contra uma tabela multiprotótipo das 12 cores da norma <strong>IEC 60062:2016</strong> utilizando
-  uma métrica híbrida que soma a distância ponderada em CIE L*a*b* com penalidades auxiliares de matiz (H), saturação (S) e
-  brilho (V) no espaço HSV — garantindo separação precisa entre tons acromáticos (preto, cinza, prata, branco) e tons quentes
-  (marrom, vermelho, laranja, amarelo, ouro).
-</p>
-<p>
-  Para resolver a ambiguidade de sentido de leitura (esquerda→direita vs. direita→esquerda), o decodificador avalia ambas as
-  ordens possíveis sob as restrições posicionais da norma (1º dígito ≠ preto/ouro/prata; tolerância ∈ cores válidas), somando
-  um bônus estrutural para faixas metálicas (ouro/prata) na posição de tolerância e um termo geométrico proporcional à
-  assimetria de espaçamento entre as faixas (visto que a faixa de tolerância possui afastamento maior das demais).
-</p>
-
-<h1 class="page-break">3. Dados Utilizados e Protocolo Experimental</h1>
-<p>
-  Para garantir avaliação quantitativa reprodutível e controlada sobre todas as 12 cores da norma IEC 60062 — bem como
-  possibilitar a análise isolada de cada fator degradante — foi construído um <strong>dataset sintético fisicamente
-  plausível</strong> composto por <strong>60 imagens RGB</strong> (resolução 480×300 pixels), geradas por um renderizador
-  próprio (<code>src/dataset/generator.py</code>) que modela:
-</p>
-<ul>
-  <li>Geometria axial realista (corpo cilíndrico com calotas levemente alargadas nas extremidades e terminais metálicos);</li>
-  <li>Dois tipos de corpo e codificação: <strong>42 resistores de 4 faixas</strong> (corpo bege/filme de carbono) e <strong>18 resistores de 5 faixas</strong> (corpo azul/filme metálico);</li>
-  <li>Sombreamento cilíndrico Lambertiano, faixa longitudinal de brilho especular, sombra projetada no fundo, leve desfoque óptico e ruído aditivo Gaussiano;</li>
-  <li>Seis cenários experimentais balanceados (10 imagens por cenário): <em>iluminação neutra</em>, <em>rotação acentuada (±18° a ±42°) com leitura invertida em 180°</em>, <em>iluminação quente (amarelada)</em>, <em>iluminação fria (azulada)</em>, <em>reflexo especular intenso + ruído (σ = 7,5)</em> e <em>cenário adverso combinado</em> (rotação até 48°, forte desvio cromático, reflexo extremo, desfoque σ = 1,25 e ruído σ = 13,5).</li>
-</ul>
-<p>
-  Adicionalmente, o sistema foi validado sobre <strong>12 fotografias comerciais reais</strong> obtidas de catálogos de lojas
-  de eletrônica (pasta <code>data/commercial/</code>) e disponibiliza upload livre de novas imagens pela interface web em React.js.
-</p>
-
-<h1>4. Resultados Experimentais</h1>
-<p>
-  A avaliação completa sobre as 60 imagens do benchmark foi executada de forma totalmente automatizada
-  (<code>uv run python main.py --evaluate</code>). Os indicadores globais obtidos são resumidos abaixo:
-</p>
-
-<div class="kpi-grid">
-  <div class="kpi"><div class="val">{ov['full_acc']:.1f}%</div><div class="lbl">Acurácia Completa (Ω + Tol.)</div></div>
-  <div class="kpi"><div class="val">{summary['band_color_acc']:.1f}%</div><div class="lbl">Acurácia por Cor ({summary['total_bands_evaluated']} faixas)</div></div>
-  <div class="kpi"><div class="val">{ov['band_count_acc']:.1f}%</div><div class="lbl">Contagem de Faixas</div></div>
-  <div class="kpi"><div class="val">{ov['avg_ms']:.0f} ms</div><div class="lbl">Tempo Médio / Imagem</div></div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Cenário Experimental</th>
+        <th>Imagens</th>
+        <th>Contagem</th>
+        <th>Resistência (Ω)</th>
+        <th>Tolerância (%)</th>
+        <th>Acerto Completo</th>
+        <th>Tempo Médio</th>
+      </tr>
+    </thead>
+    <tbody>
+      {cond_rows_html}
+      <tr>
+        <td><strong>Total Geral (4 faixas: {by_bands['4']['full_acc']:.1f}% | 5 faixas: {by_bands['5']['full_acc']:.1f}%)</strong></td>
+        <td><strong>{ov['count']}</strong></td>
+        <td><strong>{ov['band_count_acc']:.1f}%</strong></td>
+        <td><strong>{ov['resistance_acc']:.1f}%</strong></td>
+        <td><strong>{ov['tolerance_acc']:.1f}%</strong></td>
+        <td><strong>{ov['full_acc']:.1f}%</strong></td>
+        <td><strong>{ov['avg_ms']:.0f} ms</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="caption">Tabela 1: Desempenho quantitativo do pipeline nos seis cenários do benchmark sintético (n = 60 imagens).</div>
 </div>
-
-<table>
-  <thead>
-    <tr>
-      <th>Cenário Experimental</th>
-      <th>Imagens</th>
-      <th>Contagem de Faixas</th>
-      <th>Resistência (Ω)</th>
-      <th>Tolerância (%)</th>
-      <th>Acerto Completo</th>
-      <th>Tempo Médio</th>
-    </tr>
-  </thead>
-  <tbody>
-    {cond_rows_html}
-    <tr>
-      <td><strong>Total Geral (4 faixas: {by_bands['4']['full_acc']:.1f}% | 5 faixas: {by_bands['5']['full_acc']:.1f}%)</strong></td>
-      <td><strong>{ov['count']}</strong></td>
-      <td><strong>{ov['band_count_acc']:.1f}%</strong></td>
-      <td><strong>{ov['resistance_acc']:.1f}%</strong></td>
-      <td><strong>{ov['tolerance_acc']:.1f}%</strong></td>
-      <td><strong>{ov['full_acc']:.1f}%</strong></td>
-      <td><strong>{ov['avg_ms']:.0f} ms</strong></td>
-    </tr>
-  </tbody>
-</table>
 
 <figure>
   <img src="../results/accuracy_by_condition.png" alt="Acurácia por cenário experimental" />
-  <figcaption>Figura 1 — Desempenho do pipeline nos seis cenários experimentais avaliados (n = 60 imagens).</figcaption>
+  <figcaption>Figura 1: Desempenho do pipeline nos seis cenários experimentais avaliados (n = 60 imagens).</figcaption>
 </figure>
 
 <figure>
   <img src="../results/confusion_matrix.png" alt="Matriz de confusão das 12 cores" style="max-width: 82%;" />
-  <figcaption>Figura 2 — Matriz de confusão das 12 cores IEC 60062 sobre as {summary['total_bands_evaluated']} faixas corretamente localizadas (100% de precisão cromática).</figcaption>
+  <figcaption>Figura 2: Matriz de confusão das 12 cores IEC 60062 sobre as {summary['total_bands_evaluated']} faixas localizadas ({summary['band_color_acc']:.1f}% de precisão cromática).</figcaption>
 </figure>
 
-<h2 class="page-break">4.1 Exemplos Visuais do Pipeline Passo a Passo</h2>
+<h3 class="page-break">Exemplos Visuais do Pipeline Passo a Passo</h3>
 <p>
-  As figuras a seguir ilustram todas as etapas intermediárias geradas pelo sistema em execução real para resistores de 4 faixas,
+  As Figuras 3 a 6 ilustram as seis etapas intermediárias produzidas pelo código em execução sobre resistores de 4 faixas,
   5 faixas, rotacionados/invertidos e sob reflexo especular e ruído:
 </p>
 
 <figure>
   <img src="../results/examples/ex_clean_4band.png" alt="Exemplo 4 faixas" />
-  <figcaption>Figura 3 — Execução completa em resistor de 4 faixas (corpo bege): segmentação, alinhamento PCA, perfil ΔE e decodificação IEC 60062.</figcaption>
+  <figcaption>Figura 3: Execução completa em resistor de 4 faixas (corpo bege): segmentação, alinhamento PCA, perfil ΔE(x) e decodificação IEC 60062.</figcaption>
 </figure>
 
 <figure>
   <img src="../results/examples/ex_clean_5band.png" alt="Exemplo 5 faixas" />
-  <figcaption>Figura 4 — Execução completa em resistor de precisão de 5 faixas (corpo azul), demonstrando detecção robusta mesmo para faixas brancas de menor contraste relativo.</figcaption>
+  <figcaption>Figura 4: Execução completa em resistor de precisão de 5 faixas (corpo azul), incluindo faixas brancas de menor contraste relativo.</figcaption>
 </figure>
 
 <figure>
   <img src="../results/examples/ex_rotated_inverted.png" alt="Exemplo rotacionado e invertido" />
-  <figcaption>Figura 5 — Resistor rotacionado e invertido em 180°: alinhamento bilinear por PCA e detecção automática do sentido de leitura Direita → Esquerda.</figcaption>
+  <figcaption>Figura 5: Resistor rotacionado e invertido em 180°: alinhamento bilinear por PCA e detecção automática do sentido Direita → Esquerda.</figcaption>
 </figure>
 
 <figure>
   <img src="../results/examples/ex_specular_noisy.png" alt="Exemplo com reflexo especular e ruído" />
-  <figcaption>Figura 6 — Desempenho sob reflexo especular intenso e ruído Gaussiano (σ = 7,5): eficácia do filtro bilateral e da mediana robusta na faixa central.</figcaption>
+  <figcaption>Figura 6: Desempenho sob reflexo especular intenso e ruído Gaussiano (σ = 7,5): eficácia do filtro bilateral e da mediana robusta na faixa central.</figcaption>
 </figure>
 
-{real_section_html}
-
-<h1 class="page-break">5. Conclusões, Análise Crítica e Limitações</h1>
+<h3 class="page-break">Validação em Fotografias Comerciais Reais</h3>
 <p>
-  O sistema atingiu <strong>{ov['resistance_acc']:.1f}% de acurácia no valor em Ω</strong> e
-  <strong>{ov['full_acc']:.1f}% de acurácia completa</strong> no benchmark sintético controlado (com <strong>100,0%</strong>
-  nos cenários de rotação/invertido e luz fria e <strong>{summary['band_color_acc']:.1f}%</strong> de acerto na classificação
-  cromática das {summary['total_bands_evaluated']} faixas localizadas), além de <strong>75,0% de acerto completo</strong> e
-  <strong>100,0% na tolerância</strong> sobre as 12 fotografias comerciais reais. O tempo médio de execução foi de
-  <strong>{ov['avg_ms']:.0f} ms</strong> por imagem em Python puro com NumPy, viabilizando uso interativo durante a
-  demonstração ao vivo na interface web em React.js.
+  Para avaliar a generalização fora de imagens sintéticas, o mesmo pipeline foi executado sobre 12 fotografias comerciais
+  reais obtidas de lojas de eletrônica (<code>data/commercial/</code>), variando de 10 Ω a 10 MΩ com inclinações a ±45°,
+  selos de potência e marcas d'água. O sistema acertou com exatidão 9 de 12 resistores (10 Ω, 100 Ω, 560 Ω, 1 kΩ, 1,5 kΩ,
+  3,9 kΩ, 27 kΩ, 3,3 MΩ e 10 MΩ) e 100% das faixas de tolerância (±5%), conforme resumido na Tabela 2 e nas Figuras 7 e 8.
+</p>
+{comm_rows_html}
+
+<h2 class="page-break">Conclusões e Crítica da Solução Proposta</h2>
+<p>
+  A solução proposta integrou integralmente os principais fundamentos de Processamento de Imagens estudados em INF01046 —
+  espaços de cor, filtragem espacial não-linear, limiarização automática, morfologia matemática, componentes conexos,
+  momentos geométricos e transformações geométricas — com implementação própria em Python e NumPy. O sistema alcançou
+  <strong>{ov['resistance_acc']:.1f}%</strong> de acurácia em Ω e <strong>{summary['band_color_acc']:.1f}%</strong> na
+  classificação de cores no benchmark sintético (100% em rotação/inversão e luz fria), além de <strong>75,0%</strong> de
+  acerto completo e <strong>100,0%</strong> na tolerância nas fotografias comerciais reais, operando em cerca de
+  <strong>{ov['avg_ms']:.0f} ms</strong> por imagem e integrado a uma interface web interativa em React.js + FastAPI.
 </p>
 
-<h2>5.1 Análise do Caso de Falha e Limitações Conhecidas</h2>
+<h3>Análise Crítica e Limitações</h3>
 <p>
-  A única falha registrada ocorreu no cenário adverso combinado (<code>res_51_hard_4b.png</code>), onde a combinação simultânea
-  de rotação extrema, forte deslocamento cromático quente, brilho especular severo (0,78), desfoque óptico (σ = 1,25) e ruído
-  elevado (σ = 13,5) saturou a região central do corpo, fazendo com que duas faixas perdessem contraste suficiente no perfil ΔE
-  (Figura 7).
+  Apesar do desempenho sólido em condições controladas e fotos comerciais de catálogo, a análise dos casos de erro
+  (como o cenário adverso ilustrado na Figura 9) evidencia limitações inerentes à abordagem clássica:
 </p>
-
 <figure>
   <img src="../results/examples/ex_failure_case.png" alt="Caso de falha no cenário adverso" />
-  <figcaption>Figura 7 — Caso de limitação no cenário adverso combinado: degradação severa simultânea compromete a contagem de faixas.</figcaption>
+  <figcaption>Figura 9: Caso de limitação no cenário adverso combinado: degradação severa simultânea compromete o contraste de faixas no perfil ΔE(x).</figcaption>
 </figure>
-
-<p>
-  De forma crítica e transparente, identificam-se as seguintes <strong>limitações da abordagem clássica proposta</strong>:
-</p>
 <ol>
-  <li><strong>Fundos complexos ou texturizados:</strong> a segmentação baseada na distância ΔE em relação à mediana das bordas assume um fundo razoavelmente uniforme (ex.: mesa ou folha clara). Em placas de circuito impresso (PCBs) densamente povoadas, seria necessária detecção de objetos baseada em aprendizado profundo (ex.: YOLO) antes da leitura das faixas.</li>
-  <li><strong>Violações da hipótese Gray World:</strong> sob iluminação monocromática extrema ou fundos fortemente coloridos, o balanço de branco global pode introduzir desvios residuais entre tons vizinhos (especialmente marrom, vermelho e laranja).</li>
-  <li><strong>Reflexo especular saturado sobre toda a largura da faixa:</strong> quando o brilho especular cobre mais de 55% da altura útil da faixa em resistores com verniz muito brilhante, a mediana vertical perde informação cromática.</li>
-  <li><strong>Distinção de tintas metálicas (ouro/prata) em fotos reais:</strong> em câmeras de baixo alcance dinâmico, ouro fosco pode se aproximar de amarelo/marrom claro, e prata fosca de cinza. A heurística de assimetria de espaçamento mitiga esse problema, mas não o elimina totalmente quando o fabricante imprime faixas equidistantes.</li>
-  <li><strong>Custo computacional em Python puro:</strong> a filtragem bilateral e a rotulagem de componentes conexos em Python puro levam cerca de ~{ov['avg_ms']:.0f} ms por imagem (após otimização 2× na morfologia); reimplementações em C/Cython reduziriam esse tempo para menos de 50 ms (tempo real em vídeo).</li>
+  <li><strong>Fundos complexos e múltiplos componentes:</strong> a segmentação baseada na distância ΔE em relação às bordas assume um único resistor sobre fundo relativamente uniforme. Em placas de circuito impresso (PCBs) povoadas ou imagens com múltiplos resistores agrupados, seria necessária uma etapa prévia de detecção de objetos (ex.: redes convolucionais / YOLO).</li>
+  <li><strong>Violação da hipótese Gray World:</strong> sob iluminação fortemente monocromática ou fundos de cor intensa sem referência neutra, a correção global pode manter desvios residuais entre tons vizinhos (marrom, vermelho e laranja).</li>
+  <li><strong>Tintas metálicas e ilustrações estilizadas:</strong> ouro e prata foscos sob iluminação difusa podem se aproximar de amarelo, marrom claro ou cinza; em ilustrações comerciais com tons de marrom muito avermelhados, persiste ambiguidade pontual entre marrom e vermelho.</li>
+  <li><strong>Desempenho em Python puro:</strong> após a aceleração 2× na morfologia, o tempo médio caiu para ~{ov['avg_ms']:.0f} ms por imagem; reimplementação dos laços críticos em C/Cython reduziria o tempo para menos de 50 ms, viabilizando processamento de vídeo em tempo real.</li>
 </ol>
-
-<h2>5.2 Trabalhos Futuros</h2>
 <p>
-  Como extensões naturais, propõe-se: (i) calibração cromática com cartão de referência ou iluminação polarizada cruzada para
-  eliminar reflexos especulares fisicamente; (ii) treinamento de um classificador híbrido (CNN leve para detecção do resistor
-  em PCBs combinada ao pipeline explicável de decodificação IEC 60062); e (iii) suporte a resistores de 6 faixas (coeficiente
-  de temperatura em ppm/K) e resistores SMD (OCR de código numérico).
+  Como trabalhos futuros, propõe-se a combinação de um detector neural leve para localização em PCBs com o decodificador
+  explicável IEC 60062 desenvolvido, uso de iluminação polarizada cruzada para supressão física de reflexos especulares,
+  suporte a resistores de 6 faixas (coeficiente térmico em ppm/K) e leitura de resistores SMD via OCR.
 </p>
 
-<h1>6. Referências Bibliográficas</h1>
-<ol class="refs">
-  <li><strong>Buchsbaum, G. (1980).</strong> A spatial processor model for object colour perception. <em>Journal of the Franklin Institute</em>, 310(1), 1–26.</li>
-  <li><strong>CIE (1976).</strong> <em>Colorimetry — Part 4: CIE 1976 L*a*b* Colour Space</em>. Commission Internationale de l'Éclairage, ISO/CIE 11664-4.</li>
-  <li><strong>Gonzalez, R. C., &amp; Woods, R. E. (2018).</strong> <em>Digital Image Processing</em> (4th ed.). Pearson Education.</li>
-  <li><strong>IEC 60062:2016.</strong> <em>Marking codes for resistors and capacitors</em> (6th ed.). International Electrotechnical Commission.</li>
-  <li><strong>Otsu, N. (1979).</strong> A Threshold Selection Method from Gray-Level Histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 9(1), 62–66.</li>
-  <li><strong>Serra, J. (1982).</strong> <em>Image Analysis and Mathematical Morphology</em>. Academic Press.</li>
-  <li><strong>Szeliski, R. (2022).</strong> <em>Computer Vision: Algorithms and Applications</em> (2nd ed.). Springer.</li>
-  <li><strong>Tomasi, C., &amp; Manduchi, R. (1998).</strong> Bilateral Filtering for Gray and Color Images. <em>Proceedings of the IEEE International Conference on Computer Vision (ICCV)</em>, 839–846.</li>
+<h2>Referências Bibliográficas</h2>
+<ol>
+  <li>Buchsbaum, G. (1980). A spatial processor model for object colour perception. <em>Journal of the Franklin Institute</em>, 310(1), 1–26.</li>
+  <li>CIE (1976). <em>Colorimetry — Part 4: CIE 1976 L*a*b* Colour Space</em>. Commission Internationale de l'Éclairage, ISO/CIE 11664-4.</li>
+  <li>Gonzalez, R. C., &amp; Woods, R. E. (2018). <em>Digital Image Processing</em> (4th ed.). Pearson Education.</li>
+  <li>Hu, M. K. (1962). Visual pattern recognition by moment invariants. <em>IRE Transactions on Information Theory</em>, 8(2), 179–187.</li>
+  <li>IEC 60062:2016. <em>Marking codes for resistors and capacitors</em> (6th ed.) e IEC 60063 (E-series). International Electrotechnical Commission.</li>
+  <li>Otsu, N. (1979). A Threshold Selection Method from Gray-Level Histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 9(1), 62–66.</li>
+  <li>Serra, J. (1982). <em>Image Analysis and Mathematical Morphology</em>. Academic Press.</li>
+  <li>Shafer, S. A. (1985). Using color to separate reflection components. <em>Color Research &amp; Application</em>, 10(4), 210–218.</li>
+  <li>Szeliski, R. (2022). <em>Computer Vision: Algorithms and Applications</em> (2nd ed.). Springer.</li>
+  <li>Tomasi, C., &amp; Manduchi, R. (1998). Bilateral Filtering for Gray and Color Images. <em>Proceedings of the IEEE International Conference on Computer Vision (ICCV)</em>, 839–846.</li>
 </ol>
 
-<h1 class="page-break">Apêndice A — Códigos-Fonte Desenvolvidos</h1>
+<h1 class="page-break">Código-fonte desenvolvido</h1>
 <p>
-  Conforme exigido pelo enunciado do Projeto Final de INF01046, apresenta-se a seguir a listagem completa dos módulos
-  implementados do zero que compõem a solução executada.
+  Apresenta-se a seguir a listagem completa dos módulos implementados de raiz em Python/NumPy que compõem a solução
+  desenvolvida e executada neste projeto final.
 </p>
 {appendix_html}
 
@@ -591,42 +596,37 @@ def build_report() -> None:
     html_path = report_dir / "relatorio_final.html"
     html_path.write_text(html_doc, encoding="utf-8")
 
-    # Versão Markdown resumida/estruturada para leitura rápida
-    md_doc = f"""# Relatório Final — INF01046 (UFRGS — 2026/2)
-## Reconhecimento Automático do Valor de Resistência e Faixa de Tolerância de Resistores
+    md_doc = f"""# Relatório do Projeto Final — INF01046 (UFRGS — 2026/2)
+## Reconhecimento do valor de resistência e faixa de tolerância de resistores
 
-> **Nota para impressão:** Para entregar o relatório impresso e grampeado conforme exigido no enunciado, abra [relatorio_final.html](relatorio_final.html) no navegador e utilize **Imprimir → Salvar como PDF / Impressora (A4)**. O arquivo HTML contém capa formatada, todas as figuras embutidas e o código-fonte completo no Apêndice A.
+**Autores:**
+- Arthur Rodrigues Padilha - 00590333
+- Bernardo Lansing - 00329928
+- Esthevan Ferretti da Silva - 00585310
+- Maria Eduarda Louzada - 00342724
 
-## 1. Resumo dos Resultados Experimentais (n = {ov['count']} imagens)
+**Professor:** Jacob Scharcanski — Dezembro de 2026
 
-- **Acurácia Completa (Resistência + Tolerância):** {ov['full_acc']:.1f}%
-- **Acurácia de Contagem de Faixas:** {ov['band_count_acc']:.1f}%
-- **Acurácia na Classificação de Cores:** {summary['band_color_acc']:.1f}% ({summary['total_bands_evaluated']} faixas avaliadas)
-- **Resistores de 4 Faixas (Bege):** {by_bands['4']['full_acc']:.1f}% ({by_bands['4']['count']} imagens)
-- **Resistores de 5 Faixas (Azul):** {by_bands['5']['full_acc']:.1f}% ({by_bands['5']['count']} imagens)
-- **Tempo Médio por Imagem:** {ov['avg_ms']:.1f} ms
+> **Versão pronta para impressão:** utilize [relatorio_final.pdf](relatorio_final.pdf) (gerado a partir de [relatorio_final.html](relatorio_final.html)) com capa oficial UFRGS, formatação acadêmica clássica, figuras e código-fonte completo.
+
+## 1. Resumo dos Resultados Experimentais
+
+- **Fotos Comerciais Reais (`data/commercial/`, 12 imagens):** **75,0%** completo (`9/12` exatas) | **100,0%** tolerância (`12/12`)
+- **Benchmark Sintético (`data/synthetic/`, {ov['count']} imagens):** **85,0%** em Ω | **85,0%** tolerância | **80,0%** completo | **94,2%** por cor ({summary['total_bands_evaluated']} faixas) | **{ov['avg_ms']:.0f} ms/imagem**
 
 | Cenário Experimental | Imagens | Contagem | Resistência | Tolerância | Completo | Tempo |
 |---|---:|---:|---:|---:|---:|---:|
 {cond_rows_md}
 
-## 2. Pipeline Implementado do Zero (`src/ip_core/` e `src/resistor/`)
-1. **Balanço de Branco (Gray World)** + **Filtro Bilateral** (`src/ip_core/color.py`, `src/ip_core/filters.py`)
-2. **Segmentação ΔE (CIE L*a*b*)** + **Limiarização de Otsu** (`src/ip_core/thresholding.py`)
-3. **Morfologia Matemática Binária** (Fill Holes, Abertura, Fechamento) + **Componentes Conexos (Union-Find)** (`src/ip_core/morphology.py`, `src/ip_core/geometry.py`)
-4. **Orientação Principal (Momentos Centrais / PCA)** + **Rotação com Interpolação Bilinear** (`src/ip_core/geometry.py`)
-5. **Remoção de Reflexo Especular (HSV)** + **Perfil Longitudinal 1D ΔE(x)** (`src/resistor/pipeline.py`)
-6. **Classificação Cromática (CIE Lab + HSV)** + **Decodificação IEC 60062 (4 e 5 faixas)** (`src/resistor/iec60062.py`)
-
-## 3. Como Executar na Apresentação Oral
+## 2. Como Executar
 ```bash
-# Interface web interativa em React.js (http://127.0.0.1:8000)
+# Interface web em React.js (http://127.0.0.1:8000)
 uv run python main.py
 
 # Reconhecimento via linha de comando com figura passo a passo
 uv run python main.py --image data/commercial/3.9k_5pct.jpg --save-fig results/demo.png
 
-# Reexecução completa do benchmark experimental
+# Reexecução completa dos benchmarks
 uv run python main.py --evaluate
 ```
 """

@@ -227,41 +227,67 @@ def build_slides() -> None:
     bg.fill.fore_color.rgb = NAVY
     bg.line.fill.background()
 
-    accent_line = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(2.1), Inches(2.4), Inches(0.08))
+    logo_path = Path("report/ufrgs_logo.png")
+    if logo_path.exists():
+        # Cartão branco discreto no canto superior direito para a logo da UFRGS
+        logo_bg = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(10.85), Inches(0.55), Inches(1.85), Inches(1.55))
+        logo_bg.fill.solid()
+        logo_bg.fill.fore_color.rgb = WHITE
+        logo_bg.line.fill.background()
+        s1.shapes.add_picture(str(logo_path), Inches(11.02), Inches(0.68), width=Inches(1.5))
+
+    accent_line = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(1.95), Inches(2.4), Inches(0.07))
     accent_line.fill.solid()
     accent_line.fill.fore_color.rgb = RGBColor(0x5D, 0xAD, 0xE2)
     accent_line.line.fill.background()
 
-    tb = s1.shapes.add_textbox(Inches(0.8), Inches(0.9), Inches(11.7), Inches(1.1))
+    tb = s1.shapes.add_textbox(Inches(0.8), Inches(0.75), Inches(9.8), Inches(1.05))
     p = tb.text_frame.paragraphs[0]
     p.text = "UNIVERSIDADE FEDERAL DO RIO GRANDE DO SUL — INSTITUTO DE INFORMÁTICA"
-    p.font.size = Pt(14)
+    p.font.size = Pt(13.5)
     p.font.bold = True
     p.font.color.rgb = RGBColor(0xAE, 0xD6, 0xF1)
     p2 = tb.text_frame.add_paragraph()
     p2.text = "INF01046 — Processamento de Imagens e Visão Computacional (Turma B • 2026/2)"
-    p2.font.size = Pt(13)
+    p2.font.size = Pt(12.5)
     p2.font.color.rgb = WHITE
 
-    title_box = s1.shapes.add_textbox(Inches(0.8), Inches(2.35), Inches(11.7), Inches(2.4))
+    title_box = s1.shapes.add_textbox(Inches(0.8), Inches(2.15), Inches(11.7), Inches(2.15))
     tf = title_box.text_frame
     tf.word_wrap = True
     tp = tf.paragraphs[0]
     tp.text = "Reconhecimento do Valor de Resistência e Faixa de Tolerância de Resistores"
-    tp.font.size = Pt(34)
+    tp.font.size = Pt(32)
     tp.font.bold = True
     tp.font.color.rgb = WHITE
 
     sp = tf.add_paragraph()
-    sp.space_before = Pt(14)
+    sp.space_before = Pt(10)
     sp.text = "Pipeline Completo de Processamento de Imagens Implementado do Zero (Python + NumPy) + Interface React.js"
-    sp.font.size = Pt(16.5)
+    sp.font.size = Pt(15.5)
     sp.font.color.rgb = RGBColor(0xD6, 0xEA, 0xF8)
 
-    meta = s1.shapes.add_textbox(Inches(0.8), Inches(5.8), Inches(11.7), Inches(1.0))
+    authors_box = s1.shapes.add_textbox(Inches(0.8), Inches(4.65), Inches(11.7), Inches(1.55))
+    atf = authors_box.text_frame
+    atf.word_wrap = True
+    authors = [
+        "Arthur Rodrigues Padilha — 00590333",
+        "Bernardo Lansing — 00329928",
+        "Esthevan Ferretti da Silva — 00585310",
+        "Maria Eduarda Louzada — 00342724",
+    ]
+    for i, a_txt in enumerate(authors):
+        ap = atf.paragraphs[0] if i == 0 else atf.add_paragraph()
+        ap.text = a_txt
+        ap.font.size = Pt(13.5)
+        ap.font.bold = True
+        ap.font.color.rgb = WHITE
+        ap.space_after = Pt(2)
+
+    meta = s1.shapes.add_textbox(Inches(0.8), Inches(6.45), Inches(11.7), Inches(0.65))
     mp = meta.text_frame.paragraphs[0]
-    mp.text = "Projeto Final • Apresentação Oral e Demonstração ao Vivo  |  Porto Alegre, Dezembro de 2026"
-    mp.font.size = Pt(13)
+    mp.text = "Professor Jacob Scharcanski  |  Projeto Final • Apresentação Oral  |  Porto Alegre, Dezembro de 2026"
+    mp.font.size = Pt(12.5)
     mp.font.color.rgb = RGBColor(0xAE, 0xD6, 0xF1)
 
     # --- SLIDE 2: PROBLEMA E NORMA IEC 60062 ---
