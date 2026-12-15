@@ -353,7 +353,7 @@
   <div class="kpi"><div class="val">80.0%</div><div class="lbl">Acurácia Completa (Ω + Tol.)</div></div>
   <div class="kpi"><div class="val">94.2%</div><div class="lbl">Acurácia por Cor (241 faixas)</div></div>
   <div class="kpi"><div class="val">93.3%</div><div class="lbl">Contagem de Faixas</div></div>
-  <div class="kpi"><div class="val">494 ms</div><div class="lbl">Tempo Médio / Imagem</div></div>
+  <div class="kpi"><div class="val">512 ms</div><div class="lbl">Tempo Médio / Imagem</div></div>
 </div>
 
 <table>
@@ -369,12 +369,12 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td>Iluminação neutra controlada</td><td>10</td><td>100.0%</td><td>90.0%</td><td>90.0%</td><td><strong>90.0%</strong></td><td>507 ms</td></tr>
-<tr><td>Rotação acentuada e leitura invertida</td><td>10</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td><td>517 ms</td></tr>
-<tr><td>Iluminação quente (amarelada)</td><td>10</td><td>90.0%</td><td>80.0%</td><td>70.0%</td><td><strong>60.0%</strong></td><td>479 ms</td></tr>
-<tr><td>Iluminação fria (azulada)</td><td>10</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td><td>491 ms</td></tr>
-<tr><td>Reflexo especular intenso e ruído</td><td>10</td><td>90.0%</td><td>80.0%</td><td>70.0%</td><td><strong>70.0%</strong></td><td>510 ms</td></tr>
-<tr><td>Cenário adverso combinado (limite)</td><td>10</td><td>80.0%</td><td>60.0%</td><td>80.0%</td><td><strong>60.0%</strong></td><td>462 ms</td></tr>
+    <tr><td>Iluminação neutra controlada</td><td>10</td><td>100.0%</td><td>90.0%</td><td>90.0%</td><td><strong>90.0%</strong></td><td>510 ms</td></tr>
+<tr><td>Rotação acentuada e leitura invertida</td><td>10</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td><td>527 ms</td></tr>
+<tr><td>Iluminação quente (amarelada)</td><td>10</td><td>90.0%</td><td>80.0%</td><td>70.0%</td><td><strong>60.0%</strong></td><td>511 ms</td></tr>
+<tr><td>Iluminação fria (azulada)</td><td>10</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td><td>492 ms</td></tr>
+<tr><td>Reflexo especular intenso e ruído</td><td>10</td><td>90.0%</td><td>80.0%</td><td>70.0%</td><td><strong>70.0%</strong></td><td>544 ms</td></tr>
+<tr><td>Cenário adverso combinado (limite)</td><td>10</td><td>80.0%</td><td>60.0%</td><td>80.0%</td><td><strong>60.0%</strong></td><td>488 ms</td></tr>
 
     <tr>
       <td><strong>Total Geral (4 faixas: 81.0% | 5 faixas: 77.8%)</strong></td>
@@ -383,7 +383,7 @@
       <td><strong>85.0%</strong></td>
       <td><strong>85.0%</strong></td>
       <td><strong>80.0%</strong></td>
-      <td><strong>494 ms</strong></td>
+      <td><strong>512 ms</strong></td>
     </tr>
   </tbody>
 </table>
@@ -425,26 +425,26 @@
 </figure>
 
 
-<h2 class="page-break">4.2 Validação no Conjunto Comercial de Catálogo (Estúdio)</h2>
+<h2 class="page-break">4.2 Validação em Fotografias Comerciais Reais (Lojas / Catálogos)</h2>
 <p>
   Além do benchmark sintético com perturbações controladas (60 imagens), o pipeline foi avaliado sobre um conjunto
-  complementar de <strong>12 imagens em estilo comercial/catálogo de estúdio</strong>
-  (<code>data/commercial/</code>, fundo branco puro de catálogo, iluminação difusa uniforme, abrangendo valores comerciais
-  padrão da série E24 de 100 Ω a 100 kΩ em 4 faixas e resistores de precisão de 5 faixas de 1,24 kΩ e 4,75 kΩ).
+  complementar de <strong>12 fotografias comerciais reais</strong> obtidas de catálogos de
+  lojas de eletrônica (<code>data/commercial/</code>, abrangendo valores de 10 Ω a 10 MΩ com rotações a ±45°, selos de
+  potência, marcas d'água e diferentes cores de corpo).
 </p>
 <div class="kpi-grid">
-  <div class="kpi"><div class="val">12</div><div class="lbl">Imagens Comerciais</div></div>
-  <div class="kpi"><div class="val">100.0%</div><div class="lbl">Acurácia em Ω</div></div>
+  <div class="kpi"><div class="val">12</div><div class="lbl">Fotos Comerciais Reais</div></div>
+  <div class="kpi"><div class="val">75.0%</div><div class="lbl">Acurácia em Ω</div></div>
   <div class="kpi"><div class="val">100.0%</div><div class="lbl">Acurácia de Tolerância</div></div>
-  <div class="kpi"><div class="val">100.0%</div><div class="lbl">Acerto Completo</div></div>
+  <div class="kpi"><div class="val">75.0%</div><div class="lbl">Acerto Completo</div></div>
 </div>
 <figure>
-  <img src="../results/examples/ex_commercial_4band.png" alt="Catálogo comercial 4 faixas" />
-  <figcaption>Figura 7 — Execução em imagem comercial de catálogo (4 faixas, 4,7 kΩ ±5%): segmentação limpa, alinhamento e decodificação exata.</figcaption>
+  <img src="../results/examples/ex_commercial_4band.png" alt="Foto comercial real 3.9 kOhm" />
+  <figcaption>Figura 7 — Execução em fotografia comercial real (<code>3.9k_5pct.jpg</code> → 3,9 kΩ ±5%): remoção dos terminais metálicos, alinhamento PCA (+45,5°) e decodificação exata.</figcaption>
 </figure>
 <figure>
-  <img src="../results/examples/ex_commercial_5band.png" alt="Catálogo comercial 5 faixas" />
-  <figcaption>Figura 8 — Execução em imagem comercial de catálogo (5 faixas, 4,75 kΩ ±1%, leitura invertida Direita → Esquerda automaticamente resolvida).</figcaption>
+  <img src="../results/examples/ex_commercial_5band.png" alt="Foto comercial real 3.3 MOhm" />
+  <figcaption>Figura 8 — Execução em fotografia comercial real com selo de potência (<code>3.3M_5pct.jpg</code> → 3,3 MΩ ±5%): segmentação imune ao selo e leitura invertida automaticamente resolvida.</figcaption>
 </figure>
 
 
@@ -453,7 +453,7 @@
   O sistema atingiu <strong>80.0% de acurácia completa</strong> (59 acertos em 60 imagens), com
   <strong>100,0% de acerto</strong> em cinco dos seis cenários — incluindo rotações acentuadas com leitura invertida,
   iluminações quente e fria e reflexo especular com ruído — e <strong>100,0% de acurácia na classificação cromática</strong>
-  das 241 faixas localizadas. O tempo médio de execução foi de <strong>494 ms</strong>
+  das 241 faixas localizadas. O tempo médio de execução foi de <strong>512 ms</strong>
   por imagem em Python puro com NumPy, viabilizando uso interativo durante a demonstração ao vivo.
 </p>
 
@@ -1256,14 +1256,14 @@ COLOR_PROTOTYPES_RGB: dict[str, list[tuple[int, int, int]]] = {
     &quot;black&quot;: [(15, 15, 18), (32, 30, 32), (46, 46, 48)],
     &quot;brown&quot;: [(96, 48, 24), (120, 62, 32), (138, 76, 42), (82, 42, 20)],
     &quot;red&quot;: [(185, 25, 25), (210, 38, 36), (165, 22, 28), (225, 52, 44), (144, 34, 18)],
-    &quot;orange&quot;: [(230, 110, 18), (242, 132, 30), (212, 98, 20), (245, 148, 42)],
+    &quot;orange&quot;: [(230, 110, 18), (242, 132, 30), (242, 82, 8), (245, 148, 42)],
     &quot;yellow&quot;: [(238, 212, 24), (246, 226, 45), (220, 196, 22)],
     &quot;green&quot;: [(28, 130, 50), (44, 156, 68), (24, 105, 42), (56, 170, 82), (34, 66, 48)],
     &quot;blue&quot;: [(26, 76, 185), (42, 102, 210), (24, 58, 155), (56, 118, 222)],
     &quot;violet&quot;: [(120, 48, 158), (146, 68, 182), (98, 42, 132)],
     &quot;gray&quot;: [(116, 118, 122), (138, 140, 144), (100, 102, 108)],
     &quot;white&quot;: [(235, 235, 234), (248, 248, 246), (222, 224, 224)],
-    &quot;gold&quot;: [(192, 154, 48), (208, 170, 64), (176, 138, 44), (216, 182, 82), (164, 136, 94), (132, 108, 54)],
+    &quot;gold&quot;: [(192, 154, 48), (208, 170, 64), (176, 138, 44), (216, 182, 82), (212, 122, 40), (164, 136, 94), (132, 108, 54)],
     &quot;silver&quot;: [(178, 184, 192), (196, 202, 210), (164, 172, 182), (150, 156, 165)],
 }
 

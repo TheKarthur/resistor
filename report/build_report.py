@@ -29,26 +29,26 @@ def build_report() -> None:
     real_section_html = ""
     if comm_summary is not None:
         real_section_html = f"""
-<h2 class="page-break">4.2 Validação no Conjunto Comercial de Catálogo (Estúdio)</h2>
+<h2 class="page-break">4.2 Validação em Fotografias Comerciais Reais (Lojas / Catálogos)</h2>
 <p>
   Além do benchmark sintético com perturbações controladas (60 imagens), o pipeline foi avaliado sobre um conjunto
-  complementar de <strong>{comm_summary['total_images']} imagens em estilo comercial/catálogo de estúdio</strong>
-  (<code>data/commercial/</code>, fundo branco puro de catálogo, iluminação difusa uniforme, abrangendo valores comerciais
-  padrão da série E24 de 100 Ω a 100 kΩ em 4 faixas e resistores de precisão de 5 faixas de 1,24 kΩ e 4,75 kΩ).
+  complementar de <strong>{comm_summary['total_images']} fotografias comerciais reais</strong> obtidas de catálogos de
+  lojas de eletrônica (<code>data/commercial/</code>, abrangendo valores de 10 Ω a 10 MΩ com rotações a ±45°, selos de
+  potência, marcas d'água e diferentes cores de corpo).
 </p>
 <div class="kpi-grid">
-  <div class="kpi"><div class="val">{comm_summary['total_images']}</div><div class="lbl">Imagens Comerciais</div></div>
+  <div class="kpi"><div class="val">{comm_summary['total_images']}</div><div class="lbl">Fotos Comerciais Reais</div></div>
   <div class="kpi"><div class="val">{comm_summary['resistance_acc']:.1f}%</div><div class="lbl">Acurácia em Ω</div></div>
   <div class="kpi"><div class="val">{comm_summary['tolerance_acc']:.1f}%</div><div class="lbl">Acurácia de Tolerância</div></div>
   <div class="kpi"><div class="val">{comm_summary['full_acc']:.1f}%</div><div class="lbl">Acerto Completo</div></div>
 </div>
 <figure>
-  <img src="../results/examples/ex_commercial_4band.png" alt="Catálogo comercial 4 faixas" />
-  <figcaption>Figura 7 — Execução em imagem comercial de catálogo (4 faixas, 4,7 kΩ ±5%): segmentação limpa, alinhamento e decodificação exata.</figcaption>
+  <img src="../results/examples/ex_commercial_4band.png" alt="Foto comercial real 3.9 kOhm" />
+  <figcaption>Figura 7 — Execução em fotografia comercial real (<code>3.9k_5pct.jpg</code> → 3,9 kΩ ±5%): remoção dos terminais metálicos, alinhamento PCA (+45,5°) e decodificação exata.</figcaption>
 </figure>
 <figure>
-  <img src="../results/examples/ex_commercial_5band.png" alt="Catálogo comercial 5 faixas" />
-  <figcaption>Figura 8 — Execução em imagem comercial de catálogo (5 faixas, 4,75 kΩ ±1%, leitura invertida Direita → Esquerda automaticamente resolvida).</figcaption>
+  <img src="../results/examples/ex_commercial_5band.png" alt="Foto comercial real 3.3 MOhm" />
+  <figcaption>Figura 8 — Execução em fotografia comercial real com selo de potência (<code>3.3M_5pct.jpg</code> → 3,3 MΩ ±5%): segmentação imune ao selo e leitura invertida automaticamente resolvida.</figcaption>
 </figure>
 """
 

@@ -10,16 +10,16 @@
 - **Acurácia na Classificação de Cores:** 94.2% (241 faixas avaliadas)
 - **Resistores de 4 Faixas (Bege):** 81.0% (42 imagens)
 - **Resistores de 5 Faixas (Azul):** 77.8% (18 imagens)
-- **Tempo Médio por Imagem:** 494.3 ms
+- **Tempo Médio por Imagem:** 511.8 ms
 
 | Cenário Experimental | Imagens | Contagem | Resistência | Tolerância | Completo | Tempo |
 |---|---:|---:|---:|---:|---:|---:|
-| Iluminação neutra controlada | 10 | 100.0% | 90.0% | 90.0% | **90.0%** | 507 ms |
-| Rotação acentuada e leitura invertida | 10 | 100.0% | 100.0% | 100.0% | **100.0%** | 517 ms |
-| Iluminação quente (amarelada) | 10 | 90.0% | 80.0% | 70.0% | **60.0%** | 479 ms |
-| Iluminação fria (azulada) | 10 | 100.0% | 100.0% | 100.0% | **100.0%** | 491 ms |
-| Reflexo especular intenso e ruído | 10 | 90.0% | 80.0% | 70.0% | **70.0%** | 510 ms |
-| Cenário adverso combinado (limite) | 10 | 80.0% | 60.0% | 80.0% | **60.0%** | 462 ms |
+| Iluminação neutra controlada | 10 | 100.0% | 90.0% | 90.0% | **90.0%** | 510 ms |
+| Rotação acentuada e leitura invertida | 10 | 100.0% | 100.0% | 100.0% | **100.0%** | 527 ms |
+| Iluminação quente (amarelada) | 10 | 90.0% | 80.0% | 70.0% | **60.0%** | 511 ms |
+| Iluminação fria (azulada) | 10 | 100.0% | 100.0% | 100.0% | **100.0%** | 492 ms |
+| Reflexo especular intenso e ruído | 10 | 90.0% | 80.0% | 70.0% | **70.0%** | 544 ms |
+| Cenário adverso combinado (limite) | 10 | 80.0% | 60.0% | 80.0% | **60.0%** | 488 ms |
 
 
 ## 2. Pipeline Implementado do Zero (`src/ip_core/` e `src/resistor/`)

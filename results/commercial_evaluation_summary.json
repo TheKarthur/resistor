@@ -1,15 +1,38 @@
 {
   "total_images": 12,
-  "resistance_acc": 100.0,
+  "resistance_acc": 75.0,
   "tolerance_acc": 100.0,
-  "full_acc": 100.0,
-  "avg_ms": 507.3,
+  "full_acc": 75.0,
+  "avg_ms": 748.3,
   "items": [
     {
       "id": 1,
-      "filename": "cat_01_100R_4b.png",
-      "path": "data/commercial/cat_01_100R_4b.png",
-      "body_type": "beige",
+      "filename": "10R_5pct.jpg",
+      "path": "data/commercial/10R_5pct.jpg",
+      "num_bands": 4,
+      "gt_str": "10 Ω ±5%",
+      "pred_str": "10 Ω ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "black",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "black",
+        "gold"
+      ],
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "elapsed_ms": 612.7
+    },
+    {
+      "id": 2,
+      "filename": "100R_5pct_horiz.jpg",
+      "path": "data/commercial/100R_5pct_horiz.jpg",
       "num_bands": 4,
       "gt_str": "100 Ω ±5%",
       "pred_str": "100 Ω ±5%",
@@ -28,88 +51,86 @@
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 495.0
-    },
-    {
-      "id": 2,
-      "filename": "cat_02_220R_4b.png",
-      "path": "data/commercial/cat_02_220R_4b.png",
-      "body_type": "beige",
-      "num_bands": 4,
-      "gt_str": "220 Ω ±5%",
-      "pred_str": "220 Ω ±5%",
-      "colors_gt": [
-        "red",
-        "red",
-        "brown",
-        "gold"
-      ],
-      "colors_pred": [
-        "red",
-        "red",
-        "brown",
-        "gold"
-      ],
-      "resistance_ok": true,
-      "tolerance_ok": true,
-      "full_ok": true,
-      "elapsed_ms": 491.6
+      "elapsed_ms": 282.1
     },
     {
       "id": 3,
-      "filename": "cat_03_330R_4b.png",
-      "path": "data/commercial/cat_03_330R_4b.png",
-      "body_type": "beige",
-      "num_bands": 4,
-      "gt_str": "330 Ω ±5%",
-      "pred_str": "330 Ω ±5%",
+      "filename": "100R_5pct_5b.jpg",
+      "path": "data/commercial/100R_5pct_5b.jpg",
+      "num_bands": 5,
+      "gt_str": "100 Ω ±5%",
+      "pred_str": "10 Ω ±5%",
       "colors_gt": [
-        "orange",
-        "orange",
         "brown",
-        "gold"
+        "black",
+        "brown",
+        "gold",
+        "black"
       ],
       "colors_pred": [
-        "orange",
-        "orange",
         "brown",
-        "gold"
+        "black",
+        "black",
+        "gold",
+        "black"
       ],
-      "resistance_ok": true,
+      "resistance_ok": false,
       "tolerance_ok": true,
-      "full_ok": true,
-      "elapsed_ms": 493.8
+      "full_ok": false,
+      "elapsed_ms": 1449.8
     },
     {
       "id": 4,
-      "filename": "cat_04_470R_4b.png",
-      "path": "data/commercial/cat_04_470R_4b.png",
-      "body_type": "beige",
+      "filename": "560R_5pct.jpg",
+      "path": "data/commercial/560R_5pct.jpg",
       "num_bands": 4,
-      "gt_str": "470 Ω ±5%",
-      "pred_str": "470 Ω ±5%",
+      "gt_str": "560 Ω ±5%",
+      "pred_str": "560 Ω ±5%",
       "colors_gt": [
-        "yellow",
-        "violet",
+        "green",
+        "blue",
         "brown",
         "gold"
       ],
       "colors_pred": [
-        "yellow",
-        "violet",
+        "green",
+        "blue",
         "brown",
         "gold"
       ],
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 475.7
+      "elapsed_ms": 574.2
     },
     {
       "id": 5,
-      "filename": "cat_05_1K_4b.png",
-      "path": "data/commercial/cat_05_1K_4b.png",
-      "body_type": "beige",
+      "filename": "910R_5pct.webp",
+      "path": "data/commercial/910R_5pct.webp",
+      "num_bands": 4,
+      "gt_str": "910 Ω ±5%",
+      "pred_str": "9.2 kΩ ±5%",
+      "colors_gt": [
+        "white",
+        "brown",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "white",
+        "red",
+        "red",
+        "gold"
+      ],
+      "resistance_ok": false,
+      "tolerance_ok": true,
+      "full_ok": false,
+      "elapsed_ms": 1179.9
+    },
+    {
+      "id": 6,
+      "filename": "1k_5pct_texto100.jpg",
+      "path": "data/commercial/1k_5pct_texto100.jpg",
       "num_bands": 4,
       "gt_str": "1 kΩ ±5%",
       "pred_str": "1 kΩ ±5%",
@@ -128,186 +149,151 @@
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 555.4
-    },
-    {
-      "id": 6,
-      "filename": "cat_06_2K2_4b.png",
-      "path": "data/commercial/cat_06_2K2_4b.png",
-      "body_type": "beige",
-      "num_bands": 4,
-      "gt_str": "2.2 kΩ ±5%",
-      "pred_str": "2.2 kΩ ±5%",
-      "colors_gt": [
-        "red",
-        "red",
-        "red",
-        "gold"
-      ],
-      "colors_pred": [
-        "red",
-        "red",
-        "red",
-        "gold"
-      ],
-      "resistance_ok": true,
-      "tolerance_ok": true,
-      "full_ok": true,
-      "elapsed_ms": 543.1
+      "elapsed_ms": 636.0
     },
     {
       "id": 7,
-      "filename": "cat_07_4K7_4b.png",
-      "path": "data/commercial/cat_07_4K7_4b.png",
-      "body_type": "beige",
+      "filename": "1.5k_5pct.jpg",
+      "path": "data/commercial/1.5k_5pct.jpg",
       "num_bands": 4,
-      "gt_str": "4.7 kΩ ±5%",
-      "pred_str": "4.7 kΩ ±5%",
+      "gt_str": "1.5 kΩ ±5%",
+      "pred_str": "1.5 kΩ ±5%",
       "colors_gt": [
-        "yellow",
-        "violet",
+        "brown",
+        "green",
         "red",
         "gold"
       ],
       "colors_pred": [
-        "yellow",
-        "violet",
+        "brown",
+        "green",
         "red",
         "gold"
       ],
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 509.2
+      "elapsed_ms": 278.6
     },
     {
       "id": 8,
-      "filename": "cat_08_10K_4b.png",
-      "path": "data/commercial/cat_08_10K_4b.png",
-      "body_type": "beige",
+      "filename": "3.9k_5pct.jpg",
+      "path": "data/commercial/3.9k_5pct.jpg",
       "num_bands": 4,
-      "gt_str": "10 kΩ ±5%",
-      "pred_str": "10 kΩ ±5%",
+      "gt_str": "3.9 kΩ ±5%",
+      "pred_str": "3.9 kΩ ±5%",
       "colors_gt": [
-        "brown",
-        "black",
         "orange",
+        "white",
+        "red",
         "gold"
       ],
       "colors_pred": [
-        "brown",
-        "black",
         "orange",
+        "white",
+        "red",
         "gold"
       ],
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 496.6
+      "elapsed_ms": 749.9
     },
     {
       "id": 9,
-      "filename": "cat_09_68K_4b.png",
-      "path": "data/commercial/cat_09_68K_4b.png",
-      "body_type": "beige",
+      "filename": "27k_5pct.jpg",
+      "path": "data/commercial/27k_5pct.jpg",
       "num_bands": 4,
-      "gt_str": "68 kΩ ±5%",
-      "pred_str": "68 kΩ ±5%",
+      "gt_str": "27 kΩ ±5%",
+      "pred_str": "27 kΩ ±5%",
       "colors_gt": [
-        "blue",
-        "gray",
+        "red",
+        "violet",
         "orange",
         "gold"
       ],
       "colors_pred": [
-        "blue",
-        "gray",
+        "red",
+        "violet",
         "orange",
         "gold"
       ],
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 542.9
+      "elapsed_ms": 960.6
     },
     {
       "id": 10,
-      "filename": "cat_10_100K_4b.png",
-      "path": "data/commercial/cat_10_100K_4b.png",
-      "body_type": "beige",
+      "filename": "56k_5pct.jpg",
+      "path": "data/commercial/56k_5pct.jpg",
       "num_bands": 4,
-      "gt_str": "100 kΩ ±10%",
-      "pred_str": "100 kΩ ±10%",
+      "gt_str": "56 kΩ ±5%",
+      "pred_str": "580 Ω ±5%",
       "colors_gt": [
-        "brown",
-        "black",
-        "yellow",
-        "silver"
+        "green",
+        "blue",
+        "orange",
+        "gold"
       ],
       "colors_pred": [
+        "green",
+        "gray",
         "brown",
-        "black",
-        "yellow",
-        "silver"
+        "gold"
       ],
-      "resistance_ok": true,
+      "resistance_ok": false,
       "tolerance_ok": true,
-      "full_ok": true,
-      "elapsed_ms": 455.6
+      "full_ok": false,
+      "elapsed_ms": 622.0
     },
     {
       "id": 11,
-      "filename": "cat_11_1K24_5b.png",
-      "path": "data/commercial/cat_11_1K24_5b.png",
-      "body_type": "blue",
-      "num_bands": 5,
-      "gt_str": "1.24 kΩ ±1%",
-      "pred_str": "1.24 kΩ ±1%",
+      "filename": "3.3M_5pct.jpg",
+      "path": "data/commercial/3.3M_5pct.jpg",
+      "num_bands": 4,
+      "gt_str": "3.3 MΩ ±5%",
+      "pred_str": "3.3 MΩ ±5%",
       "colors_gt": [
-        "brown",
-        "red",
-        "yellow",
-        "brown",
-        "brown"
+        "orange",
+        "orange",
+        "green",
+        "gold"
       ],
       "colors_pred": [
-        "brown",
-        "red",
-        "yellow",
-        "brown",
-        "brown"
+        "orange",
+        "orange",
+        "green",
+        "gold"
       ],
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 482.5
+      "elapsed_ms": 947.0
     },
     {
       "id": 12,
-      "filename": "cat_12_4K75_5b.png",
-      "path": "data/commercial/cat_12_4K75_5b.png",
-      "body_type": "blue",
-      "num_bands": 5,
-      "gt_str": "4.75 kΩ ±1%",
-      "pred_str": "4.75 kΩ ±1%",
+      "filename": "10M_5pct.jpg",
+      "path": "data/commercial/10M_5pct.jpg",
+      "num_bands": 4,
+      "gt_str": "10 MΩ ±5%",
+      "pred_str": "10 MΩ ±5%",
       "colors_gt": [
-        "yellow",
-        "violet",
-        "green",
         "brown",
-        "brown"
+        "black",
+        "blue",
+        "gold"
       ],
       "colors_pred": [
-        "yellow",
-        "violet",
-        "green",
         "brown",
-        "brown"
+        "black",
+        "blue",
+        "gold"
       ],
       "resistance_ok": true,
       "tolerance_ok": true,
       "full_ok": true,
-      "elapsed_ms": 545.9
+      "elapsed_ms": 686.3
     }
   ]
 }

@@ -303,15 +303,15 @@ def build_slides() -> None:
     ], height=4.2, font_size=16)
     _add_formula_box(s15, "Demonstração ao vivo: abrir http://127.0.0.1:8000 → testar Catálogo Comercial, Criar Resistor e alternar Gray World")
 
-    # --- SLIDE 16: VALIDAÇÃO EM IMAGENS COMERCIAIS DE CATÁLOGO ---
+    # --- SLIDE 16: VALIDAÇÃO EM FOTOGRAFIAS COMERCIAIS REAIS ---
     comm_sum_path = Path("results/commercial_evaluation_summary.json")
     if comm_sum_path.exists():
         csum = json.loads(comm_sum_path.read_text(encoding="utf-8"))
         sr = prs.slides.add_slide(blank)
         _add_header(
             sr,
-            "15. Validação em Imagens Comerciais de Catálogo (Estúdio)",
-            f"n = {csum['total_images']} resistores comerciais (4 e 5 faixas)  |  Resistência: {csum['resistance_acc']:.0f}%  |  Tolerância: {csum['tolerance_acc']:.0f}%  |  Completo: {csum['full_acc']:.0f}%",
+            "15. Validação em Fotografias Comerciais Reais (Lojas / Catálogos)",
+            f"n = {csum['total_images']} fotos comerciais reais (10 Ω a 10 MΩ)  |  Resistência: {csum['resistance_acc']:.0f}%  |  Tolerância: {csum['tolerance_acc']:.0f}%  |  Completo: {csum['full_acc']:.0f}%",
         )
         if Path("results/examples/ex_commercial_4band.png").exists():
             sr.shapes.add_picture("results/examples/ex_commercial_4band.png", Inches(0.35), Inches(1.25), width=Inches(6.2))
@@ -319,7 +319,7 @@ def build_slides() -> None:
             sr.shapes.add_picture("results/examples/ex_commercial_5band.png", Inches(6.75), Inches(1.25), width=Inches(6.2))
         _add_formula_box(
             sr,
-            "100% de acerto completo (12/12) em resistores comerciais de catálogo (100 Ω a 100 kΩ, 4 e 5 faixas)",
+            f"{csum['full_acc']:.0f}% de acerto completo e {csum['tolerance_acc']:.0f}% na tolerância sobre fotos reais de lojas (10 Ω a 10 MΩ)",
             left=0.4,
             top=5.95,
             width=12.5,
