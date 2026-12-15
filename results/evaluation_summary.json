@@ -1,0 +1,1857 @@
+{
+  "total_images": 60,
+  "overall": {
+    "count": 60,
+    "band_count_acc": 93.3,
+    "resistance_acc": 85.0,
+    "tolerance_acc": 85.0,
+    "full_acc": 80.0,
+    "avg_ms": 494.3
+  },
+  "band_color_acc": 94.2,
+  "total_bands_evaluated": 241,
+  "by_condition": {
+    "clean": {
+      "count": 10,
+      "band_count_acc": 100.0,
+      "resistance_acc": 90.0,
+      "tolerance_acc": 90.0,
+      "full_acc": 90.0,
+      "avg_ms": 506.7
+    },
+    "rotated": {
+      "count": 10,
+      "band_count_acc": 100.0,
+      "resistance_acc": 100.0,
+      "tolerance_acc": 100.0,
+      "full_acc": 100.0,
+      "avg_ms": 516.6
+    },
+    "warm_light": {
+      "count": 10,
+      "band_count_acc": 90.0,
+      "resistance_acc": 80.0,
+      "tolerance_acc": 70.0,
+      "full_acc": 60.0,
+      "avg_ms": 479.2
+    },
+    "cool_light": {
+      "count": 10,
+      "band_count_acc": 100.0,
+      "resistance_acc": 100.0,
+      "tolerance_acc": 100.0,
+      "full_acc": 100.0,
+      "avg_ms": 491.4
+    },
+    "specular_noisy": {
+      "count": 10,
+      "band_count_acc": 90.0,
+      "resistance_acc": 80.0,
+      "tolerance_acc": 70.0,
+      "full_acc": 70.0,
+      "avg_ms": 509.6
+    },
+    "hard": {
+      "count": 10,
+      "band_count_acc": 80.0,
+      "resistance_acc": 60.0,
+      "tolerance_acc": 80.0,
+      "full_acc": 60.0,
+      "avg_ms": 462.1
+    }
+  },
+  "by_num_bands": {
+    "4": {
+      "count": 42,
+      "band_count_acc": 92.9,
+      "resistance_acc": 85.7,
+      "tolerance_acc": 83.3,
+      "full_acc": 81.0,
+      "avg_ms": 496.5
+    },
+    "5": {
+      "count": 18,
+      "band_count_acc": 94.4,
+      "resistance_acc": 83.3,
+      "tolerance_acc": 88.9,
+      "full_acc": 77.8,
+      "avg_ms": 489.1
+    }
+  },
+  "examples": {
+    "clean_4b": "results/examples/ex_clean_4band.png",
+    "clean_5b": "results/examples/ex_clean_5band.png",
+    "failure": "results/examples/ex_failure_case.png",
+    "rotated_inv": "results/examples/ex_rotated_inverted.png",
+    "specular": "results/examples/ex_specular_noisy.png"
+  },
+  "items": [
+    {
+      "id": 1,
+      "filename": "res_01_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "220 Ω ±5%",
+      "pred_str": "220 Ω ±5%",
+      "colors_gt": [
+        "red",
+        "red",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "red",
+        "red",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 511.9,
+      "angle_gt": -3.85,
+      "angle_pred": -3.8
+    },
+    {
+      "id": 2,
+      "filename": "res_02_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "470 Ω ±5%",
+      "pred_str": "470 Ω ±5%",
+      "colors_gt": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 503.1,
+      "angle_gt": 0.81,
+      "angle_pred": 0.8
+    },
+    {
+      "id": 3,
+      "filename": "res_03_clean_5b.png",
+      "condition": "clean",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "49.9 kΩ ±0.25%",
+      "pred_str": "49.9 kΩ ±0.25%",
+      "colors_gt": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "colors_pred": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 480.6,
+      "angle_gt": -5.19,
+      "angle_pred": -5.5
+    },
+    {
+      "id": 4,
+      "filename": "res_04_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "10 kΩ ±5%",
+      "pred_str": "10 kΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "orange",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 535.5,
+      "angle_gt": -0.19,
+      "angle_pred": -0.1
+    },
+    {
+      "id": 5,
+      "filename": "res_05_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "68 kΩ ±5%",
+      "pred_str": "68 kΩ ±5%",
+      "colors_gt": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "colors_pred": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 502.6,
+      "angle_gt": -2.13,
+      "angle_pred": -2.1
+    },
+    {
+      "id": 6,
+      "filename": "res_06_clean_5b.png",
+      "condition": "clean",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "1.24 kΩ ±1%",
+      "pred_str": "1.24 kΩ ±1%",
+      "colors_gt": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 522.6,
+      "angle_gt": -3.53,
+      "angle_pred": -3.5
+    },
+    {
+      "id": 7,
+      "filename": "res_07_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "9.1 kΩ ±1%",
+      "pred_str": "120 Ω ±10%",
+      "colors_gt": [
+        "white",
+        "brown",
+        "red",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "brown",
+        "silver"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": false,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 0,
+      "elapsed_ms": 509.0,
+      "angle_gt": -1.58,
+      "angle_pred": -2.4
+    },
+    {
+      "id": 8,
+      "filename": "res_08_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "100 Ω ±5%",
+      "pred_str": "100 Ω ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 500.7,
+      "angle_gt": 5.78,
+      "angle_pred": 5.8
+    },
+    {
+      "id": 9,
+      "filename": "res_09_clean_5b.png",
+      "condition": "clean",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "2.7 kΩ ±2%",
+      "pred_str": "2.7 kΩ ±2%",
+      "colors_gt": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 481.2,
+      "angle_gt": -2.27,
+      "angle_pred": -2.2
+    },
+    {
+      "id": 10,
+      "filename": "res_10_clean_4b.png",
+      "condition": "clean",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "1 kΩ ±5%",
+      "pred_str": "1 kΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 519.7,
+      "angle_gt": -2.64,
+      "angle_pred": -2.7
+    },
+    {
+      "id": 11,
+      "filename": "res_11_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "1 MΩ ±5%",
+      "pred_str": "1 MΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "green",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "green",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 563.2,
+      "angle_gt": 28.44,
+      "angle_pred": 28.4
+    },
+    {
+      "id": 12,
+      "filename": "res_12_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "9.1 kΩ ±1%",
+      "pred_str": "9.1 kΩ ±1%",
+      "colors_gt": [
+        "white",
+        "brown",
+        "red",
+        "brown"
+      ],
+      "colors_pred": [
+        "white",
+        "brown",
+        "red",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 500.3,
+      "angle_gt": -25.64,
+      "angle_pred": -25.3
+    },
+    {
+      "id": 13,
+      "filename": "res_13_rotated_5b.png",
+      "condition": "rotated",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "49.9 kΩ ±0.25%",
+      "pred_str": "49.9 kΩ ±0.25%",
+      "colors_gt": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "colors_pred": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 475.5,
+      "angle_gt": -28.65,
+      "angle_pred": -28.9
+    },
+    {
+      "id": 14,
+      "filename": "res_14_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "330 Ω ±5%",
+      "pred_str": "330 Ω ±5%",
+      "colors_gt": [
+        "orange",
+        "orange",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "orange",
+        "orange",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 513.3,
+      "angle_gt": -21.38,
+      "angle_pred": -21.4
+    },
+    {
+      "id": 15,
+      "filename": "res_15_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "1 kΩ ±5%",
+      "pred_str": "1 kΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 551.5,
+      "angle_gt": 24.05,
+      "angle_pred": 24.0
+    },
+    {
+      "id": 16,
+      "filename": "res_16_rotated_5b.png",
+      "condition": "rotated",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "1.24 kΩ ±1%",
+      "pred_str": "1.24 kΩ ±1%",
+      "colors_gt": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 494.8,
+      "angle_gt": -38.78,
+      "angle_pred": -38.8
+    },
+    {
+      "id": 17,
+      "filename": "res_17_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "56 kΩ ±10%",
+      "pred_str": "56 kΩ ±10%",
+      "colors_gt": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "colors_pred": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 511.7,
+      "angle_gt": 41.87,
+      "angle_pred": 41.9
+    },
+    {
+      "id": 18,
+      "filename": "res_18_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "100 kΩ ±10%",
+      "pred_str": "100 kΩ ±10%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "yellow",
+        "silver"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "yellow",
+        "silver"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 521.8,
+      "angle_gt": -21.58,
+      "angle_pred": -21.6
+    },
+    {
+      "id": 19,
+      "filename": "res_19_rotated_5b.png",
+      "condition": "rotated",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "2.7 kΩ ±2%",
+      "pred_str": "2.7 kΩ ±2%",
+      "colors_gt": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 516.6,
+      "angle_gt": 19.89,
+      "angle_pred": 19.9
+    },
+    {
+      "id": 20,
+      "filename": "res_20_rotated_4b.png",
+      "condition": "rotated",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "750 Ω ±5%",
+      "pred_str": "750 Ω ±5%",
+      "colors_gt": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 517.3,
+      "angle_gt": -18.27,
+      "angle_pred": -18.3
+    },
+    {
+      "id": 21,
+      "filename": "res_21_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "4.7 kΩ ±5%",
+      "pred_str": "4.7 kΩ ±5%",
+      "colors_gt": [
+        "yellow",
+        "violet",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "yellow",
+        "violet",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 490.3,
+      "angle_gt": 9.94,
+      "angle_pred": 9.9
+    },
+    {
+      "id": 22,
+      "filename": "res_22_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "56 kΩ ±10%",
+      "pred_str": "56 kΩ ±5%",
+      "colors_gt": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "colors_pred": [
+        "green",
+        "blue",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 3,
+      "elapsed_ms": 470.7,
+      "angle_gt": -10.35,
+      "angle_pred": -10.3
+    },
+    {
+      "id": 23,
+      "filename": "res_23_warm_light_5b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "49.9 kΩ ±0.25%",
+      "pred_str": "49.9 kΩ ±0.25%",
+      "colors_gt": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "colors_pred": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 498.0,
+      "angle_gt": -5.94,
+      "angle_pred": -6.1
+    },
+    {
+      "id": 24,
+      "filename": "res_24_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "820 Ω ±2%",
+      "pred_str": "820 Ω ±2%",
+      "colors_gt": [
+        "gray",
+        "red",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "gray",
+        "red",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 516.1,
+      "angle_gt": -14.23,
+      "angle_pred": -14.3
+    },
+    {
+      "id": 25,
+      "filename": "res_25_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "750 Ω ±5%",
+      "pred_str": "750 Ω ±5%",
+      "colors_gt": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 500.8,
+      "angle_gt": 12.16,
+      "angle_pred": 12.1
+    },
+    {
+      "id": 26,
+      "filename": "res_26_warm_light_5b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "1.24 kΩ ±1%",
+      "pred_str": "1.24 kΩ ±2%",
+      "colors_gt": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 4,
+      "elapsed_ms": 493.1,
+      "angle_gt": 9.88,
+      "angle_pred": 9.8
+    },
+    {
+      "id": 27,
+      "filename": "res_27_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "470 Ω ±5%",
+      "pred_str": "470 Ω ±5%",
+      "colors_gt": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 481.8,
+      "angle_gt": 5.66,
+      "angle_pred": 5.7
+    },
+    {
+      "id": 28,
+      "filename": "res_28_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 2,
+      "gt_str": "2.2 kΩ ±5%",
+      "pred_str": "Indeterminado Indeterminado",
+      "colors_gt": [
+        "red",
+        "red",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "red",
+        "red"
+      ],
+      "band_count_ok": false,
+      "resistance_ok": false,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 0,
+      "elapsed_ms": 443.2,
+      "angle_gt": -1.23,
+      "angle_pred": 0.7
+    },
+    {
+      "id": 29,
+      "filename": "res_29_warm_light_5b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "2.7 kΩ ±2%",
+      "pred_str": "27 kΩ ±2%",
+      "colors_gt": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "red",
+        "violet",
+        "black",
+        "red",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": false,
+      "tolerance_ok": true,
+      "full_ok": false,
+      "band_color_hits": 4,
+      "elapsed_ms": 461.6,
+      "angle_gt": 7.16,
+      "angle_pred": 7.1
+    },
+    {
+      "id": 30,
+      "filename": "res_30_warm_light_4b.png",
+      "condition": "warm_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "68 kΩ ±5%",
+      "pred_str": "68 kΩ ±5%",
+      "colors_gt": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "colors_pred": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 436.7,
+      "angle_gt": -7.98,
+      "angle_pred": -8.1
+    },
+    {
+      "id": 31,
+      "filename": "res_31_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "220 Ω ±5%",
+      "pred_str": "220 Ω ±5%",
+      "colors_gt": [
+        "red",
+        "red",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "red",
+        "red",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 476.1,
+      "angle_gt": 3.07,
+      "angle_pred": 3.0
+    },
+    {
+      "id": 32,
+      "filename": "res_32_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "470 Ω ±5%",
+      "pred_str": "470 Ω ±5%",
+      "colors_gt": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 463.0,
+      "angle_gt": -2.0,
+      "angle_pred": -1.9
+    },
+    {
+      "id": 33,
+      "filename": "res_33_cool_light_5b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "49.9 kΩ ±0.25%",
+      "pred_str": "49.9 kΩ ±0.25%",
+      "colors_gt": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "colors_pred": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 495.6,
+      "angle_gt": -6.84,
+      "angle_pred": -6.5
+    },
+    {
+      "id": 34,
+      "filename": "res_34_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "10 kΩ ±5%",
+      "pred_str": "10 kΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "orange",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 466.1,
+      "angle_gt": 1.92,
+      "angle_pred": 2.0
+    },
+    {
+      "id": 35,
+      "filename": "res_35_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "68 kΩ ±5%",
+      "pred_str": "68 kΩ ±5%",
+      "colors_gt": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "colors_pred": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 507.3,
+      "angle_gt": -12.11,
+      "angle_pred": -12.3
+    },
+    {
+      "id": 36,
+      "filename": "res_36_cool_light_5b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "1.24 kΩ ±1%",
+      "pred_str": "1.24 kΩ ±1%",
+      "colors_gt": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 514.6,
+      "angle_gt": 13.59,
+      "angle_pred": 13.6
+    },
+    {
+      "id": 37,
+      "filename": "res_37_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "9.1 kΩ ±1%",
+      "pred_str": "9.1 kΩ ±1%",
+      "colors_gt": [
+        "white",
+        "brown",
+        "red",
+        "brown"
+      ],
+      "colors_pred": [
+        "white",
+        "brown",
+        "red",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 508.3,
+      "angle_gt": 10.99,
+      "angle_pred": 11.3
+    },
+    {
+      "id": 38,
+      "filename": "res_38_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "100 Ω ±5%",
+      "pred_str": "100 Ω ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 490.7,
+      "angle_gt": 14.7,
+      "angle_pred": 14.7
+    },
+    {
+      "id": 39,
+      "filename": "res_39_cool_light_5b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "2.7 kΩ ±2%",
+      "pred_str": "2.7 kΩ ±2%",
+      "colors_gt": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 483.6,
+      "angle_gt": 0.59,
+      "angle_pred": 0.6
+    },
+    {
+      "id": 40,
+      "filename": "res_40_cool_light_4b.png",
+      "condition": "cool_light",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "1 kΩ ±5%",
+      "pred_str": "1 kΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 508.8,
+      "angle_gt": 8.37,
+      "angle_pred": 8.3
+    },
+    {
+      "id": 41,
+      "filename": "res_41_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "1 MΩ ±5%",
+      "pred_str": "1 MΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "green",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "green",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 506.1,
+      "angle_gt": -0.35,
+      "angle_pred": -0.4
+    },
+    {
+      "id": 42,
+      "filename": "res_42_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "9.1 kΩ ±1%",
+      "pred_str": "120 Ω ±5%",
+      "colors_gt": [
+        "white",
+        "brown",
+        "red",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": false,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 0,
+      "elapsed_ms": 518.5,
+      "angle_gt": -1.27,
+      "angle_pred": -1.1
+    },
+    {
+      "id": 43,
+      "filename": "res_43_specular_noisy_5b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 5,
+      "num_bands_pred": 2,
+      "gt_str": "49.9 kΩ ±0.25%",
+      "pred_str": "Indeterminado Indeterminado",
+      "colors_gt": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "colors_pred": [
+        "red",
+        "blue"
+      ],
+      "band_count_ok": false,
+      "resistance_ok": false,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 0,
+      "elapsed_ms": 502.7,
+      "angle_gt": 15.45,
+      "angle_pred": 15.0
+    },
+    {
+      "id": 44,
+      "filename": "res_44_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "330 Ω ±5%",
+      "pred_str": "330 Ω ±5%",
+      "colors_gt": [
+        "orange",
+        "orange",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "orange",
+        "orange",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 548.1,
+      "angle_gt": 0.45,
+      "angle_pred": 0.4
+    },
+    {
+      "id": 45,
+      "filename": "res_45_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "1 kΩ ±5%",
+      "pred_str": "1 kΩ ±5%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 519.3,
+      "angle_gt": 8.78,
+      "angle_pred": 8.7
+    },
+    {
+      "id": 46,
+      "filename": "res_46_specular_noisy_5b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "1.24 kΩ ±1%",
+      "pred_str": "1.24 kΩ ±1%",
+      "colors_gt": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 457.5,
+      "angle_gt": 1.78,
+      "angle_pred": 1.8
+    },
+    {
+      "id": 47,
+      "filename": "res_47_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "56 kΩ ±10%",
+      "pred_str": "56 kΩ ±10%",
+      "colors_gt": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "colors_pred": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 518.0,
+      "angle_gt": -12.47,
+      "angle_pred": -11.5
+    },
+    {
+      "id": 48,
+      "filename": "res_48_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "100 kΩ ±10%",
+      "pred_str": "100 kΩ ±0.05%",
+      "colors_gt": [
+        "brown",
+        "black",
+        "yellow",
+        "silver"
+      ],
+      "colors_pred": [
+        "brown",
+        "black",
+        "yellow",
+        "gray"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 3,
+      "elapsed_ms": 508.0,
+      "angle_gt": -19.43,
+      "angle_pred": -20.3
+    },
+    {
+      "id": 49,
+      "filename": "res_49_specular_noisy_5b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "2.7 kΩ ±2%",
+      "pred_str": "2.7 kΩ ±2%",
+      "colors_gt": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 519.2,
+      "angle_gt": 8.62,
+      "angle_pred": 8.7
+    },
+    {
+      "id": 50,
+      "filename": "res_50_specular_noisy_4b.png",
+      "condition": "specular_noisy",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "750 Ω ±5%",
+      "pred_str": "750 Ω ±5%",
+      "colors_gt": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 498.5,
+      "angle_gt": -7.56,
+      "angle_pred": -7.6
+    },
+    {
+      "id": 51,
+      "filename": "res_51_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 2,
+      "gt_str": "4.7 kΩ ±5%",
+      "pred_str": "Indeterminado Indeterminado",
+      "colors_gt": [
+        "yellow",
+        "violet",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "violet",
+        "red"
+      ],
+      "band_count_ok": false,
+      "resistance_ok": false,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 0,
+      "elapsed_ms": 469.0,
+      "angle_gt": -27.41,
+      "angle_pred": -25.2
+    },
+    {
+      "id": 52,
+      "filename": "res_52_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "56 kΩ ±10%",
+      "pred_str": "56 kΩ ±10%",
+      "colors_gt": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "colors_pred": [
+        "green",
+        "blue",
+        "orange",
+        "silver"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 492.7,
+      "angle_gt": 41.77,
+      "angle_pred": 41.2
+    },
+    {
+      "id": 53,
+      "filename": "res_53_hard_5b.png",
+      "condition": "hard",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "49.9 kΩ ±0.25%",
+      "pred_str": "49.9 kΩ ±0.25%",
+      "colors_gt": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "colors_pred": [
+        "yellow",
+        "white",
+        "white",
+        "red",
+        "blue"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 493.8,
+      "angle_gt": -44.36,
+      "angle_pred": -44.5
+    },
+    {
+      "id": 54,
+      "filename": "res_54_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "820 Ω ±2%",
+      "pred_str": "820 Ω ±2%",
+      "colors_gt": [
+        "gray",
+        "red",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "gray",
+        "red",
+        "brown",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 469.9,
+      "angle_gt": -37.68,
+      "angle_pred": -37.7
+    },
+    {
+      "id": 55,
+      "filename": "res_55_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 2,
+      "gt_str": "750 Ω ±5%",
+      "pred_str": "Indeterminado Indeterminado",
+      "colors_gt": [
+        "violet",
+        "green",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "green",
+        "red"
+      ],
+      "band_count_ok": false,
+      "resistance_ok": false,
+      "tolerance_ok": false,
+      "full_ok": false,
+      "band_color_hits": 0,
+      "elapsed_ms": 466.1,
+      "angle_gt": -46.74,
+      "angle_pred": -46.1
+    },
+    {
+      "id": 56,
+      "filename": "res_56_hard_5b.png",
+      "condition": "hard",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "1.24 kΩ ±1%",
+      "pred_str": "1.24 kΩ ±1%",
+      "colors_gt": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "colors_pred": [
+        "brown",
+        "red",
+        "yellow",
+        "brown",
+        "brown"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 5,
+      "elapsed_ms": 454.4,
+      "angle_gt": -33.32,
+      "angle_pred": -33.5
+    },
+    {
+      "id": 57,
+      "filename": "res_57_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "470 Ω ±5%",
+      "pred_str": "4.7 kΩ ±5%",
+      "colors_gt": [
+        "yellow",
+        "violet",
+        "brown",
+        "gold"
+      ],
+      "colors_pred": [
+        "yellow",
+        "violet",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": false,
+      "tolerance_ok": true,
+      "full_ok": false,
+      "band_color_hits": 3,
+      "elapsed_ms": 469.0,
+      "angle_gt": 32.09,
+      "angle_pred": 32.1
+    },
+    {
+      "id": 58,
+      "filename": "res_58_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "2.2 kΩ ±5%",
+      "pred_str": "2.2 kΩ ±5%",
+      "colors_gt": [
+        "red",
+        "red",
+        "red",
+        "gold"
+      ],
+      "colors_pred": [
+        "red",
+        "red",
+        "red",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 433.1,
+      "angle_gt": 29.21,
+      "angle_pred": 29.2
+    },
+    {
+      "id": 59,
+      "filename": "res_59_hard_5b.png",
+      "condition": "hard",
+      "num_bands_gt": 5,
+      "num_bands_pred": 5,
+      "gt_str": "2.7 kΩ ±2%",
+      "pred_str": "270 kΩ ±2%",
+      "colors_gt": [
+        "red",
+        "violet",
+        "black",
+        "brown",
+        "red"
+      ],
+      "colors_pred": [
+        "red",
+        "violet",
+        "black",
+        "orange",
+        "red"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": false,
+      "tolerance_ok": true,
+      "full_ok": false,
+      "band_color_hits": 4,
+      "elapsed_ms": 459.1,
+      "angle_gt": 30.06,
+      "angle_pred": 30.1
+    },
+    {
+      "id": 60,
+      "filename": "res_60_hard_4b.png",
+      "condition": "hard",
+      "num_bands_gt": 4,
+      "num_bands_pred": 4,
+      "gt_str": "68 kΩ ±5%",
+      "pred_str": "68 kΩ ±5%",
+      "colors_gt": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "colors_pred": [
+        "blue",
+        "gray",
+        "orange",
+        "gold"
+      ],
+      "band_count_ok": true,
+      "resistance_ok": true,
+      "tolerance_ok": true,
+      "full_ok": true,
+      "band_color_hits": 4,
+      "elapsed_ms": 414.3,
+      "angle_gt": -27.87,
+      "angle_pred": -27.9
+    }
+  ]
+}

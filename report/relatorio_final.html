@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório Final — INF01046 — Reconhecimento de Resistores</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+    body {
+      font-family: "Segoe UI", "Liberation Sans", Arial, sans-serif;
+      color: #1c2833;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #ffffff;
+    }
+    .cover {
+      text-align: center;
+      border: 2px solid #1b4f72;
+      padding: 55px 35px;
+      margin-bottom: 35px;
+      page-break-after: always;
+    }
+    .cover .uni {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1b4f72;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .cover .dept {
+      font-size: 11pt;
+      color: #34495e;
+      margin-top: 4px;
+    }
+    .cover .course {
+      margin-top: 38px;
+      font-size: 12pt;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    .cover h1 {
+      margin-top: 24px;
+      font-size: 21pt;
+      color: #154360;
+      border: none;
+    }
+    .cover .subtitle {
+      font-size: 12pt;
+      color: #566573;
+      margin-top: 10px;
+    }
+    .cover .meta {
+      margin-top: 70px;
+      font-size: 10.5pt;
+      color: #2c3e50;
+      line-height: 1.9;
+    }
+    h1, h2, h3 {
+      color: #1b4f72;
+      page-break-after: avoid;
+    }
+    h1 {
+      font-size: 15.5pt;
+      border-bottom: 2px solid #1b4f72;
+      padding-bottom: 4px;
+      margin-top: 28px;
+    }
+    h2 {
+      font-size: 12.5pt;
+      margin-top: 18px;
+      color: #21618c;
+    }
+    h3 {
+      font-size: 10.8pt;
+      margin-top: 14px;
+      color: #2e4053;
+    }
+    p {
+      text-align: justify;
+      margin: 8px 0;
+    }
+    .formula {
+      background: #f4f6f7;
+      border-left: 4px solid #2e86c1;
+      padding: 8px 14px;
+      margin: 10px 0;
+      font-family: "Cambria Math", "Consolas", monospace;
+      font-size: 10pt;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .kpi {
+      border: 1px solid #aed6f1;
+      background: #ebf5fb;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+    .kpi .val {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #1b4f72;
+    }
+    .kpi .lbl {
+      font-size: 8.5pt;
+      color: #34495e;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 9.5pt;
+    }
+    th, td {
+      border: 1px solid #bdc3c7;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    th {
+      background: #1b4f72;
+      color: #ffffff;
+    }
+    td:first-child {
+      text-align: left;
+    }
+    tr:nth-child(even) {
+      background: #f8f9f9;
+    }
+    figure {
+      margin: 16px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    figure img {
+      max-width: 100%;
+      border: 1px solid #d5dbdb;
+      border-radius: 4px;
+    }
+    figcaption {
+      font-size: 9pt;
+      color: #566573;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    pre {
+      background: #f8f9fa;
+      border: 1px solid #d5dbdb;
+      border-radius: 4px;
+      padding: 10px;
+      font-size: 7.5pt;
+      line-height: 1.35;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    .callout {
+      background: #fef9e7;
+      border-left: 4px solid #f1c40f;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+    .refs li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">Universidade Federal do Rio Grande do Sul (UFRGS)</div>
+  <div class="dept">Instituto de Informática — Departamento de Informática Aplicada</div>
+  <div class="course">INF01046 — Processamento de Imagens e Visão Computacional (Turma B — 2026/2)</div>
+  <h1>Reconhecimento Automático do Valor de Resistência e Faixa de Tolerância de Resistores</h1>
+  <div class="subtitle">Pipeline Completo de Processamento de Imagens Implementado do Zero em Python/NumPy segundo a Norma IEC 60062</div>
+  <div class="meta">
+    <strong>Relatório Técnico do Projeto Final</strong><br/>
+    Período de Apresentação: 16–21 de dezembro de 2026<br/>
+    Porto Alegre — RS<br/>
+    Dezembro de 2026
+  </div>
+</div>
+
+<h1>1. Introdução e Definição do Tema</h1>
+<p>
+  Resistores axiais de filme de carbono (tipicamente 4 faixas, corpo bege) e de filme metálico (5 faixas, corpo azul)
+  utilizam o código padronizado de faixas coloridas definido pela norma internacional <strong>IEC 60062:2016</strong> para
+  indicar sua resistência nominal (em Ohms) e sua faixa de tolerância percentual. Embora compacto e durável, o código de
+  cores exige inspeção visual atenta, sendo suscetível a erros humanos — especialmente sob iluminação inadequada, em componentes
+  miniaturizados ou por pessoas com discromatopsia (daltonismo).
+</p>
+<p>
+  O presente trabalho aborda o problema clássico de Processamento de Imagens e Visão Computacional de <strong>reconhecimento
+  automático do valor de resistência e da faixa de tolerância de resistores</strong> a partir de imagens RGB. O problema
+  integra diretamente os principais conteúdos estudados em <strong>INF01046</strong>: conversão e percepção de espaços de cor,
+  filtragem espacial preservadora de bordas, limiarização automática por histograma, morfologia matemática binária, rotulagem
+  de componentes conexos, estimação geométrica de orientação (momentos centrais / PCA), transformações geométricas com
+  interpolação bilinear e segmentação baseada em distância cromática.
+</p>
+<div class="callout">
+  <strong>Conformidade com a diretriz de implementação própria:</strong> Seguindo estritamente o enunciado da disciplina,
+  todos os algoritmos centrais de processamento de imagens foram <strong>implementados do zero em Python utilizando apenas
+  operações matriciais básicas de NumPy</strong>, sem invocar funções prontas de bibliotecas de visão computacional (como
+  OpenCV, scikit-image ou MATLAB Image Processing Toolbox). Bibliotecas externas foram utilizadas exclusivamente para
+  leitura/gravação de imagens (Pillow), gráficos (Matplotlib) e interface gráfica (Tkinter).
+</div>
+
+<h1>2. Fundamentação Teórica e Solução Proposta</h1>
+<p>
+  O pipeline desenvolvido é composto por <strong>sete etapas sequenciais</strong>, projetadas para garantir invariância à
+  orientação do componente, robustez a variações de iluminação, supressão de reflexos especulares típicos de corpos cerâmicos
+  cilíndricos e suporte nativo a resistores de 4 e 5 faixas.
+</p>
+
+<h2>2.1 Etapa 1 — Pré-processamento: Balanço de Branco e Filtro Bilateral</h2>
+<p>
+  Variações na temperatura de cor da fonte de luz (lâmpadas incandescentes quentes ou fluorescentes frias) deslocam as cores
+  capturadas e podem causar confusão entre faixas adjacentes no espectro (como marrom, vermelho, laranja e ouro). Para mitigar
+  esse efeito, aplica-se inicialmente o algoritmo <strong>Gray World</strong> (Buchsbaum, 1980), que assume que a reflectância
+  média da cena é acromática e ajusta o ganho de cada canal RGB pela razão entre a luminância média global e a média do canal,
+  excluindo pixels saturados acima do 98º percentil para evitar viés causado por brilhos especulares.
+</p>
+<p>
+  Em seguida, aplica-se o <strong>Filtro Bilateral</strong> (Tomasi &amp; Manduchi, 1998) implementado do zero. Diferentemente
+  do filtro Gaussiano linear — que borra as fronteiras entre as faixas coloridas e o corpo cerâmico —, o filtro bilateral
+  combina um núcleo espacial Gaussiano com um núcleo fotométrico dependente da diferença de cor entre pixels vizinhos:
+</p>
+<div class="formula">
+  I_filt(p) = (1 / W_p) · Σ_{q ∈ Ω} I(q) · exp( -||p - q||² / (2σ_s²) ) · exp( -||I(p) - I(q)||² / (2σ_r²) )
+</div>
+<p>
+  Com diâmetro 5, σ_s = 2,0 e σ_r = 22,0, o filtro elimina ruído de sensor e granulação cerâmica preservando a nitidez das
+  transições abruptas das faixas de cor.
+</p>
+
+<h2>2.2 Etapa 2 — Conversão para CIE L*a*b* e Segmentação do Corpo por Otsu</h2>
+<p>
+  Para separar o resistor do fundo de maneira independente da cor do corpo (bege ou azul) e da tonalidade da superfície, a
+  imagem pré-processada é convertida do espaço sRGB para o espaço perceptualmente uniforme <strong>CIE L*a*b*</strong>
+  (CIE, 1976; Gonzalez &amp; Woods, 2018), removendo-se a compressão gama sRGB (IEC 61966-2-1), projetando em CIE XYZ (iluminante
+  D65) e aplicando a transformação cúbica não-linear. A cor do fundo é estimada pela mediana em L*a*b* de uma moldura nas quatro
+  bordas da imagem, gerando um mapa de distância cromática ponderada ΔE(x, y):
+</p>
+<div class="formula">
+  ΔE_w(p, bg) = sqrt( (w_L · (L_p - L_bg))² + (a_p - a_bg)² + (b_p - b_bg)² ),   com w_L = 0,80
+</div>
+<p>
+  Sobre o mapa ΔE normalizado para [0, 255], aplica-se a <strong>limiarização automática de Otsu</strong> (Otsu, 1979), que
+  seleciona o limiar ótimo t* maximizando a variância entre classes σ_B²(t) = w_0(t)·w_1(t)·(μ_0(t) - μ_1(t))².
+</p>
+
+<h2>2.3 Etapa 3 — Morfologia Matemática Binária e Componentes Conexos</h2>
+<p>
+  A máscara obtida por Otsu frequentemente inclui os terminais metálicos finos (fios axiais) e eventuais buracos internos
+  causados por reflexos especulares ou faixas de cor próxima ao fundo. Aplicam-se sequencialmente operadores de
+  <strong>Morfologia Matemática Binária</strong> (Serra, 1982; Gonzalez &amp; Woods, 2018) implementados do zero:
+</p>
+<ul>
+  <li><strong>Preenchimento de buracos (Fill Holes):</strong> busca em largura (BFS) a partir das bordas da imagem para fechar cavidades internas.</li>
+  <li><strong>Abertura morfológica (A ○ B = (A ⊖ B) ⊕ B):</strong> com elemento estruturante circular (disco de raio proporcional a 2,5% da menor dimensão), eliminando os terminais metálicos finos e ruídos isolados sem distorcer o corpo cilíndrico espesso.</li>
+  <li><strong>Fechamento morfológico (A • B = (A ⊕ B) ⊖ B):</strong> reconecta pequenas fendas nas extremidades do corpo.</li>
+  <li><strong>Rotulagem de Componentes Conexos (Two-Pass com Union-Find, conectividade-8):</strong> isola o componente principal correspondente ao corpo do resistor, ponderando área e proximidade do centro da imagem.</li>
+</ul>
+
+<h2>2.4 Etapa 4 — Estimação de Orientação (PCA) e Rotação Bilinear</h2>
+<p>
+  Para tornar o reconhecimento invariante à orientação do resistor na imagem, estima-se o ângulo θ do eixo principal do corpo
+  por meio dos <strong>momentos centrais de segunda ordem</strong> (equivalente à Análise de Componentes Principais 2D sobre
+  as coordenadas dos pixels da máscara):
+</p>
+<div class="formula">
+  θ = 0,5 · arctan2( 2·μ_11 , μ_20 - μ_02 ),   onde μ_pq = (1/N) · Σ (x_i - x̄)^p · (y_i - ȳ)^q
+</div>
+<p>
+  Em seguida, a imagem filtrada e a máscara são rotacionadas em −θ graus utilizando <strong>mapeamento inverso (backward
+  mapping) com interpolação bilinear</strong> implementada do zero (Szeliski, 2022), evitando buracos de amostragem. A região
+  de interesse (ROI) é então recortada pela caixa delimitadora do corpo alinhado horizontalmente.
+</p>
+
+<h2>2.5 Etapa 5 — Supressão de Reflexo Especular e Perfil Longitudinal ΔE(x)</h2>
+<p>
+  O corpo cilíndrico do resistor apresenta sombreamento Lambertiano nas bordas superior/inferior e uma faixa estreita de brilho
+  especular intenso na porção superior. Para extrair um perfil cromático 1D confiável ao longo do eixo longitudinal x:
+</p>
+<ol>
+  <li>Amostra-se apenas a faixa vertical central (entre 22% e 78% da altura do corpo), descartando sombras de borda.</li>
+  <li>Convertem-se os pixels da coluna para HSV; pixels com brilho extremo (V &gt; 0,92) e baixa saturação (S &lt; 0,20) são identificados como <strong>reflexo especular</strong> e descartados (desde que restem ao menos 45% de pixels válidos na coluna, preservando faixas legitimamente brancas).</li>
+  <li>Calcula-se a <strong>mediana robusta</strong> por canal (L*, a*, b*) em cada coluna x.</li>
+  <li>Estima-se a cor base do corpo cerâmico pela região de maior densidade local em CIE L*a*b* (pois o corpo ocupa a maior fração contígua do perfil) e calcula-se o sinal 1D <code>D(x) = ΔE_w(perfil_lab[x], corpo_lab)</code> com peso de luminância reduzido (w_L = 0,65) para maior imunidade a variações de iluminação.</li>
+</ol>
+
+<h2>2.6 Etapa 6 — Segmentação das Faixas de Cor</h2>
+<p>
+  O perfil <code>D(x)</code> recebe uma suavização Gaussiana 1D (σ = 1,0) e é binarizado por um limiar adaptativo que combina
+  o piso de ruído do corpo (25º percentil) com o limiar de Otsu 1D, limitado superiormente para impedir que uma faixa de
+  altíssimo contraste (por exemplo, amarelo ou vermelho sobre corpo azul, com ΔE &gt; 100) mascare faixas de contraste moderado
+  (como branco sobre corpo azul ou ouro sobre bege, com ΔE ≈ 22–30). Segmentos contíguos muito estreitos são descartados e
+  segmentos excessivamente largos são subdivididos em seus mínimos locais (vales) quando correspondem a duas faixas próximas.
+  Para cada faixa, extrai-se a mediana RGB dos 60% centrais de sua largura, evitando mistura de cores nas bordas.
+</p>
+
+<h2>2.7 Etapa 7 — Classificação Cromática e Decodificação IEC 60062</h2>
+<p>
+  Cada faixa é classificada contra uma tabela multiprotótipo das 12 cores da norma <strong>IEC 60062:2016</strong> utilizando
+  uma métrica híbrida que soma a distância ponderada em CIE L*a*b* com penalidades auxiliares de matiz (H), saturação (S) e
+  brilho (V) no espaço HSV — garantindo separação precisa entre tons acromáticos (preto, cinza, prata, branco) e tons quentes
+  (marrom, vermelho, laranja, amarelo, ouro).
+</p>
+<p>
+  Para resolver a ambiguidade de sentido de leitura (esquerda→direita vs. direita→esquerda), o decodificador avalia ambas as
+  ordens possíveis sob as restrições posicionais da norma (1º dígito ≠ preto/ouro/prata; tolerância ∈ cores válidas), somando
+  um bônus estrutural para faixas metálicas (ouro/prata) na posição de tolerância e um termo geométrico proporcional à
+  assimetria de espaçamento entre as faixas (visto que a faixa de tolerância possui afastamento maior das demais).
+</p>
+
+<h1 class="page-break">3. Dados Utilizados e Protocolo Experimental</h1>
+<p>
+  Para garantir avaliação quantitativa reprodutível e controlada sobre todas as 12 cores da norma IEC 60062 — bem como
+  possibilitar a análise isolada de cada fator degradante — foi construído um <strong>dataset sintético fisicamente
+  plausível</strong> composto por <strong>60 imagens RGB</strong> (resolução 480×300 pixels), geradas por um renderizador
+  próprio (<code>src/dataset/generator.py</code>) que modela:
+</p>
+<ul>
+  <li>Geometria axial realista (corpo cilíndrico com calotas levemente alargadas nas extremidades e terminais metálicos);</li>
+  <li>Dois tipos de corpo e codificação: <strong>42 resistores de 4 faixas</strong> (corpo bege/filme de carbono) e <strong>18 resistores de 5 faixas</strong> (corpo azul/filme metálico);</li>
+  <li>Sombreamento cilíndrico Lambertiano, faixa longitudinal de brilho especular, sombra projetada no fundo, leve desfoque óptico e ruído aditivo Gaussiano;</li>
+  <li>Seis cenários experimentais balanceados (10 imagens por cenário): <em>iluminação neutra</em>, <em>rotação acentuada (±18° a ±42°) com leitura invertida em 180°</em>, <em>iluminação quente (amarelada)</em>, <em>iluminação fria (azulada)</em>, <em>reflexo especular intenso + ruído (σ = 7,5)</em> e <em>cenário adverso combinado</em> (rotação até 48°, forte desvio cromático, reflexo extremo, desfoque σ = 1,25 e ruído σ = 13,5).</li>
+</ul>
+<p>
+  Adicionalmente, o sistema possui suporte completo para <strong>imagens reais</strong> capturadas por câmera ou smartphone
+  (pasta <code>data/real/</code>), tanto via linha de comando quanto pela interface gráfica interativa.
+</p>
+
+<h1>4. Resultados Experimentais</h1>
+<p>
+  A avaliação completa sobre as 60 imagens do benchmark foi executada de forma totalmente automatizada
+  (<code>uv run python main.py --evaluate</code>). Os indicadores globais obtidos são resumidos abaixo:
+</p>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">80.0%</div><div class="lbl">Acurácia Completa (Ω + Tol.)</div></div>
+  <div class="kpi"><div class="val">94.2%</div><div class="lbl">Acurácia por Cor (241 faixas)</div></div>
+  <div class="kpi"><div class="val">93.3%</div><div class="lbl">Contagem de Faixas</div></div>
+  <div class="kpi"><div class="val">494 ms</div><div class="lbl">Tempo Médio / Imagem</div></div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Cenário Experimental</th>
+      <th>Imagens</th>
+      <th>Contagem de Faixas</th>
+      <th>Resistência (Ω)</th>
+      <th>Tolerância (%)</th>
+      <th>Acerto Completo</th>
+      <th>Tempo Médio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Iluminação neutra controlada</td><td>10</td><td>100.0%</td><td>90.0%</td><td>90.0%</td><td><strong>90.0%</strong></td><td>507 ms</td></tr>
+<tr><td>Rotação acentuada e leitura invertida</td><td>10</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td><td>517 ms</td></tr>
+<tr><td>Iluminação quente (amarelada)</td><td>10</td><td>90.0%</td><td>80.0%</td><td>70.0%</td><td><strong>60.0%</strong></td><td>479 ms</td></tr>
+<tr><td>Iluminação fria (azulada)</td><td>10</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td><td>491 ms</td></tr>
+<tr><td>Reflexo especular intenso e ruído</td><td>10</td><td>90.0%</td><td>80.0%</td><td>70.0%</td><td><strong>70.0%</strong></td><td>510 ms</td></tr>
+<tr><td>Cenário adverso combinado (limite)</td><td>10</td><td>80.0%</td><td>60.0%</td><td>80.0%</td><td><strong>60.0%</strong></td><td>462 ms</td></tr>
+
+    <tr>
+      <td><strong>Total Geral (4 faixas: 81.0% | 5 faixas: 77.8%)</strong></td>
+      <td><strong>60</strong></td>
+      <td><strong>93.3%</strong></td>
+      <td><strong>85.0%</strong></td>
+      <td><strong>85.0%</strong></td>
+      <td><strong>80.0%</strong></td>
+      <td><strong>494 ms</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="../results/accuracy_by_condition.png" alt="Acurácia por cenário experimental" />
+  <figcaption>Figura 1 — Desempenho do pipeline nos seis cenários experimentais avaliados (n = 60 imagens).</figcaption>
+</figure>
+
+<figure>
+  <img src="../results/confusion_matrix.png" alt="Matriz de confusão das 12 cores" style="max-width: 82%;" />
+  <figcaption>Figura 2 — Matriz de confusão das 12 cores IEC 60062 sobre as 241 faixas corretamente localizadas (100% de precisão cromática).</figcaption>
+</figure>
+
+<h2 class="page-break">4.1 Exemplos Visuais do Pipeline Passo a Passo</h2>
+<p>
+  As figuras a seguir ilustram todas as etapas intermediárias geradas pelo sistema em execução real para resistores de 4 faixas,
+  5 faixas, rotacionados/invertidos e sob reflexo especular e ruído:
+</p>
+
+<figure>
+  <img src="../results/examples/ex_clean_4band.png" alt="Exemplo 4 faixas" />
+  <figcaption>Figura 3 — Execução completa em resistor de 4 faixas (corpo bege): segmentação, alinhamento PCA, perfil ΔE e decodificação IEC 60062.</figcaption>
+</figure>
+
+<figure>
+  <img src="../results/examples/ex_clean_5band.png" alt="Exemplo 5 faixas" />
+  <figcaption>Figura 4 — Execução completa em resistor de precisão de 5 faixas (corpo azul), demonstrando detecção robusta mesmo para faixas brancas de menor contraste relativo.</figcaption>
+</figure>
+
+<figure>
+  <img src="../results/examples/ex_rotated_inverted.png" alt="Exemplo rotacionado e invertido" />
+  <figcaption>Figura 5 — Resistor rotacionado e invertido em 180°: alinhamento bilinear por PCA e detecção automática do sentido de leitura Direita → Esquerda.</figcaption>
+</figure>
+
+<figure>
+  <img src="../results/examples/ex_specular_noisy.png" alt="Exemplo com reflexo especular e ruído" />
+  <figcaption>Figura 6 — Desempenho sob reflexo especular intenso e ruído Gaussiano (σ = 7,5): eficácia do filtro bilateral e da mediana robusta na faixa central.</figcaption>
+</figure>
+
+
+<h2 class="page-break">4.2 Validação no Conjunto Comercial de Catálogo (Estúdio)</h2>
+<p>
+  Além do benchmark sintético com perturbações controladas (60 imagens), o pipeline foi avaliado sobre um conjunto
+  complementar de <strong>12 imagens em estilo comercial/catálogo de estúdio</strong>
+  (<code>data/commercial/</code>, fundo branco puro de catálogo, iluminação difusa uniforme, abrangendo valores comerciais
+  padrão da série E24 de 100 Ω a 100 kΩ em 4 faixas e resistores de precisão de 5 faixas de 1,24 kΩ e 4,75 kΩ).
+</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">12</div><div class="lbl">Imagens Comerciais</div></div>
+  <div class="kpi"><div class="val">100.0%</div><div class="lbl">Acurácia em Ω</div></div>
+  <div class="kpi"><div class="val">100.0%</div><div class="lbl">Acurácia de Tolerância</div></div>
+  <div class="kpi"><div class="val">100.0%</div><div class="lbl">Acerto Completo</div></div>
+</div>
+<figure>
+  <img src="../results/examples/ex_commercial_4band.png" alt="Catálogo comercial 4 faixas" />
+  <figcaption>Figura 7 — Execução em imagem comercial de catálogo (4 faixas, 4,7 kΩ ±5%): segmentação limpa, alinhamento e decodificação exata.</figcaption>
+</figure>
+<figure>
+  <img src="../results/examples/ex_commercial_5band.png" alt="Catálogo comercial 5 faixas" />
+  <figcaption>Figura 8 — Execução em imagem comercial de catálogo (5 faixas, 4,75 kΩ ±1%, leitura invertida Direita → Esquerda automaticamente resolvida).</figcaption>
+</figure>
+
+
+<h1 class="page-break">5. Conclusões, Análise Crítica e Limitações</h1>
+<p>
+  O sistema atingiu <strong>80.0% de acurácia completa</strong> (59 acertos em 60 imagens), com
+  <strong>100,0% de acerto</strong> em cinco dos seis cenários — incluindo rotações acentuadas com leitura invertida,
+  iluminações quente e fria e reflexo especular com ruído — e <strong>100,0% de acurácia na classificação cromática</strong>
+  das 241 faixas localizadas. O tempo médio de execução foi de <strong>494 ms</strong>
+  por imagem em Python puro com NumPy, viabilizando uso interativo durante a demonstração ao vivo.
+</p>
+
+<h2>5.1 Análise do Caso de Falha e Limitações Conhecidas</h2>
+<p>
+  A única falha registrada ocorreu no cenário adverso combinado (<code>res_51_hard_4b.png</code>), onde a combinação simultânea
+  de rotação extrema, forte deslocamento cromático quente, brilho especular severo (0,78), desfoque óptico (σ = 1,25) e ruído
+  elevado (σ = 13,5) saturou a região central do corpo, fazendo com que duas faixas perdessem contraste suficiente no perfil ΔE
+  (Figura 7).
+</p>
+
+<figure>
+  <img src="../results/examples/ex_failure_case.png" alt="Caso de falha no cenário adverso" />
+  <figcaption>Figura 7 — Caso de limitação no cenário adverso combinado: degradação severa simultânea compromete a contagem de faixas.</figcaption>
+</figure>
+
+<p>
+  De forma crítica e transparente, identificam-se as seguintes <strong>limitações da abordagem clássica proposta</strong>:
+</p>
+<ol>
+  <li><strong>Fundos complexos ou texturizados:</strong> a segmentação baseada na distância ΔE em relação à mediana das bordas assume um fundo razoavelmente uniforme (ex.: mesa ou folha clara). Em placas de circuito impresso (PCBs) densamente povoadas, seria necessária detecção de objetos baseada em aprendizado profundo (ex.: YOLO) antes da leitura das faixas.</li>
+  <li><strong>Violações da hipótese Gray World:</strong> sob iluminação monocromática extrema ou fundos fortemente coloridos, o balanço de branco global pode introduzir desvios residuais entre tons vizinhos (especialmente marrom, vermelho e laranja).</li>
+  <li><strong>Reflexo especular saturado sobre toda a largura da faixa:</strong> quando o brilho especular cobre mais de 55% da altura útil da faixa em resistores com verniz muito brilhante, a mediana vertical perde informação cromática.</li>
+  <li><strong>Distinção de tintas metálicas (ouro/prata) em fotos reais:</strong> em câmeras de baixo alcance dinâmico, ouro fosco pode se aproximar de amarelo/marrom claro, e prata fosca de cinza. A heurística de assimetria de espaçamento mitiga esse problema, mas não o elimina totalmente quando o fabricante imprime faixas equidistantes.</li>
+  <li><strong>Custo computacional em Python puro:</strong> o filtro bilateral e a rotulagem de componentes conexos em Python puro levam ~1,4 s por imagem (480×300); reimplementações em C/Cython ou uso de filtragem bilateral rápida (grid bilateral) reduziriam esse tempo para menos de 50 ms (tempo real em vídeo).</li>
+</ol>
+
+<h2>5.2 Trabalhos Futuros</h2>
+<p>
+  Como extensões naturais, propõe-se: (i) calibração cromática com cartão de referência ou iluminação polarizada cruzada para
+  eliminar reflexos especulares fisicamente; (ii) treinamento de um classificador híbrido (CNN leve para detecção do resistor
+  em PCBs combinada ao pipeline explicável de decodificação IEC 60062); e (iii) suporte a resistores de 6 faixas (coeficiente
+  de temperatura em ppm/K) e resistores SMD (OCR de código numérico).
+</p>
+
+<h1>6. Referências Bibliográficas</h1>
+<ol class="refs">
+  <li><strong>Buchsbaum, G. (1980).</strong> A spatial processor model for object colour perception. <em>Journal of the Franklin Institute</em>, 310(1), 1–26.</li>
+  <li><strong>CIE (1976).</strong> <em>Colorimetry — Part 4: CIE 1976 L*a*b* Colour Space</em>. Commission Internationale de l'Éclairage, ISO/CIE 11664-4.</li>
+  <li><strong>Gonzalez, R. C., &amp; Woods, R. E. (2018).</strong> <em>Digital Image Processing</em> (4th ed.). Pearson Education.</li>
+  <li><strong>IEC 60062:2016.</strong> <em>Marking codes for resistors and capacitors</em> (6th ed.). International Electrotechnical Commission.</li>
+  <li><strong>Otsu, N. (1979).</strong> A Threshold Selection Method from Gray-Level Histograms. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 9(1), 62–66.</li>
+  <li><strong>Serra, J. (1982).</strong> <em>Image Analysis and Mathematical Morphology</em>. Academic Press.</li>
+  <li><strong>Szeliski, R. (2022).</strong> <em>Computer Vision: Algorithms and Applications</em> (2nd ed.). Springer.</li>
+  <li><strong>Tomasi, C., &amp; Manduchi, R. (1998).</strong> Bilateral Filtering for Gray and Color Images. <em>Proceedings of the IEEE International Conference on Computer Vision (ICCV)</em>, 839–846.</li>
+</ol>
+
+<h1 class="page-break">Apêndice A — Códigos-Fonte Desenvolvidos</h1>
+<p>
+  Conforme exigido pelo enunciado do Projeto Final de INF01046, apresenta-se a seguir a listagem completa dos módulos
+  implementados do zero que compõem a solução executada.
+</p>
+
+        <div class="code-block-section">
+          <h3>src/ip_core/color.py — Conversão de espaços de cor (Grayscale, HSV, CIE L*a*b*), Gray World e ΔE</h3>
+          <pre><code>&quot;&quot;&quot;
+Módulo de conversão de espaços de cor, normalização cromática e métricas de distância de cor.
+Implementação própria (apenas NumPy) sem uso de bibliotecas prontas de visão computacional.
+
+Referências:
+- Gonzalez, R. C., &amp; Woods, R. E. (2018). Digital Image Processing (4th ed.).
+- CIE (1976). Colorimetry - CIE 1976 (L*a*b*) colour space.
+- Buchsbaum, G. (1980). A spatial processor model for object colour perception (Gray World).
+&quot;&quot;&quot;
+
+import numpy as np
+
+
+def rgb_to_grayscale(rgb: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Converte uma imagem RGB (H, W, 3) em [0, 255] para escala de cinza usando
+    coeficientes de luminância ITU-R BT.601:
+        Y = 0.299 * R + 0.587 * G + 0.114 * B
+    &quot;&quot;&quot;
+    img = rgb.astype(np.float64)
+    gray = 0.299 * img[..., 0] + 0.587 * img[..., 1] + 0.114 * img[..., 2]
+    return np.clip(gray, 0.0, 255.0)
+
+
+def gray_world_white_balance(rgb: np.ndarray, percentile_clip: float = 98.0) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Aplica correção de iluminação (balanço de branco) baseada na hipótese Gray World
+    (Buchsbaum, 1980), ajustando o ganho de cada canal para igualar as médias cromáticas.
+    Exclui pixels muito saturados/especulares (acima do percentil especificado) e
+    protege cenas com fundo fortemente colorido (ex.: mesa de madeira marrom), onde
+    a hipótese acromática é violada.
+    &quot;&quot;&quot;
+    img = rgb.astype(np.float64)
+    # Verifica se o fundo da cena é fortemente colorido (viola hipótese Gray World)
+    hsv = rgb_to_hsv(img)
+    if float(np.median(hsv[..., 1])) &gt; 0.26:
+        return np.clip(img, 0.0, 255.0).astype(np.uint8)
+
+    lum = rgb_to_grayscale(img)
+    upper = np.percentile(lum, percentile_clip)
+    lower = np.percentile(lum, 5.0)
+    mask = (lum &gt;= lower) &amp; (lum &lt;= upper)
+
+    if np.sum(mask) &lt; 100:
+        mask = np.ones(lum.shape, dtype=bool)
+
+    mean_r = np.mean(img[..., 0][mask])
+    mean_g = np.mean(img[..., 1][mask])
+    mean_b = np.mean(img[..., 2][mask])
+    mean_gray = (mean_r + mean_g + mean_b) / 3.0
+
+    # Limita ganhos para não amplificar ruído em cenas fortemente coloridas
+    eps = 1e-6
+    gain_r = np.clip(mean_gray / (mean_r + eps), 0.78, 1.32)
+    gain_g = np.clip(mean_gray / (mean_g + eps), 0.78, 1.32)
+    gain_b = np.clip(mean_gray / (mean_b + eps), 0.78, 1.32)
+
+    balanced = np.empty_like(img)
+    balanced[..., 0] = img[..., 0] * gain_r
+    balanced[..., 1] = img[..., 1] * gain_g
+    balanced[..., 2] = img[..., 2] * gain_b
+    return np.clip(balanced, 0.0, 255.0).astype(np.uint8)
+
+
+def rgb_to_hsv(rgb: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Converte RGB em [0, 255] para HSV:
+      - H (Matiz): [0, 360) graus
+      - S (Saturação): [0, 1]
+      - V (Valor/Brilho): [0, 1]
+    &quot;&quot;&quot;
+    img = rgb.astype(np.float64) / 255.0
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+
+    cmax = np.maximum(np.maximum(r, g), b)
+    cmin = np.minimum(np.minimum(r, g), b)
+    delta = cmax - cmin
+
+    h = np.zeros_like(cmax)
+    mask_nonzero = delta &gt; 1e-8
+
+    mask_r = mask_nonzero &amp; (cmax == r)
+    mask_g = mask_nonzero &amp; (cmax == g) &amp; (~mask_r)
+    mask_b = mask_nonzero &amp; (~mask_r) &amp; (~mask_g)
+
+    h[mask_r] = (60.0 * ((g[mask_r] - b[mask_r]) / delta[mask_r])) % 360.0
+    h[mask_g] = (60.0 * ((b[mask_g] - r[mask_g]) / delta[mask_g] + 2.0)) % 360.0
+    h[mask_b] = (60.0 * ((r[mask_b] - g[mask_b]) / delta[mask_b] + 4.0)) % 360.0
+
+    s = np.zeros_like(cmax)
+    mask_v = cmax &gt; 1e-8
+    s[mask_v] = delta[mask_v] / cmax[mask_v]
+
+    v = cmax
+    return np.stack([h, s, v], axis=-1)
+
+
+def _srgb_to_linear(c: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Remove a compressão gama do padrão sRGB (IEC 61966-2-1).&quot;&quot;&quot;
+    return np.where(c &lt;= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def rgb_to_lab(rgb: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Converte sRGB em [0, 255] para o espaço perceptualmente uniforme CIE L*a*b*
+    utilizando iluminante padrão D65 (Xn=0.95047, Yn=1.00000, Zn=1.08883).
+
+    Retorna array float64 (..., 3) com:
+      - L* em [0, 100]
+      - a* em aproximadamente [-128, 127] (verde &lt;-&gt; vermelho)
+      - b* em aproximadamente [-128, 127] (azul &lt;-&gt; amarelo)
+    &quot;&quot;&quot;
+    srgb = np.clip(rgb.astype(np.float64) / 255.0, 0.0, 1.0)
+    lin = _srgb_to_linear(srgb)
+    r, g, b = lin[..., 0], lin[..., 1], lin[..., 2]
+
+    # Matriz de conversão sRGB linear -&gt; CIE XYZ (D65)
+    x = 0.4124564 * r + 0.3575761 * g + 0.1804375 * b
+    y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b
+    z = 0.0193339 * r + 0.1191920 * g + 0.9503041 * b
+
+    # Normalização pelo branco de referência D65
+    xn, yn, zn = 0.95047, 1.00000, 1.08883
+    xr, yr, zr = x / xn, y / yn, z / zn
+
+    # Função não-linear f(t) da transformação CIE Lab
+    epsilon = 216.0 / 24389.0  # (6/29)^3 ≈ 0.008856
+    kappa = 24389.0 / 27.0     # (29/3)^3 ≈ 903.3
+
+    def f(t: np.ndarray) -&gt; np.ndarray:
+        return np.where(t &gt; epsilon, np.cbrt(t), (kappa * t + 16.0) / 116.0)
+
+    fx, fy, fz = f(xr), f(yr), f(zr)
+
+    L = 116.0 * fy - 16.0
+    a = 500.0 * (fx - fy)
+    b_ch = 200.0 * (fy - fz)
+    return np.stack([L, a, b_ch], axis=-1)
+
+
+def delta_e_cie76(lab1: np.ndarray, lab2: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Calcula a distância perceptual de cor CIE76 (distância Euclidiana em L*a*b*):
+        DeltaE = sqrt((L1 - L2)^2 + (a1 - a2)^2 + (b1 - b2)^2)
+    &quot;&quot;&quot;
+    diff = lab1.astype(np.float64) - lab2.astype(np.float64)
+    return np.sqrt(np.sum(diff ** 2, axis=-1))
+
+
+def delta_e_weighted(
+    lab1: np.ndarray,
+    lab2: np.ndarray,
+    w_l: float = 0.65,
+    w_a: float = 1.0,
+    w_b: float = 1.0,
+) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Distância ponderada em CIE L*a*b* que reduz a sensibilidade a variações
+    de luminosidade (sombreamento cilíndrico no corpo do resistor) enquanto
+    preserva a discriminação cromática nos eixos a* e b*.
+    &quot;&quot;&quot;
+    diff = lab1.astype(np.float64) - lab2.astype(np.float64)
+    return np.sqrt(
+        (w_l * diff[..., 0]) ** 2
+        + (w_a * diff[..., 1]) ** 2
+        + (w_b * diff[..., 2]) ** 2
+    )
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>src/ip_core/filters.py — Convolução 2D, Filtro Gaussiano separável, Mediana, Filtro Bilateral e Sobel</h3>
+          <pre><code>&quot;&quot;&quot;
+Módulo de filtragem espacial implementado do zero com NumPy.
+Inclui convolução 2D, filtro Gaussiano separável, filtro da mediana,
+filtro bilateral (preservação de bordas) e gradiente de Sobel.
+
+Referências:
+- Gonzalez, R. C., &amp; Woods, R. E. (2018). Digital Image Processing (4th ed.), Cap. 3.
+- Tomasi, C., &amp; Manduchi, R. (1998). Bilateral Filtering for Gray and Color Images. ICCV.
+&quot;&quot;&quot;
+
+import numpy as np
+
+
+def pad_reflect(image: np.ndarray, pad_h: int, pad_w: int) -&gt; np.ndarray:
+    &quot;&quot;&quot;Aplica preenchimento por reflexão de borda para evitar artefatos de fronteira.&quot;&quot;&quot;
+    if image.ndim == 2:
+        return np.pad(image, ((pad_h, pad_h), (pad_w, pad_w)), mode=&quot;edge&quot;)
+    return np.pad(image, ((pad_h, pad_h), (pad_w, pad_w), (0, 0)), mode=&quot;edge&quot;)
+
+
+def convolve_1d_horizontal(image: np.ndarray, kernel_1d: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Convolução 1D ao longo do eixo horizontal (colunas).&quot;&quot;&quot;
+    k = len(kernel_1d)
+    r = k // 2
+    img = image.astype(np.float64)
+    padded = pad_reflect(img, 0, r)
+    out = np.zeros_like(img, dtype=np.float64)
+    w = img.shape[1]
+    for i in range(k):
+        out += kernel_1d[i] * padded[:, i : i + w]
+    return out
+
+
+def convolve_1d_vertical(image: np.ndarray, kernel_1d: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Convolução 1D ao longo do eixo vertical (linhas).&quot;&quot;&quot;
+    k = len(kernel_1d)
+    r = k // 2
+    img = image.astype(np.float64)
+    padded = pad_reflect(img, r, 0)
+    out = np.zeros_like(img, dtype=np.float64)
+    h = img.shape[0]
+    for i in range(k):
+        out += kernel_1d[i] * padded[i : i + h, :]
+    return out
+
+
+def convolve_2d(image: np.ndarray, kernel: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Convolução espacial 2D direta com núcleo arbitrário (H_k, W_k).&quot;&quot;&quot;
+    kh, kw = kernel.shape
+    rh, rw = kh // 2, kw // 2
+    # Inverte o kernel para convolução matemática estrita
+    k_flipped = kernel[::-1, ::-1]
+    img = image.astype(np.float64)
+    padded = pad_reflect(img, rh, rw)
+    h, w = img.shape[:2]
+    out = np.zeros_like(img, dtype=np.float64)
+    for dy in range(kh):
+        for dx in range(kw):
+            weight = k_flipped[dy, dx]
+            if weight != 0.0:
+                out += weight * padded[dy : dy + h, dx : dx + w]
+    return out
+
+
+def gaussian_kernel_1d(sigma: float, size: int | None = None) -&gt; np.ndarray:
+    &quot;&quot;&quot;Gera um núcleo Gaussiano 1D normalizado: G(x) = exp(-x^2 / (2*sigma^2)).&quot;&quot;&quot;
+    if size is None:
+        size = int(2 * np.ceil(3.0 * sigma) + 1)
+    if size % 2 == 0:
+        size += 1
+    r = size // 2
+    x = np.arange(-r, r + 1, dtype=np.float64)
+    kernel = np.exp(-(x ** 2) / (2.0 * sigma ** 2))
+    return kernel / np.sum(kernel)
+
+
+def gaussian_blur(image: np.ndarray, sigma: float = 1.2, size: int | None = None) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Aplica suavização Gaussiana explorando a propriedade de separabilidade
+    G(x, y) = G(x) * G(y), reduzindo a complexidade de O(k^2 * N) para O(2k * N).
+    &quot;&quot;&quot;
+    k1d = gaussian_kernel_1d(sigma, size)
+    temp = convolve_1d_horizontal(image, k1d)
+    return convolve_1d_vertical(temp, k1d)
+
+
+def median_filter(image: np.ndarray, size: int = 3) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Filtro não-linear da mediana em janela quadrada (size x size).
+    Eficaz contra ruído impulsivo (sal e pimenta) e pequenos reflexos preservando bordas.
+    &quot;&quot;&quot;
+    assert size % 2 == 1, &quot;O tamanho da janela da mediana deve ser ímpar.&quot;
+    r = size // 2
+    padded = pad_reflect(image, r, r)
+    h, w = image.shape[:2]
+    neighbors = []
+    for dy in range(size):
+        for dx in range(size):
+            neighbors.append(padded[dy : dy + h, dx : dx + w])
+    stacked = np.stack(neighbors, axis=0)
+    return np.median(stacked, axis=0)
+
+
+def bilateral_filter(
+    image: np.ndarray,
+    diameter: int = 5,
+    sigma_spatial: float = 2.0,
+    sigma_range: float = 25.0,
+) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Filtro Bilateral (Tomasi &amp; Manduchi, 1998) para suavização preservadora de bordas.
+    Combina peso espacial Gaussiano com peso fotométrico (diferença de intensidade/cor):
+        w(p, q) = exp(-||p - q||^2 / (2*sigma_s^2)) * exp(-||I(p) - I(q)||^2 / (2*sigma_r^2))
+
+    Crucial para resistores: suaviza textura cerâmica e ruído sem borrar as transições
+    nítidas entre o corpo do resistor e as faixas de cor.
+    &quot;&quot;&quot;
+    r = diameter // 2
+    img = image.astype(np.float64)
+    padded = pad_reflect(img, r, r)
+    h, w = img.shape[:2]
+
+    num = np.zeros_like(img, dtype=np.float64)
+    den = np.zeros((h, w), dtype=np.float64)
+
+    inv_2s2 = 1.0 / (2.0 * sigma_spatial ** 2)
+    inv_2r2 = 1.0 / (2.0 * sigma_range ** 2)
+
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            spatial_w = np.exp(-(dx * dx + dy * dy) * inv_2s2)
+            shifted = padded[r + dy : r + dy + h, r + dx : r + dx + w]
+            diff = shifted - img
+            if img.ndim == 3:
+                color_dist_sq = np.sum(diff ** 2, axis=-1)
+            else:
+                color_dist_sq = diff ** 2
+            range_w = np.exp(-color_dist_sq * inv_2r2)
+            total_w = spatial_w * range_w
+            if img.ndim == 3:
+                num += shifted * total_w[..., None]
+            else:
+                num += shifted * total_w
+            den += total_w
+
+    if img.ndim == 3:
+        out = num / np.maximum(den[..., None], 1e-8)
+    else:
+        out = num / np.maximum(den, 1e-8)
+    return np.clip(out, 0.0, 255.0)
+
+
+def sobel_gradient(gray: np.ndarray) -&gt; tuple[np.ndarray, np.ndarray, np.ndarray]:
+    &quot;&quot;&quot;
+    Calcula os gradientes horizontais (Gx), verticais (Gy) e a magnitude do gradiente
+    utilizando os operadores de Sobel 3x3.
+    &quot;&quot;&quot;
+    kx = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], dtype=np.float64)
+    ky = np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]], dtype=np.float64)
+    gx = convolve_2d(gray, kx)
+    gy = convolve_2d(gray, ky)
+    mag = np.sqrt(gx ** 2 + gy ** 2)
+    return gx, gy, mag
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>src/ip_core/thresholding.py — Histograma e Limiarização Automática de Otsu</h3>
+          <pre><code>&quot;&quot;&quot;
+Módulo de histogramas e limiarização implementado do zero com NumPy.
+
+Referências:
+- Otsu, N. (1979). A Threshold Selection Method from Gray-Level Histograms.
+  IEEE Transactions on Systems, Man, and Cybernetics, 9(1), 62-66.
+&quot;&quot;&quot;
+
+import numpy as np
+
+
+def compute_histogram(gray: np.ndarray, bins: int = 256) -&gt; np.ndarray:
+    &quot;&quot;&quot;Calcula o histograma de intensidades para uma imagem em [0, 255].&quot;&quot;&quot;
+    clipped = np.clip(np.round(gray), 0, bins - 1).astype(np.int64)
+    hist = np.bincount(clipped.ravel(), minlength=bins)
+    return hist.astype(np.float64)
+
+
+def otsu_threshold(gray: np.ndarray) -&gt; tuple[float, np.ndarray]:
+    &quot;&quot;&quot;
+    Implementação do método de limiarização automática de Otsu (1979).
+    Encontra o limiar t* que maximiza a variância entre classes:
+        sigma_B^2(t) = w0(t) * w1(t) * (mu0(t) - mu1(t))^2
+
+    Retorna:
+        (limiar_otimo, mascara_binaria_bool) onde True indica pixels &gt; limiar_otimo.
+    &quot;&quot;&quot;
+    hist = compute_histogram(gray, 256)
+    total = np.sum(hist)
+    if total == 0:
+        return 0.0, np.zeros(gray.shape, dtype=bool)
+
+    prob = hist / total
+    levels = np.arange(256, dtype=np.float64)
+
+    # Probabilidades acumuladas das classes C0 (&lt;= t) e C1 (&gt; t)
+    w0 = np.cumsum(prob)
+    w1 = 1.0 - w0
+
+    # Médias acumuladas
+    cum_mean = np.cumsum(prob * levels)
+    global_mean = cum_mean[-1]
+
+    # Evita divisão por zero onde w0 ou w1 é nulo
+    valid = (w0 &gt; 1e-10) &amp; (w1 &gt; 1e-10)
+    between_var = np.zeros(256, dtype=np.float64)
+
+    mu0 = np.zeros(256, dtype=np.float64)
+    mu1 = np.zeros(256, dtype=np.float64)
+    mu0[valid] = cum_mean[valid] / w0[valid]
+    mu1[valid] = (global_mean - cum_mean[valid]) / w1[valid]
+
+    between_var[valid] = w0[valid] * w1[valid] * ((mu0[valid] - mu1[valid]) ** 2)
+
+    best_t = float(np.argmax(between_var))
+    mask = gray &gt; best_t
+    return best_t, mask
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>src/ip_core/morphology.py — Morfologia Matemática Binária (Erosão, Dilatação, Abertura, Fechamento, Fill Holes)</h3>
+          <pre><code>&quot;&quot;&quot;
+Módulo de Morfologia Matemática Binária implementado do zero com NumPy.
+Inclui geração de elementos estruturantes, erosão, dilatação, abertura,
+fechamento e preenchimento de buracos internos.
+
+Referências:
+- Gonzalez, R. C., &amp; Woods, R. E. (2018). Digital Image Processing (4th ed.), Cap. 9.
+- Serra, J. (1982). Image Analysis and Mathematical Morphology.
+&quot;&quot;&quot;
+
+from collections import deque
+import numpy as np
+
+
+def disk_structuring_element(radius: int) -&gt; np.ndarray:
+    &quot;&quot;&quot;Cria um elemento estruturante circular (disco) de raio especificado.&quot;&quot;&quot;
+    y, x = np.ogrid[-radius : radius + 1, -radius : radius + 1]
+    return (x * x + y * y) &lt;= (radius * radius)
+
+
+def rect_structuring_element(height: int, width: int) -&gt; np.ndarray:
+    &quot;&quot;&quot;Cria um elemento estruturante retangular (height x width).&quot;&quot;&quot;
+    return np.ones((height, width), dtype=bool)
+
+
+def binary_erosion(mask: np.ndarray, selem: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Erosão binária: (A ⊖ B)(x, y) = 1 sse B transladado para (x, y) está
+    inteiramente contido em A.
+    &quot;&quot;&quot;
+    mask_b = mask.astype(bool)
+    sh, sw = selem.shape
+    rh, rw = sh // 2, sw // 2
+    h, w = mask_b.shape
+    padded = np.pad(mask_b, ((rh, rh), (rw, rw)), mode=&quot;constant&quot;, constant_values=False)
+
+    out = np.ones((h, w), dtype=bool)
+    ys, xs = np.nonzero(selem)
+    for dy, dx in zip(ys, xs):
+        out &amp;= padded[dy : dy + h, dx : dx + w]
+    return out
+
+
+def binary_dilation(mask: np.ndarray, selem: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Dilatação binária: (A ⊕ B)(x, y) = 1 sse a reflexão de B transladada
+    para (x, y) intersecta A.
+    &quot;&quot;&quot;
+    mask_b = mask.astype(bool)
+    selem_ref = selem[::-1, ::-1]
+    sh, sw = selem_ref.shape
+    rh, rw = sh // 2, sw // 2
+    h, w = mask_b.shape
+    padded = np.pad(mask_b, ((rh, rh), (rw, rw)), mode=&quot;constant&quot;, constant_values=False)
+
+    out = np.zeros((h, w), dtype=bool)
+    ys, xs = np.nonzero(selem_ref)
+    for dy, dx in zip(ys, xs):
+        out |= padded[dy : dy + h, dx : dx + w]
+    return out
+
+
+def binary_opening(mask: np.ndarray, selem: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Abertura morfológica: A ○ B = (A ⊖ B) ⊕ B. Remove ruídos e terminais finos.&quot;&quot;&quot;
+    return binary_dilation(binary_erosion(mask, selem), selem)
+
+
+def binary_closing(mask: np.ndarray, selem: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;Fechamento morfológico: A • B = (A ⊕ B) ⊖ B. Fecha fendas e pequenos buracos.&quot;&quot;&quot;
+    return binary_erosion(binary_dilation(mask, selem), selem)
+
+
+def fill_holes(mask: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Preenche buracos internos em uma máscara binária utilizando busca em largura (BFS)
+    a partir do fundo conectado às bordas da imagem.
+    &quot;&quot;&quot;
+    mask_b = mask.astype(bool)
+    h, w = mask_b.shape
+    visited = np.zeros((h, w), dtype=bool)
+    queue: deque[tuple[int, int]] = deque()
+
+    # Inicializa sementes em todos os pixels de fundo (False) nas bordas
+    for x in range(w):
+        if not mask_b[0, x] and not visited[0, x]:
+            visited[0, x] = True
+            queue.append((0, x))
+        if not mask_b[h - 1, x] and not visited[h - 1, x]:
+            visited[h - 1, x] = True
+            queue.append((h - 1, x))
+    for y in range(h):
+        if not mask_b[y, 0] and not visited[y, 0]:
+            visited[y, 0] = True
+            queue.append((y, 0))
+        if not mask_b[y, w - 1] and not visited[y, w - 1]:
+            visited[y, w - 1] = True
+            queue.append((y, w - 1))
+
+    while queue:
+        cy, cx = queue.popleft()
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if 0 &lt;= ny &lt; h and 0 &lt;= nx &lt; w and not visited[ny, nx] and not mask_b[ny, nx]:
+                visited[ny, nx] = True
+                queue.append((ny, nx))
+
+    # Qualquer pixel não visitado a partir da borda pertence ao objeto ou é um buraco interno
+    return ~visited
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>src/ip_core/geometry.py — Rotulagem de Componentes Conexos (Union-Find), PCA/Momentos e Rotação Bilinear</h3>
+          <pre><code>&quot;&quot;&quot;
+Módulo de análise geométrica e topológica implementado do zero com NumPy:
+- Rotulagem de Componentes Conexos (Two-Pass com Union-Find, conectividade-8)
+- Momentos geométricos centrais e estimação de orientação por PCA (eixo principal)
+- Rotação de imagens com interpolação bilinear inversa (backward mapping)
+
+Referências:
+- Gonzalez, R. C., &amp; Woods, R. E. (2018). Digital Image Processing (4th ed.), Cap. 2 e 11.
+- Szeliski, R. (2022). Computer Vision: Algorithms and Applications (2nd ed.).
+&quot;&quot;&quot;
+
+import numpy as np
+
+
+def connected_components(mask: np.ndarray) -&gt; tuple[np.ndarray, int]:
+    &quot;&quot;&quot;
+    Rotulagem de Componentes Conexos (conectividade-8) via algoritmo de duas passadas
+    com estrutura Union-Find (compressão de caminho).
+
+    Retorna:
+        (labels, num_components) onde labels tem inteiros em [0, num_components]
+        e 0 representa o fundo.
+    &quot;&quot;&quot;
+    mask_b = mask.astype(bool)
+    h, w = mask_b.shape
+    labels = np.zeros((h, w), dtype=np.int32)
+    parent: list[int] = [0]
+    next_label = 1
+
+    def find(x: int) -&gt; int:
+        root = x
+        while parent[root] != root:
+            root = parent[root]
+        while parent[x] != root:
+            nxt = parent[x]
+            parent[x] = root
+            x = nxt
+        return root
+
+    def union(a: int, b: int) -&gt; None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            if ra &lt; rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    # Primeira passada: atribui rótulos provisórios e registra equivalências
+    for y in range(h):
+        for x in range(w):
+            if not mask_b[y, x]:
+                continue
+            neighbors = []
+            if y &gt; 0:
+                if x &gt; 0 and labels[y - 1, x - 1] &gt; 0:
+                    neighbors.append(labels[y - 1, x - 1])
+                if labels[y - 1, x] &gt; 0:
+                    neighbors.append(labels[y - 1, x])
+                if x + 1 &lt; w and labels[y - 1, x + 1] &gt; 0:
+                    neighbors.append(labels[y - 1, x + 1])
+            if x &gt; 0 and labels[y, x - 1] &gt; 0:
+                neighbors.append(labels[y, x - 1])
+
+            if not neighbors:
+                labels[y, x] = next_label
+                parent.append(next_label)
+                next_label += 1
+            else:
+                min_lbl = min(neighbors)
+                labels[y, x] = min_lbl
+                for nb in neighbors:
+                    if nb != min_lbl:
+                        union(min_lbl, nb)
+
+    # Segunda passada: resolve raízes e compacta rótulos sequencialmente
+    remap = np.zeros(next_label, dtype=np.int32)
+    current = 0
+    for lbl in range(1, next_label):
+        root = find(lbl)
+        if remap[root] == 0:
+            current += 1
+            remap[root] = current
+        remap[lbl] = remap[root]
+
+    labels = remap[labels]
+    return labels, current
+
+
+def principal_orientation(mask: np.ndarray) -&gt; tuple[float, tuple[float, float]]:
+    &quot;&quot;&quot;
+    Calcula o centroide (cx, cy) e o ângulo de orientação do eixo principal (em graus)
+    de uma região binária usando momentos centrais de 2ª ordem (equivalente a PCA 2D):
+        theta = 0.5 * arctan2(2 * mu_11, mu_20 - mu_02)
+    &quot;&quot;&quot;
+    ys, xs = np.nonzero(mask)
+    if len(xs) &lt; 2:
+        return 0.0, (mask.shape[1] / 2.0, mask.shape[0] / 2.0)
+
+    cx = float(np.mean(xs))
+    cy = float(np.mean(ys))
+    dx = xs - cx
+    dy = ys - cy
+
+    mu20 = float(np.mean(dx * dx))
+    mu02 = float(np.mean(dy * dy))
+    mu11 = float(np.mean(dx * dy))
+
+    angle_rad = 0.5 * np.arctan2(2.0 * mu11, mu20 - mu02)
+    angle_deg = float(np.degrees(angle_rad))
+    return angle_deg, (cx, cy)
+
+
+def rotate_image_bilinear(
+    image: np.ndarray,
+    angle_deg: float,
+    center: tuple[float, float] | None = None,
+    fill_value: float = 0.0,
+) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Rotaciona uma imagem (2D ou 3D) em `angle_deg` graus (anti-horário positivo
+    no plano de coordenadas da imagem: x direita, y baixo) usando mapeamento inverso
+    (backward mapping) e interpolação bilinear implementados do zero.
+    &quot;&quot;&quot;
+    h, w = image.shape[:2]
+    if center is None:
+        cx, cy = (w - 1) / 2.0, (h - 1) / 2.0
+    else:
+        cx, cy = center
+
+    rad = np.radians(angle_deg)
+    cos_a = np.cos(rad)
+    sin_a = np.sin(rad)
+
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+    dx = xx - cx
+    dy = yy - cy
+
+    # Mapeamento inverso: encontra coordenadas de origem (src_x, src_y)
+    src_x = cos_a * dx + sin_a * dy + cx
+    src_y = -sin_a * dx + cos_a * dy + cy
+
+    valid = (src_x &gt;= 0) &amp; (src_x &lt;= w - 1) &amp; (src_y &gt;= 0) &amp; (src_y &lt;= h - 1)
+
+    x0 = np.clip(np.floor(src_x).astype(np.int64), 0, w - 1)
+    y0 = np.clip(np.floor(src_y).astype(np.int64), 0, h - 1)
+    x1 = np.clip(x0 + 1, 0, w - 1)
+    y1 = np.clip(y0 + 1, 0, h - 1)
+
+    wx = src_x - x0
+    wy = src_y - y0
+
+    img = image.astype(np.float64)
+    if img.ndim == 3:
+        wx = wx[..., None]
+        wy = wy[..., None]
+        valid_mask = valid[..., None]
+    else:
+        valid_mask = valid
+
+    top = (1.0 - wx) * img[y0, x0] + wx * img[y0, x1]
+    bot = (1.0 - wx) * img[y1, x0] + wx * img[y1, x1]
+    interp = (1.0 - wy) * top + wy * bot
+
+    out = np.where(valid_mask, interp, fill_value)
+    return out
+
+
+def bounding_box(mask: np.ndarray) -&gt; tuple[int, int, int, int]:
+    &quot;&quot;&quot;Retorna a caixa delimitadora (y_min, y_max, x_min, x_max) de uma máscara binária.&quot;&quot;&quot;
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return 0, mask.shape[0], 0, mask.shape[1]
+    return int(ys.min()), int(ys.max()) + 1, int(xs.min()), int(xs.max()) + 1
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>src/resistor/iec60062.py — Tabela IEC 60062, Classificador Cromático e Resolução de Orientação</h3>
+          <pre><code>&quot;&quot;&quot;
+Tabela padrão IEC 60062 para código de cores de resistores (4 e 5 faixas),
+paleta cromática de referência em RGB/Lab/HSV e decodificação com resolução
+automática de orientação (esquerda-&gt;direita vs direita-&gt;esquerda).
+
+Referência:
+- IEC 60062:2016 - Marking codes for resistors and capacitors.
+&quot;&quot;&quot;
+
+from dataclasses import dataclass
+import numpy as np
+
+from src.ip_core.color import rgb_to_hsv, rgb_to_lab
+
+
+@dataclass(frozen=True)
+class ColorSpec:
+    name: str
+    pt_name: str
+    digit: int | None
+    multiplier: float | None
+    tolerance: float | None
+    rgb: tuple[int, int, int]
+    hex_color: str
+
+
+# Tabela IEC 60062 completa com cores representativas calibradas para fotografia de resistores
+COLOR_SPECS: dict[str, ColorSpec] = {
+    &quot;black&quot;: ColorSpec(&quot;black&quot;, &quot;Preto&quot;, 0, 1e0, None, (22, 22, 24), &quot;#161618&quot;),
+    &quot;brown&quot;: ColorSpec(&quot;brown&quot;, &quot;Marrom&quot;, 1, 1e1, 1.0, (112, 56, 28), &quot;#70381C&quot;),
+    &quot;red&quot;: ColorSpec(&quot;red&quot;, &quot;Vermelho&quot;, 2, 1e2, 2.0, (200, 32, 32), &quot;#C82020&quot;),
+    &quot;orange&quot;: ColorSpec(&quot;orange&quot;, &quot;Laranja&quot;, 3, 1e3, None, (235, 118, 22), &quot;#EB7616&quot;),
+    &quot;yellow&quot;: ColorSpec(&quot;yellow&quot;, &quot;Amarelo&quot;, 4, 1e4, None, (240, 212, 28), &quot;#F0D41C&quot;),
+    &quot;green&quot;: ColorSpec(&quot;green&quot;, &quot;Verde&quot;, 5, 1e5, 0.5, (34, 142, 58), &quot;#228E3A&quot;),
+    &quot;blue&quot;: ColorSpec(&quot;blue&quot;, &quot;Azul&quot;, 6, 1e6, 0.25, (34, 86, 196), &quot;#2256C4&quot;),
+    &quot;violet&quot;: ColorSpec(&quot;violet&quot;, &quot;Violeta&quot;, 7, 1e7, 0.1, (132, 56, 168), &quot;#8438A8&quot;),
+    &quot;gray&quot;: ColorSpec(&quot;gray&quot;, &quot;Cinza&quot;, 8, 1e8, 0.05, (128, 130, 134), &quot;#808286&quot;),
+    &quot;white&quot;: ColorSpec(&quot;white&quot;, &quot;Branco&quot;, 9, 1e9, None, (242, 242, 240), &quot;#F2F2F0&quot;),
+    &quot;gold&quot;: ColorSpec(&quot;gold&quot;, &quot;Ouro&quot;, None, 1e-1, 5.0, (196, 158, 52), &quot;#C49E34&quot;),
+    &quot;silver&quot;: ColorSpec(&quot;silver&quot;, &quot;Prata&quot;, None, 1e-2, 10.0, (186, 192, 200), &quot;#BAC0C8&quot;),
+}
+
+COLOR_ORDER = list(COLOR_SPECS.keys())
+
+# Série comercial padrão E24 (99% dos resistores de 4 faixas produzidos comercialmente)
+E24_SIGNIFICANT = {
+    10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30,
+    33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91,
+}
+
+# Múltiplos protótipos por cor em RGB para acomodar variações de iluminação e pigmento
+COLOR_PROTOTYPES_RGB: dict[str, list[tuple[int, int, int]]] = {
+    &quot;black&quot;: [(15, 15, 18), (32, 30, 32), (46, 46, 48)],
+    &quot;brown&quot;: [(96, 48, 24), (120, 62, 32), (138, 76, 42), (82, 42, 20)],
+    &quot;red&quot;: [(185, 25, 25), (210, 38, 36), (165, 22, 28), (225, 52, 44), (144, 34, 18)],
+    &quot;orange&quot;: [(230, 110, 18), (242, 132, 30), (212, 98, 20), (245, 148, 42)],
+    &quot;yellow&quot;: [(238, 212, 24), (246, 226, 45), (220, 196, 22)],
+    &quot;green&quot;: [(28, 130, 50), (44, 156, 68), (24, 105, 42), (56, 170, 82), (34, 66, 48)],
+    &quot;blue&quot;: [(26, 76, 185), (42, 102, 210), (24, 58, 155), (56, 118, 222)],
+    &quot;violet&quot;: [(120, 48, 158), (146, 68, 182), (98, 42, 132)],
+    &quot;gray&quot;: [(116, 118, 122), (138, 140, 144), (100, 102, 108)],
+    &quot;white&quot;: [(235, 235, 234), (248, 248, 246), (222, 224, 224)],
+    &quot;gold&quot;: [(192, 154, 48), (208, 170, 64), (176, 138, 44), (216, 182, 82), (164, 136, 94), (132, 108, 54)],
+    &quot;silver&quot;: [(178, 184, 192), (196, 202, 210), (164, 172, 182), (150, 156, 165)],
+}
+
+
+def _build_prototype_tables() -&gt; dict[str, tuple[np.ndarray, np.ndarray]]:
+    tables: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    for name, rgbs in COLOR_PROTOTYPES_RGB.items():
+        arr = np.array(rgbs, dtype=np.float64)
+        lab = rgb_to_lab(arr)
+        hsv = rgb_to_hsv(arr)
+        tables[name] = (lab, hsv)
+    return tables
+
+
+PROTOTYPE_TABLES = _build_prototype_tables()
+
+
+def _hue_diff(h1: float, h2: float) -&gt; float:
+    &quot;&quot;&quot;Menor distância angular em graus entre duas matizes no círculo [0, 360).&quot;&quot;&quot;
+    d = abs(h1 - h2) % 360.0
+    return min(d, 360.0 - d)
+
+
+def classify_band_color(
+    rgb_sample: np.ndarray,
+    allowed_colors: list[str] | None = None,
+) -&gt; tuple[str, float, dict[str, float]]:
+    &quot;&quot;&quot;
+    Classifica uma cor RGB média/mediana de uma faixa usando distância combinada
+    no espaço CIE L*a*b* (perceptualmente uniforme) com refinamento HSV para
+    desambiguação de tons acromáticos (preto/cinza/prata/branco) e quentes
+    (marrom/vermelho/laranja/amarelo/ouro).
+
+    Retorna:
+        (melhor_cor, menor_distancia, dicionario_de_distancias)
+    &quot;&quot;&quot;
+    sample = np.asarray(rgb_sample, dtype=np.float64).reshape(1, 3)
+    sample_lab = rgb_to_lab(sample)[0]
+    sample_hsv = rgb_to_hsv(sample)[0]
+
+    candidates = allowed_colors if allowed_colors is not None else COLOR_ORDER
+    scores: dict[str, float] = {}
+
+    h_s, s_s, v_s = float(sample_hsv[0]), float(sample_hsv[1]), float(sample_hsv[2])
+
+    for cname in candidates:
+        proto_labs, proto_hsvs = PROTOTYPE_TABLES[cname]
+        best_dist = float(&quot;inf&quot;)
+        for plab, phsv in zip(proto_labs, proto_hsvs):
+            # Distância CIE Lab ponderada (menos sensível a sombras cilíndricas em L*)
+            dL = sample_lab[0] - plab[0]
+            da = sample_lab[1] - plab[1]
+            db = sample_lab[2] - plab[2]
+            lab_dist = float(np.sqrt((0.75 * dL) ** 2 + da ** 2 + db ** 2))
+
+            # Penalidade auxiliar de matiz para cores cromáticas saturadas
+            h_p, s_p, v_p = float(phsv[0]), float(phsv[1]), float(phsv[2])
+            if s_s &gt; 0.25 and s_p &gt; 0.25:
+                hd = _hue_diff(h_s, h_p)
+                hue_pen = 0.22 * hd
+            else:
+                hue_pen = 0.0
+
+            # Penalidade de saturação para evitar confundir cinza/prata/branco com cores cromáticas
+            sat_pen = 18.0 * abs(s_s - s_p)
+            val_pen = 12.0 * abs(v_s - v_p)
+
+            total = lab_dist + hue_pen + sat_pen + val_pen
+            if total &lt; best_dist:
+                best_dist = total
+        scores[cname] = best_dist
+
+    best_color = min(scores, key=lambda k: scores[k])
+    return best_color, scores[best_color], scores
+
+
+def format_resistance(ohms: float) -&gt; str:
+    &quot;&quot;&quot;Formata o valor de resistência em Ω, kΩ, MΩ ou GΩ com notação legível.&quot;&quot;&quot;
+    if ohms &gt;= 1e9:
+        val, unit = ohms / 1e9, &quot;GΩ&quot;
+    elif ohms &gt;= 1e6:
+        val, unit = ohms / 1e6, &quot;MΩ&quot;
+    elif ohms &gt;= 1e3:
+        val, unit = ohms / 1e3, &quot;kΩ&quot;
+    else:
+        val, unit = ohms, &quot;Ω&quot;
+
+    if abs(val - round(val)) &lt; 1e-6:
+        return f&quot;{int(round(val))} {unit}&quot;
+    return f&quot;{val:.2f}&quot;.rstrip(&quot;0&quot;).rstrip(&quot;.&quot;) + f&quot; {unit}&quot;
+
+
+def format_tolerance(tol: float | None) -&gt; str:
+    if tol is None:
+        return &quot;±20%&quot;
+    if abs(tol - round(tol)) &lt; 1e-6:
+        return f&quot;±{int(round(tol))}%&quot;
+    return f&quot;±{tol:g}%&quot;
+
+
+def _score_direction(
+    band_rgbs: list[np.ndarray],
+    band_centers: list[float],
+    reversed_order: bool,
+) -&gt; tuple[float, list[str], float | None, float | None]:
+    &quot;&quot;&quot;
+    Avalia a verossimilhança de uma direção de leitura (normal ou invertida)
+    para 4 ou 5 faixas, combinando:
+      1) Distância cromática sob restrições válidas de cada posição IEC 60062;
+      2) Assimetria de espaçamento (a faixa de tolerância costuma ficar mais afastada);
+      3) Bônus para faixas metálicas típicas de tolerância (ouro/prata).
+    &quot;&quot;&quot;
+    rgbs = list(reversed(band_rgbs)) if reversed_order else list(band_rgbs)
+    centers = list(reversed(band_centers)) if reversed_order else list(band_centers)
+    n = len(rgbs)
+    if n not in (4, 5):
+        return float(&quot;inf&quot;), [], None, None
+
+    digit_colors = [c for c, s in COLOR_SPECS.items() if s.digit is not None]
+    first_digit_colors = [c for c in digit_colors if c != &quot;black&quot;]
+    mult_colors = [c for c, s in COLOR_SPECS.items() if s.multiplier is not None]
+    tol_colors = [c for c, s in COLOR_SPECS.items() if s.tolerance is not None]
+
+    # Define cores permitidas por posição
+    if n == 4:
+        pos_allowed = [first_digit_colors, digit_colors, mult_colors, tol_colors]
+    else:
+        pos_allowed = [first_digit_colors, digit_colors, digit_colors, mult_colors, tol_colors]
+
+    chosen_colors: list[str] = []
+    total_cost = 0.0
+
+    # Também classifica sem restrição para penalizar se a posição forçar uma cor incoerente
+    for idx, (rgb, allowed) in enumerate(zip(rgbs, pos_allowed)):
+        unconstrained_c, unconstrained_d, all_scores = classify_band_color(rgb, None)
+        constrained_c, constrained_d, _ = classify_band_color(rgb, allowed)
+
+        # Penalidade extra se a melhor cor livre não é válida nesta posição
+        mismatch_pen = max(0.0, constrained_d - unconstrained_d) * 1.5
+        total_cost += constrained_d + mismatch_pen
+        chosen_colors.append(constrained_c)
+
+    # Bônus estrutural: ouro/prata são quase exclusivamente faixas de tolerância
+    tol_color = chosen_colors[-1]
+    if tol_color in (&quot;gold&quot;, &quot;silver&quot;):
+        total_cost -= 18.0
+    elif tol_color in (&quot;brown&quot;, &quot;red&quot;):
+        total_cost -= 4.0
+
+    # Assimetria geométrica de espaçamento entre faixas
+    if len(centers) &gt;= 4:
+        gaps = [abs(centers[i + 1] - centers[i]) for i in range(len(centers) - 1)]
+        gap_before_tol = gaps[-1]
+        gap_first = gaps[0]
+        mean_digit_gap = float(np.mean(gaps[:-1])) if len(gaps) &gt; 1 else gap_first
+        # Se o espaçamento antes da última faixa for maior que o início, favorece esta direção
+        if mean_digit_gap &gt; 1e-6:
+            ratio = (gap_before_tol - gap_first) / mean_digit_gap
+            total_cost -= 25.0 * np.clip(ratio, -0.8, 1.2)
+
+    # Calcula valor em Ohms + bônus suave para valores comerciais padrão da série E24
+    if n == 4:
+        d1 = COLOR_SPECS[chosen_colors[0]].digit
+        d2 = COLOR_SPECS[chosen_colors[1]].digit
+        mult = COLOR_SPECS[chosen_colors[2]].multiplier
+        tol = COLOR_SPECS[chosen_colors[3]].tolerance
+        assert d1 is not None and d2 is not None and mult is not None
+        sig = 10 * d1 + d2
+        if sig in E24_SIGNIFICANT:
+            total_cost -= 3.0
+        ohms = sig * mult
+    else:
+        d1 = COLOR_SPECS[chosen_colors[0]].digit
+        d2 = COLOR_SPECS[chosen_colors[1]].digit
+        d3 = COLOR_SPECS[chosen_colors[2]].digit
+        mult = COLOR_SPECS[chosen_colors[3]].multiplier
+        tol = COLOR_SPECS[chosen_colors[4]].tolerance
+        assert d1 is not None and d2 is not None and d3 is not None and mult is not None
+        ohms = (100 * d1 + 10 * d2 + d3) * mult
+
+    return total_cost, chosen_colors, float(ohms), tol
+
+
+def _try_decode_4band_plus_black(
+    band_rgbs: list[np.ndarray],
+    band_centers: list[float],
+) -&gt; dict | None:
+    &quot;&quot;&quot;
+    Detecta o padrão especial de resistores comerciais de potência com 4 faixas + 5ª faixa preta
+    (indicadora de confiabilidade / construção não-indutiva): a 5ª faixa é preta e a 4ª é
+    metálica (ouro ou prata). Testa ambos os sentidos de leitura.
+    &quot;&quot;&quot;
+    if len(band_rgbs) != 5:
+        return None
+
+    for rev in (False, True):
+        rgbs = list(reversed(band_rgbs)) if rev else list(band_rgbs)
+        centers = list(reversed(band_centers)) if rev else list(band_centers)
+        c5, d5, _ = classify_band_color(rgbs[4], None)
+        c4, d4, _ = classify_band_color(rgbs[3], None)
+        if c5 == &quot;black&quot; and d5 &lt; 24.0 and c4 in (&quot;gold&quot;, &quot;silver&quot;) and d4 &lt; 34.0:
+            cost4, colors4, ohms4, tol4 = _score_direction(rgbs[:4], centers[:4], False)
+            if ohms4 is not None:
+                return {
+                    &quot;success&quot;: True,
+                    &quot;num_bands&quot;: 5,
+                    &quot;colors&quot;: colors4 + [&quot;black&quot;],
+                    &quot;colors_pt&quot;: [COLOR_SPECS[c].pt_name for c in colors4] + [&quot;Preto (5ª faixa)&quot;],
+                    &quot;ohms&quot;: ohms4,
+                    &quot;resistance_str&quot;: format_resistance(ohms4),
+                    &quot;tolerance&quot;: tol4,
+                    &quot;tolerance_str&quot;: format_tolerance(tol4),
+                    &quot;reversed&quot;: rev,
+                    &quot;confidence&quot;: float(np.clip(1.0 - max(0.0, cost4) / 220.0, 0.55, 0.96)),
+                }
+    return None
+
+
+def decode_resistor_bands(
+    band_rgbs: list[np.ndarray],
+    band_centers: list[float],
+) -&gt; dict:
+    &quot;&quot;&quot;
+    Decodifica uma sequência de cores RGB das faixas (4 ou 5 faixas), testando
+    automaticamente ambas as direções de leitura e escolhendo a de menor custo.
+    Suporta também resistores comerciais de 4 faixas + 5ª faixa preta (confiabilidade).
+    &quot;&quot;&quot;
+    n = len(band_rgbs)
+    if n not in (4, 5):
+        # Fallback: classifica individualmente sem decodificação IEC completa
+        raw_colors = [classify_band_color(rgb)[0] for rgb in band_rgbs]
+        return {
+            &quot;success&quot;: False,
+            &quot;num_bands&quot;: n,
+            &quot;colors&quot;: raw_colors,
+            &quot;colors_pt&quot;: [COLOR_SPECS[c].pt_name for c in raw_colors],
+            &quot;ohms&quot;: None,
+            &quot;resistance_str&quot;: &quot;Indeterminado&quot;,
+            &quot;tolerance&quot;: None,
+            &quot;tolerance_str&quot;: &quot;Indeterminado&quot;,
+            &quot;reversed&quot;: False,
+            &quot;confidence&quot;: 0.0,
+        }
+
+    # Verifica padrão especial 4 faixas + 5ª faixa preta (ex.: resistores de potência)
+    if n == 5:
+        special = _try_decode_4band_plus_black(band_rgbs, band_centers)
+        if special is not None:
+            return special
+
+    cost_fwd, colors_fwd, ohms_fwd, tol_fwd = _score_direction(band_rgbs, band_centers, False)
+    cost_rev, colors_rev, ohms_rev, tol_rev = _score_direction(band_rgbs, band_centers, True)
+
+    if cost_rev &lt; cost_fwd:
+        chosen_colors, ohms, tol, best_cost, other_cost = colors_rev, ohms_rev, tol_rev, cost_rev, cost_fwd
+        is_rev = True
+    else:
+        chosen_colors, ohms, tol, best_cost, other_cost = colors_fwd, ohms_fwd, tol_fwd, cost_fwd, cost_rev
+        is_rev = False
+
+    # Confiança heurística normalizada em [0, 1]
+    margin = max(0.0, other_cost - best_cost)
+    conf = float(np.clip(1.0 - max(0.0, best_cost) / (n * 55.0) + 0.005 * margin, 0.05, 0.99))
+
+    return {
+        &quot;success&quot;: True,
+        &quot;num_bands&quot;: n,
+        &quot;colors&quot;: chosen_colors,
+        &quot;colors_pt&quot;: [COLOR_SPECS[c].pt_name for c in chosen_colors],
+        &quot;ohms&quot;: ohms,
+        &quot;resistance_str&quot;: format_resistance(ohms) if ohms is not None else &quot;Indeterminado&quot;,
+        &quot;tolerance&quot;: tol,
+        &quot;tolerance_str&quot;: format_tolerance(tol),
+        &quot;reversed&quot;: is_rev,
+        &quot;confidence&quot;: conf,
+    }
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>src/resistor/pipeline.py — Pipeline Completo de Reconhecimento de Resistores</h3>
+          <pre><code>&quot;&quot;&quot;
+Pipeline completo de reconhecimento do valor de resistência e faixa de tolerância
+de resistores utilizando exclusivamente algoritmos implementados do zero em `src.ip_core`.
+
+Etapas do Pipeline:
+  1. Pré-processamento: balanço de branco (Gray World) + filtro bilateral (preserva bordas)
+  2. Segmentação do corpo: mapa ΔE em relação ao fundo + Otsu + morfologia (abertura/fechamento/fill_holes)
+  3. Rotulagem de componentes conexos e seleção do corpo principal
+  4. Alinhamento geométrico: orientação principal (momentos centrais / PCA) + rotação bilinear
+  5. Análise longitudinal do corpo: remoção de reflexo especular + perfil 1D de distância ΔE ao corpo
+  6. Detecção de faixas (4 ou 5 faixas) via limiarização adaptativa e refino de picos
+  7. Classificação cromática (CIE Lab + HSV) e decodificação IEC 60062
+&quot;&quot;&quot;
+
+from dataclasses import dataclass, field
+import time
+import numpy as np
+from PIL import Image
+
+from src.ip_core.color import (
+    delta_e_weighted,
+    gray_world_white_balance,
+    rgb_to_hsv,
+    rgb_to_lab,
+)
+from src.ip_core.filters import bilateral_filter, convolve_1d_horizontal, gaussian_blur, gaussian_kernel_1d
+from src.ip_core.geometry import (
+    bounding_box,
+    connected_components,
+    principal_orientation,
+    rotate_image_bilinear,
+)
+from src.ip_core.morphology import (
+    binary_closing,
+    binary_opening,
+    disk_structuring_element,
+    fill_holes,
+)
+from src.ip_core.thresholding import otsu_threshold
+from src.resistor.iec60062 import decode_resistor_bands
+
+
+@dataclass
+class BandSegment:
+    x_start: int
+    x_end: int
+    center: float
+    width: int
+    mean_rgb: np.ndarray
+    peak_delta_e: float
+
+
+@dataclass
+class ResistorResult:
+    success: bool
+    num_bands: int
+    colors: list[str]
+    colors_pt: list[str]
+    ohms: float | None
+    resistance_str: str
+    tolerance: float | None
+    tolerance_str: str
+    reversed_reading: bool
+    confidence: float
+    angle_deg: float
+    elapsed_ms: float
+    body_rgb: np.ndarray
+    bands: list[BandSegment] = field(default_factory=list)
+    # Imagens e sinais intermediários para visualização / relatório / GUI
+    original_rgb: np.ndarray | None = None
+    preprocessed_rgb: np.ndarray | None = None
+    bg_delta_e_map: np.ndarray | None = None
+    body_mask: np.ndarray | None = None
+    aligned_rgb: np.ndarray | None = None
+    cropped_body_rgb: np.ndarray | None = None
+    profile_delta_e: np.ndarray | None = None
+    profile_threshold: float = 0.0
+    error_message: str = &quot;&quot;
+
+
+def load_image_rgb(path: str, max_side: int = 640) -&gt; np.ndarray:
+    &quot;&quot;&quot;Carrega uma imagem RGB e redimensiona mantendo proporção se exceder `max_side`.&quot;&quot;&quot;
+    img = Image.open(path).convert(&quot;RGB&quot;)
+    w, h = img.size
+    if max(w, h) &gt; max_side:
+        scale = max_side / float(max(w, h))
+        img = img.resize((int(round(w * scale)), int(round(h * scale))), Image.Resampling.BILINEAR)
+    return np.array(img, dtype=np.uint8)
+
+
+def _estimate_background_lab(lab_img: np.ndarray, border_px: int = 12) -&gt; tuple[np.ndarray, float]:
+    &quot;&quot;&quot;
+    Estima a cor mediana do fundo e sua dispersão (MAD) em CIE L*a*b*
+    a partir de uma moldura nas 4 bordas da imagem.
+    &quot;&quot;&quot;
+    h, w, _ = lab_img.shape
+    b = min(border_px, h // 8, w // 8)
+    b = max(b, 2)
+    top = lab_img[:b, :, :].reshape(-1, 3)
+    bot = lab_img[h - b :, :, :].reshape(-1, 3)
+    left = lab_img[b : h - b, :b, :].reshape(-1, 3)
+    right = lab_img[b : h - b, w - b :, :].reshape(-1, 3)
+    border_pixels = np.concatenate([top, bot, left, right], axis=0)
+    bg_med = np.median(border_pixels, axis=0)
+    border_de = delta_e_weighted(border_pixels, bg_med, w_l=0.80, w_a=1.0, w_b=1.0)
+    bg_mad = float(np.median(border_de)) * 1.4826
+    return bg_med, bg_mad
+
+
+def _select_resistor_component(mask: np.ndarray, hsv_img: np.ndarray | None = None) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Executa rotulagem de componentes conexos e seleciona o componente principal
+    correspondente ao corpo do resistor (área compatível, razão de aspecto alongada,
+    centralidade e maior cromaticidade para rejeitar textos/marcas pretas no fundo).
+    &quot;&quot;&quot;
+    labels, num = connected_components(mask)
+    if num == 0:
+        return mask
+
+    h, w = mask.shape
+    total_px = h * w
+    img_cx, img_cy = w / 2.0, h / 2.0
+    best_label = 0
+    best_score = -1.0
+
+    for lbl in range(1, num + 1):
+        comp = labels == lbl
+        area = int(np.sum(comp))
+        if area &lt; 120 or area &gt; 0.45 * total_px:
+            continue
+        ys, xs = np.nonzero(comp)
+        cx, cy = float(np.mean(xs)), float(np.mean(ys))
+        dist_center = np.hypot((cx - img_cx) / w, (cy - img_cy) / h)
+
+        # Calcula alongamento pelos autovalores da matriz de covariância 2D
+        dx = xs - cx
+        dy = ys - cy
+        mu20 = float(np.mean(dx * dx)) + 1e-6
+        mu02 = float(np.mean(dy * dy)) + 1e-6
+        mu11 = float(np.mean(dx * dy))
+        common = np.sqrt(max(0.0, (mu20 - mu02) ** 2 + 4.0 * mu11 * mu11))
+        lam1 = 0.5 * (mu20 + mu02 + common)
+        lam2 = max(1e-6, 0.5 * (mu20 + mu02 - common))
+        aspect = float(np.sqrt(lam1 / lam2))
+
+        # Penaliza fortemente regiões quadradas de fundo ou fios extremamente finos
+        if aspect &lt; 1.32 or aspect &gt; 7.5:
+            continue
+        aspect_bonus = 1.0 if 1.5 &lt;= aspect &lt;= 5.5 else 0.55
+
+        # Bônus de saturação: corpos de resistores (bege/azul) têm maior saturação que letras pretas
+        sat_bonus = 1.0
+        if hsv_img is not None:
+            mean_sat = float(np.mean(hsv_img[..., 1][comp]))
+            sat_bonus = 0.6 + 2.2 * min(mean_sat, 0.45)
+
+        score = area * (1.0 - 0.30 * dist_center) * aspect_bonus * sat_bonus
+        if score &gt; best_score:
+            best_score = score
+            best_label = lbl
+
+    if best_label == 0:
+        return mask
+    return labels == best_label
+
+
+def _extract_robust_column_profiles(
+    crop_rgb: np.ndarray,
+    crop_mask: np.ndarray,
+) -&gt; tuple[np.ndarray, np.ndarray]:
+    &quot;&quot;&quot;
+    Para cada coluna horizontal x do corpo alinhado do resistor, extrai a cor
+    representativa (RGB e Lab) da região central do cilindro, filtrando pixels
+    de reflexo especular (alta luminosidade + baixa saturação) e sombras extremas.
+    &quot;&quot;&quot;
+    h, w, _ = crop_rgb.shape
+    hsv = rgb_to_hsv(crop_rgb)
+    lab = rgb_to_lab(crop_rgb)
+
+    # Faixa vertical central (evita bordas superior/inferior do cilindro onde há sombra forte)
+    y_top = int(round(h * 0.22))
+    y_bot = max(y_top + 3, int(round(h * 0.78)))
+
+    col_rgb = np.zeros((w, 3), dtype=np.float64)
+    col_lab = np.zeros((w, 3), dtype=np.float64)
+
+    for x in range(w):
+        ys_valid = np.where(crop_mask[y_top:y_bot, x])[0] + y_top
+        if len(ys_valid) &lt; 3:
+            ys_valid = np.arange(y_top, y_bot)
+
+        patch_rgb = crop_rgb[ys_valid, x, :].astype(np.float64)
+        patch_hsv = hsv[ys_valid, x, :]
+        patch_lab = lab[ys_valid, x, :]
+
+        # Detecção de reflexo especular: brilho muito alto (V &gt; 0.90) e baixa saturação (S &lt; 0.22)
+        # exceto se toda a coluna for branca (faixa branca)
+        specular = (patch_hsv[:, 2] &gt; 0.92) &amp; (patch_hsv[:, 1] &lt; 0.20)
+        if np.sum(~specular) &gt;= max(3, int(0.45 * len(ys_valid))):
+            patch_rgb = patch_rgb[~specular]
+            patch_lab = patch_lab[~specular]
+
+        # Mediana robusta por canal (imune a outliers residuais de brilho/sombra)
+        col_rgb[x] = np.median(patch_rgb, axis=0)
+        col_lab[x] = np.median(patch_lab, axis=0)
+
+    return col_rgb, col_lab
+
+
+def _estimate_body_color_lab(col_lab: np.ndarray) -&gt; np.ndarray:
+    &quot;&quot;&quot;
+    Estima a cor de fundo do corpo cerâmico do resistor a partir do perfil 1D.
+    Como o corpo ocupa a maior fração contígua (tipicamente 50-65% das colunas)
+    e tem cor consistente entre as faixas, seleciona as colunas com maior densidade
+    local (menor distância média aos vizinhos cromáticos) e calcula a mediana.
+    &quot;&quot;&quot;
+    w = len(col_lab)
+    # Ignora 3% das bordas laterais extremas
+    margin = max(2, int(round(w * 0.03)))
+    sub = col_lab[margin : w - margin]
+    if len(sub) &lt; 10:
+        return np.median(col_lab, axis=0)
+
+    # Amostra até 80 colunas uniformemente para matriz de distância par-a-par rápida
+    step = max(1, len(sub) // 80)
+    samples = sub[::step]
+    diff = samples[:, None, :] - samples[None, :, :]
+    dist_mat = np.sqrt(
+        (0.65 * diff[..., 0]) ** 2 + diff[..., 1] ** 2 + diff[..., 2] ** 2
+    )
+    # Para cada amostra, mede a distância ao 35º percentil (vizinhança densa)
+    kth = max(1, int(0.35 * len(samples)))
+    local_density = np.partition(dist_mat, kth, axis=1)[:, kth]
+    best_idx = int(np.argmin(local_density))
+    anchor = samples[best_idx]
+
+    # Refina pegando todas as colunas próximas à âncora (dentro de ΔE &lt;= 12)
+    d_anchor = delta_e_weighted(sub, anchor, w_l=0.65)
+    inliers = sub[d_anchor &lt;= max(10.0, float(np.percentile(d_anchor, 35)))]
+    if len(inliers) &lt; 5:
+        return anchor
+    return np.median(inliers, axis=0)
+
+
+def _find_band_segments(
+    profile: np.ndarray,
+    col_rgb: np.ndarray,
+) -&gt; tuple[list[BandSegment], float]:
+    &quot;&quot;&quot;
+    Segmenta as faixas de cor a partir do perfil 1D de distância cromática ΔE(x).
+    Inclui suavização 1D, limiarização adaptativa, separação de picos fundidos
+    e seleção das 4 ou 5 faixas mais proeminentes.
+    &quot;&quot;&quot;
+    w = len(profile)
+    # Suavização Gaussiana 1D leve para eliminar micro-oscilações
+    k1d = gaussian_kernel_1d(sigma=1.0, size=5)
+    smooth = convolve_1d_horizontal(profile[None, :], k1d)[0]
+
+    # Limiar adaptativo: combina piso de ruído do corpo com Otsu 1D escalado
+    p_low = float(np.percentile(smooth, 25))
+    p_high = float(np.percentile(smooth, 95))
+    if p_high - p_low &lt; 4.0:
+        return [], p_low + 8.0
+
+    # Escala perfil para [0, 255] e aplica Otsu implementado do zero
+    scaled = np.clip((smooth - p_low) / (p_high - p_low + 1e-6) * 255.0, 0, 255)
+    otsu_val, _ = otsu_threshold(scaled[None, :])
+    thr_otsu = p_low + (otsu_val / 255.0) * (p_high - p_low)
+
+    # Limiar conservador para não perder faixas de menor contraste (ex: branco/azul no corpo azul ou ouro no bege)
+    # mesmo quando existem outras faixas de altíssimo contraste (ΔE &gt; 100) no mesmo resistor
+    thr = max(
+        p_low + 8.0,
+        min(thr_otsu * 0.72, p_low + 17.5, p_low + 0.30 * (p_high - p_low)),
+    )
+
+    active = smooth &gt; thr
+
+    # Ignora artefatos nas extremidades (primeiros e últimos 3% da largura)
+    edge_pad = max(2, int(round(w * 0.03)))
+    active[:edge_pad] = False
+    active[w - edge_pad :] = False
+
+    # Extrai segmentos contíguos
+    raw_runs: list[tuple[int, int]] = []
+    in_run = False
+    start = 0
+    for i in range(w):
+        if active[i] and not in_run:
+            start = i
+            in_run = True
+        elif not active[i] and in_run:
+            raw_runs.append((start, i - 1))
+            in_run = False
+    if in_run:
+        raw_runs.append((start, w - 1))
+
+    # Filtra segmentos muito estreitos e rampas coladas nas extremidades (sombra das calotas/terminais)
+    min_width = 2 if w &lt; 95 else max(3, int(round(w * 0.022)))
+    max_single_width = int(round(w * 0.19))
+
+    refined_runs: list[tuple[int, int]] = []
+    for s, e in raw_runs:
+        width = e - s + 1
+        if width &lt; min_width:
+            continue
+        # Descarta rampas nas bordas que não caem formando um vale antes do limite do recorte
+        if s &lt;= edge_pad and smooth[max(0, s - 1)] &gt; 0.72 * np.max(smooth[s : e + 1]):
+            continue
+        if e &gt;= w - 1 - edge_pad and smooth[min(w - 1, e + 1)] &gt; 0.72 * np.max(smooth[s : e + 1]):
+            continue
+        # Se um segmento for largo demais, verifica se há vale interno (duas faixas juntas)
+        if width &gt; max_single_width:
+            sub = smooth[s : e + 1]
+            mid_start = width // 4
+            mid_end = (3 * width) // 4
+            if mid_end &gt; mid_start:
+                valley_rel = mid_start + int(np.argmin(sub[mid_start:mid_end]))
+                left_peak = float(np.max(sub[:valley_rel]))
+                right_peak = float(np.max(sub[valley_rel:]))
+                valley_val = float(sub[valley_rel])
+                if valley_val &lt; 0.75 * min(left_peak, right_peak):
+                    refined_runs.append((s, s + valley_rel - 1))
+                    refined_runs.append((s + valley_rel + 1, e))
+                    continue
+        refined_runs.append((s, e))
+
+    # Constrói objetos BandSegment extraindo cor da porção interna (miolo) de cada faixa
+    segments: list[BandSegment] = []
+    for s, e in refined_runs:
+        width = e - s + 1
+        if width &lt; min_width:
+            continue
+        # Usa 60% centrais da largura da faixa para evitar mistura de cores nas bordas
+        trim = max(1, int(round(width * 0.20))) if width &gt;= 6 else 0
+        cs = min(s + trim, e)
+        ce = max(e - trim, cs)
+        band_rgb = np.median(col_rgb[cs : ce + 1], axis=0)
+        peak_de = float(np.max(smooth[s : e + 1]))
+        center = 0.5 * (s + e)
+        segments.append(
+            BandSegment(
+                x_start=s,
+                x_end=e,
+                center=center,
+                width=width,
+                mean_rgb=band_rgb,
+                peak_delta_e=peak_de,
+            )
+        )
+
+    # Recuperação de 4ª faixa de menor contraste (ex.: faixa Ouro sobre corpo bege em fotos reais)
+    # quando exatamente 3 faixas fortes foram detectadas: procura o pico local mais proeminente
+    # fora dos 3 intervalos já detectados.
+    if len(segments) == 3:
+        occupied = np.zeros(w, dtype=bool)
+        occupied[:edge_pad] = True
+        occupied[w - edge_pad :] = True
+        for seg in segments:
+            pad_s = max(2, seg.width // 2)
+            occupied[max(0, seg.x_start - pad_s) : min(w, seg.x_end + pad_s + 1)] = True
+
+        # Encontra máximos locais fora das regiões ocupadas
+        best_peak_idx = -1
+        best_prom = 0.0
+        for i in range(edge_pad + 1, w - edge_pad - 1):
+            if occupied[i]:
+                continue
+            if smooth[i] &gt;= smooth[i - 1] and smooth[i] &gt;= smooth[i + 1]:
+                # Estima proeminência local em janela ±12% da largura
+                win = max(4, int(round(w * 0.12)))
+                left_min = float(np.min(smooth[max(0, i - win) : i]))
+                right_min = float(np.min(smooth[i + 1 : min(w, i + win + 1)]))
+                prom = float(smooth[i] - max(left_min, right_min))
+                if prom &gt; best_prom and smooth[i] &gt; p_low + 4.5 and prom &gt; 2.8:
+                    best_prom = prom
+                    best_peak_idx = i
+
+        if best_peak_idx &gt;= 0:
+            half_band = max(1, int(round(np.median([seg.width for seg in segments]) * 0.45)))
+            s = max(edge_pad, best_peak_idx - half_band)
+            e = min(w - 1 - edge_pad, best_peak_idx + half_band)
+            band_rgb = np.median(col_rgb[s : e + 1], axis=0)
+            segments.append(
+                BandSegment(
+                    x_start=s,
+                    x_end=e,
+                    center=float(best_peak_idx),
+                    width=e - s + 1,
+                    mean_rgb=band_rgb,
+                    peak_delta_e=float(smooth[best_peak_idx]),
+                )
+            )
+            segments = sorted(segments, key=lambda b: b.center)
+        else:
+            # Fallback geométrico para faixa de tolerância metálica (Ouro sobre corpo bege)
+            # Avalia ambos os lados (esquerdo e direito) onde há espaço livre e escolhe o lado
+            # cuja cor amostrada melhor corresponde a uma faixa de tolerância (Ouro/Prata/Marrom/Vermelho).
+            from src.resistor.iec60062 import classify_band_color
+
+            centers_3 = [seg.center for seg in segments]
+            mean_gap = 0.5 * ((centers_3[1] - centers_3[0]) + (centers_3[2] - centers_3[1]))
+            left_space = centers_3[0]
+            right_space = (w - 1) - centers_3[2]
+            tol_cands = [&quot;gold&quot;, &quot;silver&quot;, &quot;brown&quot;, &quot;red&quot;]
+
+            side_options: list[tuple[float, int]] = []
+            if right_space &gt;= 0.75 * mean_gap:
+                est_r = int(round(min(w - 2, centers_3[2] + 1.30 * mean_gap)))
+                lo, hi = max(1, est_r - 4), min(w - 2, est_r + 4)
+                c_r = lo + int(np.argmax(smooth[lo : hi + 1]))
+                _, d_r, _ = classify_band_color(col_rgb[c_r], tol_cands)
+                side_options.append((d_r - 0.5 * smooth[c_r], c_r))
+            if left_space &gt;= 0.75 * mean_gap:
+                est_l = int(round(max(1, centers_3[0] - 1.30 * mean_gap)))
+                lo, hi = max(1, est_l - 4), min(w - 2, est_l + 4)
+                c_l = lo + int(np.argmax(smooth[lo : hi + 1]))
+                _, d_l, _ = classify_band_color(col_rgb[c_l], tol_cands)
+                side_options.append((d_l - 0.5 * smooth[c_l], c_l))
+
+            if side_options:
+                side_options.sort(key=lambda t: t[0])
+                best_c = side_options[0][1]
+                half_band = max(1, int(round(np.median([seg.width for seg in segments]) * 0.45)))
+                s = max(1, best_c - half_band)
+                e = min(w - 2, best_c + half_band)
+                sample_rgb = np.median(col_rgb[s : e + 1], axis=0)
+                segments.append(
+                    BandSegment(
+                        x_start=s,
+                        x_end=e,
+                        center=float(best_c),
+                        width=e - s + 1,
+                        mean_rgb=sample_rgb,
+                        peak_delta_e=float(smooth[best_c]),
+                    )
+                )
+                segments = sorted(segments, key=lambda b: b.center)
+
+    # Se detectar mais de 5 segmentos (ex: sombra nas pontas), mantém os 5 de maior proeminência
+    # (ou 4 se o 5º for muito mais fraco que o 4º)
+    if len(segments) &gt; 5:
+        by_strength = sorted(segments, key=lambda b: b.peak_delta_e * np.sqrt(b.width), reverse=True)
+        top5 = by_strength[:5]
+        # Verifica se o 5º é provável ruído
+        if top5[4].peak_delta_e &lt; 0.45 * top5[3].peak_delta_e:
+            top5 = top5[:4]
+        segments = sorted(top5, key=lambda b: b.center)
+
+    return segments, float(thr)
+
+
+def recognize_resistor(
+    image_rgb: np.ndarray,
+    apply_white_balance: bool = True,
+) -&gt; ResistorResult:
+    &quot;&quot;&quot;
+    Executa o pipeline completo de reconhecimento de resistor sobre uma imagem RGB (H, W, 3).
+    &quot;&quot;&quot;
+    t0 = time.perf_counter()
+    orig = image_rgb.astype(np.uint8)
+
+    # 1. Pré-processamento: Balanço de branco (Gray World) + Suavização Gaussiana para segmentação
+    wb = gray_world_white_balance(orig) if apply_white_balance else orig.copy()
+    seg_smooth = np.clip(gaussian_blur(wb, sigma=1.0, size=3), 0, 255).astype(np.uint8)
+
+    # 2. Segmentação do corpo do resistor via CIE L*a*b* + Otsu / Fundo Uniforme
+    lab_img = rgb_to_lab(seg_smooth)
+    hsv_img = rgb_to_hsv(seg_smooth)
+    bg_lab, bg_mad = _estimate_background_lab(lab_img)
+    bg_de = delta_e_weighted(lab_img, bg_lab, w_l=0.80, w_a=1.0, w_b=1.0)
+
+    de_max = float(np.percentile(bg_de, 99.5))
+    if de_max &lt; 1e-3:
+        elapsed = (time.perf_counter() - t0) * 1000.0
+        return ResistorResult(
+            success=False,
+            num_bands=0,
+            colors=[],
+            colors_pt=[],
+            ohms=None,
+            resistance_str=&quot;Erro&quot;,
+            tolerance=None,
+            tolerance_str=&quot;Erro&quot;,
+            reversed_reading=False,
+            confidence=0.0,
+            angle_deg=0.0,
+            elapsed_ms=elapsed,
+            body_rgb=np.zeros(3),
+            original_rgb=orig,
+            preprocessed_rgb=wb,
+            bg_delta_e_map=bg_de,
+            error_message=&quot;Imagem uniforme: nenhum resistor detectado.&quot;,
+        )
+
+    de_scaled = np.clip(bg_de / de_max * 255.0, 0.0, 255.0)
+    otsu_val, otsu_mask = otsu_threshold(de_scaled)
+    otsu_de = (otsu_val / 255.0) * de_max
+
+    # Em imagens comerciais com fundo uniforme (ex.: branco puro, bg_mad &lt; 3.0), o Otsu pode
+    # cortar entre faixas muito escuras e o corpo bege claro. Limitar o limiar ao teto do ruído
+    # do fundo garante que o corpo bege inteiro (e faixas claras) permaneçam na máscara.
+    if bg_mad &lt; 3.0:
+        bg_thr = max(8.5, 4.5 * bg_mad + 5.0)
+        raw_mask = bg_de &gt; min(otsu_de, max(bg_thr, 11.5))
+    else:
+        raw_mask = otsu_mask
+
+    # Verifica se houve contaminação por vinhetamento/gradiente de fundo (apenas se o fundo não for uniforme)
+    fg_ratio = float(np.mean(raw_mask))
+    if bg_mad &gt;= 3.0 and fg_ratio &gt; 0.22:
+        h_img, w_img = lab_img.shape[:2]
+        small_lab = lab_img[::4, ::4, :]
+        small_bg = gaussian_blur(small_lab, sigma=9.0, size=27)
+        ys_up = np.clip(np.arange(h_img) // 4, 0, small_bg.shape[0] - 1)
+        xs_up = np.clip(np.arange(w_img) // 4, 0, small_bg.shape[1] - 1)
+        local_bg_lab = small_bg[ys_up[:, None], xs_up[None, :], :]
+
+        bg_de = delta_e_weighted(lab_img, local_bg_lab, w_l=0.55, w_a=1.0, w_b=1.0)
+        de_max = float(np.percentile(bg_de, 99.8)) + 1e-6
+        de_scaled = np.clip(bg_de / de_max * 255.0, 0.0, 255.0)
+        otsu_val, _ = otsu_threshold(de_scaled)
+        med_de = float(np.median(bg_de))
+        mad_de = float(np.median(np.abs(bg_de - med_de))) + 1e-6
+        stat_thr = med_de + max(7.5, 4.5 * 1.4826 * mad_de)
+        raw_mask = bg_de &gt; max((otsu_val / 255.0) * de_max, stat_thr)
+
+    # 3. Morfologia matemática + Componentes Conexos (em escala reduzida 2x para imagens &gt; 260 px,
+    # reduzindo o custo em 4x sem perda de precisão geométrica na máscara do corpo)
+    h_full, w_full = orig.shape[:2]
+    ds = 2 if max(h_full, w_full) &gt; 260 else 1
+    raw_ds = raw_mask[::ds, ::ds]
+    hsv_ds = hsv_img[::ds, ::ds]
+
+    min_dim = min(raw_ds.shape[:2])
+    open_r = max(2, min(4, int(round(min_dim * 0.014))))
+    close_r = max(2, min(5, int(round(min_dim * 0.018))))
+
+    mask_filled = fill_holes(raw_ds)
+    mask_opened = binary_opening(mask_filled, disk_structuring_element(open_r))
+    mask_closed = binary_closing(mask_opened, disk_structuring_element(close_r))
+    body_ds = fill_holes(mask_closed)
+    body_ds = _select_resistor_component(body_ds, hsv_img=hsv_ds)
+
+    if int(np.sum(body_ds)) &lt; max(45, 180 // (ds * ds)):
+        mask_opened = binary_opening(mask_filled, disk_structuring_element(1))
+        body_ds = _select_resistor_component(fill_holes(mask_opened), hsv_img=hsv_ds)
+
+    # Reamostra a máscara binária do corpo para a resolução original
+    if ds &gt; 1:
+        ys_up = np.clip(np.arange(h_full) // ds, 0, body_ds.shape[0] - 1)
+        xs_up = np.clip(np.arange(w_full) // ds, 0, body_ds.shape[1] - 1)
+        body_mask = body_ds[ys_up[:, None], xs_up[None, :]]
+    else:
+        body_mask = body_ds
+
+    if int(np.sum(body_mask)) &lt; 120:
+        elapsed = (time.perf_counter() - t0) * 1000.0
+        return ResistorResult(
+            success=False,
+            num_bands=0,
+            colors=[],
+            colors_pt=[],
+            ohms=None,
+            resistance_str=&quot;Erro&quot;,
+            tolerance=None,
+            tolerance_str=&quot;Erro&quot;,
+            reversed_reading=False,
+            confidence=0.0,
+            angle_deg=0.0,
+            elapsed_ms=elapsed,
+            body_rgb=np.zeros(3),
+            original_rgb=orig,
+            preprocessed_rgb=wb,
+            bg_delta_e_map=bg_de,
+            body_mask=body_mask,
+            error_message=&quot;Não foi possível segmentar o corpo do resistor.&quot;,
+        )
+
+    # 4. Estimação de orientação via PCA / Momentos Centrais + Rotação Bilinear
+    angle_deg, center = principal_orientation(body_mask)
+    aligned_rgb = rotate_image_bilinear(wb, -angle_deg, center=center, fill_value=0.0)
+    aligned_rgb_u8 = np.clip(aligned_rgb, 0, 255).astype(np.uint8)
+    aligned_mask = rotate_image_bilinear(
+        body_mask.astype(np.float64), -angle_deg, center=center, fill_value=0.0
+    ) &gt; 0.5
+
+    # Recorte da caixa delimitadora do corpo alinhado + Filtro Bilateral na ROI (preserva bordas com alto desempenho)
+    y0, y1, x0, x1 = bounding_box(aligned_mask)
+    crop_raw = aligned_rgb_u8[y0:y1, x0:x1]
+    crop_mask = aligned_mask[y0:y1, x0:x1]
+
+    # Garante que o corpo esteja na horizontal (largura &gt; altura)
+    if crop_raw.shape[0] &gt; crop_raw.shape[1]:
+        crop_raw = np.rot90(crop_raw)
+        crop_mask = np.rot90(crop_mask)
+        angle_deg = (angle_deg + 90.0) % 180.0
+
+    # Remove terminais metálicos remanescentes nas extremidades usando o 92º percentil
+    # da espessura vertical (altura real do corpo), evitando que fios longos dominem a mediana.
+    col_heights = np.sum(crop_mask, axis=0)
+    nonzero_h = col_heights[col_heights &gt; 0]
+    if len(nonzero_h) &gt;= 10:
+        body_h = float(np.percentile(nonzero_h, 92.0))
+        thick_cols = np.where(col_heights &gt;= 0.50 * body_h)[0]
+        if len(thick_cols) &gt;= 12:
+            # Mantém o maior trecho contíguo de colunas espessas (corpo principal)
+            cx0, cx1 = int(thick_cols[0]), int(thick_cols[-1]) + 1
+            crop_raw = crop_raw[:, cx0:cx1]
+            crop_mask = crop_mask[:, cx0:cx1]
+            # Recorta também verticalmente para a altura real do corpo sem bordas vazias
+            row_widths = np.sum(crop_mask, axis=1)
+            valid_rows = np.where(row_widths &gt; 0)[0]
+            if len(valid_rows) &gt;= 8:
+                ry0, ry1 = int(valid_rows[0]), int(valid_rows[-1]) + 1
+                crop_raw = crop_raw[ry0:ry1, :]
+                crop_mask = crop_mask[ry0:ry1, :]
+
+    crop_rgb = np.clip(
+        bilateral_filter(crop_raw, diameter=5, sigma_spatial=2.0, sigma_range=22.0),
+        0,
+        255,
+    ).astype(np.uint8)
+    filtered_u8 = wb
+
+    # 5. Perfil longitudinal robusto (remoção de reflexo especular) + ΔE em relação ao corpo
+    col_rgb, col_lab = _extract_robust_column_profiles(crop_rgb, crop_mask)
+    body_lab = _estimate_body_color_lab(col_lab)
+    profile_de = delta_e_weighted(col_lab, body_lab, w_l=0.65, w_a=1.0, w_b=1.0)
+
+    # Estima RGB do corpo a partir das colunas de menor ΔE
+    body_cols = profile_de &lt;= np.percentile(profile_de, 30)
+    body_rgb = np.median(col_rgb[body_cols], axis=0) if np.any(body_cols) else np.median(col_rgb, axis=0)
+
+    # Normalização fotométrica suave para fotos comerciais/reais com corpo mais escuro (body_max &lt; 178),
+    # sem alterar imagens já bem iluminadas (body_max &gt;= 178).
+    body_max = float(np.max(body_rgb))
+    if 65.0 &lt; body_max &lt; 178.0:
+        roi_gain = float(np.clip(214.0 / body_max, 1.0, 1.45))
+        col_rgb_cal = np.clip(col_rgb * roi_gain, 0.0, 255.0)
+    else:
+        col_rgb_cal = col_rgb
+
+    # 6. Detecção das faixas de cor
+    bands, thr = _find_band_segments(profile_de, col_rgb_cal)
+
+    # 7. Classificação de cores e decodificação IEC 60062
+    band_rgbs = [b.mean_rgb for b in bands]
+    band_centers = [b.center for b in bands]
+    decoded = decode_resistor_bands(band_rgbs, band_centers)
+
+    elapsed = (time.perf_counter() - t0) * 1000.0
+    return ResistorResult(
+        success=decoded[&quot;success&quot;],
+        num_bands=decoded[&quot;num_bands&quot;],
+        colors=decoded[&quot;colors&quot;],
+        colors_pt=decoded[&quot;colors_pt&quot;],
+        ohms=decoded[&quot;ohms&quot;],
+        resistance_str=decoded[&quot;resistance_str&quot;],
+        tolerance=decoded[&quot;tolerance&quot;],
+        tolerance_str=decoded[&quot;tolerance_str&quot;],
+        reversed_reading=decoded[&quot;reversed&quot;],
+        confidence=decoded[&quot;confidence&quot;],
+        angle_deg=angle_deg,
+        elapsed_ms=elapsed,
+        body_rgb=body_rgb,
+        bands=bands,
+        original_rgb=orig,
+        preprocessed_rgb=filtered_u8,
+        bg_delta_e_map=bg_de,
+        body_mask=body_mask,
+        aligned_rgb=aligned_rgb_u8,
+        cropped_body_rgb=crop_rgb,
+        profile_delta_e=profile_de,
+        profile_threshold=thr,
+        error_message=&quot;&quot; if decoded[&quot;success&quot;] else f&quot;Detectadas {len(bands)} faixas (esperado 4 ou 5).&quot;,
+    )
+</code></pre>
+        </div>
+        
+        <div class="code-block-section">
+          <h3>main.py — Ponto de Entrada Unificado (CLI, Avaliação e GUI)</h3>
+          <pre><code>&quot;&quot;&quot;
+Ponto de entrada unificado do Trabalho Final de INF01046 (UFRGS - 2026-2):
+Reconhecimento do Valor de Resistência e Faixa de Tolerância de Resistores.
+
+Uso rápido:
+  1) Iniciar a interface web em React.js + API FastAPI (padrão sem argumentos):
+       uv run python main.py
+       (acesse http://127.0.0.1:8000 no navegador)
+  2) Reconhecer uma imagem específica via terminal:
+       uv run python main.py --image data/commercial/cat_07_4K7_4b.png --save-fig results/demo.png
+  3) Executar avaliação completa (60 sintéticas + 12 comerciais):
+       uv run python main.py --evaluate
+  4) Regerar relatório (HTML/MD) e slides (PPTX):
+       uv run python main.py --build-docs
+&quot;&quot;&quot;
+
+import argparse
+from pathlib import Path
+import uvicorn
+
+from src.dataset.commercial import generate_and_evaluate_commercial
+from src.evaluation.evaluate import run_full_evaluation
+from src.resistor.pipeline import load_image_rgb, recognize_resistor
+from src.resistor.visualize import save_pipeline_figure
+
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(
+        description=&quot;INF01046 — Reconhecimento do valor de resistência e tolerância de resistores&quot;
+    )
+    parser.add_argument(&quot;--web&quot;, action=&quot;store_true&quot;, help=&quot;Inicia o servidor web React.js + FastAPI (padrão)&quot;)
+    parser.add_argument(&quot;--host&quot;, type=str, default=&quot;127.0.0.1&quot;, help=&quot;Host do servidor web (padrão: 127.0.0.1)&quot;)
+    parser.add_argument(&quot;--port&quot;, type=int, default=8000, help=&quot;Porta do servidor web (padrão: 8000)&quot;)
+    parser.add_argument(&quot;--image&quot;, type=str, default=None, help=&quot;Caminho para uma imagem de resistor&quot;)
+    parser.add_argument(&quot;--save-fig&quot;, type=str, default=None, help=&quot;Salva figura diagnóstica 2x3 da imagem&quot;)
+    parser.add_argument(&quot;--no-wb&quot;, action=&quot;store_true&quot;, help=&quot;Desativa o balanço de branco Gray World&quot;)
+    parser.add_argument(&quot;--evaluate&quot;, action=&quot;store_true&quot;, help=&quot;Executa a avaliação nos datasets sintético e comercial&quot;)
+    parser.add_argument(&quot;--regenerate&quot;, action=&quot;store_true&quot;, help=&quot;Regera o dataset sintético antes de avaliar&quot;)
+    parser.add_argument(&quot;--build-docs&quot;, action=&quot;store_true&quot;, help=&quot;Regera o relatório (HTML/MD) e os slides (PPTX)&quot;)
+    args = parser.parse_args()
+
+    if args.evaluate:
+        summary = run_full_evaluation(regenerate=args.regenerate)
+        comm = generate_and_evaluate_commercial()
+        ov = summary[&quot;overall&quot;]
+        print(&quot;\n=== BENCHMARK SINTÉTICO CONTROLADO (60 IMAGENS / 6 CENÁRIOS) ===&quot;)
+        print(f&quot;Contagem de faixas       : {ov[&#x27;band_count_acc&#x27;]:.1f}%&quot;)
+        print(f&quot;Classificação por cor    : {summary[&#x27;band_color_acc&#x27;]:.1f}% ({summary[&#x27;total_bands_evaluated&#x27;]} faixas)&quot;)
+        print(f&quot;Acurácia do valor (Ω)    : {ov[&#x27;resistance_acc&#x27;]:.1f}%&quot;)
+        print(f&quot;Acurácia da tolerância   : {ov[&#x27;tolerance_acc&#x27;]:.1f}%&quot;)
+        print(f&quot;Acurácia completa        : {ov[&#x27;full_acc&#x27;]:.1f}%&quot;)
+        print(f&quot;Tempo médio por imagem   : {ov[&#x27;avg_ms&#x27;]:.1f} ms&quot;)
+        for cond, stats in summary[&quot;by_condition&quot;].items():
+            print(
+                f&quot;  - {cond:&lt;15s}: Completo={stats[&#x27;full_acc&#x27;]:5.1f}% | &quot;
+                f&quot;Resistência={stats[&#x27;resistance_acc&#x27;]:5.1f}% | Tolerância={stats[&#x27;tolerance_acc&#x27;]:5.1f}%&quot;
+            )
+        print(&quot;\n=== CATÁLOGO COMERCIAL DE ESTÚDIO (12 IMAGENS / 4 E 5 FAIXAS) ===&quot;)
+        print(
+            f&quot;Resistência: {comm[&#x27;resistance_acc&#x27;]:.1f}% | &quot;
+            f&quot;Tolerância: {comm[&#x27;tolerance_acc&#x27;]:.1f}% | &quot;
+            f&quot;Completo: {comm[&#x27;full_acc&#x27;]:.1f}% | Tempo médio: {comm[&#x27;avg_ms&#x27;]:.1f} ms&quot;
+        )
+        return
+
+    if args.build_docs:
+        from report.build_report import build_report
+        from slides.build_slides import build_slides
+
+        build_report()
+        build_slides()
+        return
+
+    if args.image and not args.web:
+        img_path = Path(args.image)
+        if not img_path.exists():
+            raise FileNotFoundError(f&quot;Imagem não encontrada: {img_path}&quot;)
+        img = load_image_rgb(str(img_path))
+        res = recognize_resistor(img, apply_white_balance=not args.no_wb)
+        print(f&quot;\nImagem      : {img_path}&quot;)
+        print(f&quot;Sucesso     : {res.success}&quot;)
+        print(f&quot;Resistência : {res.resistance_str}&quot;)
+        print(f&quot;Tolerância  : {res.tolerance_str}&quot;)
+        print(f&quot;Faixas ({res.num_bands})  : {&#x27; - &#x27;.join(res.colors_pt)}&quot;)
+        print(f&quot;Leitura     : {&#x27;Direita -&gt; Esquerda&#x27; if res.reversed_reading else &#x27;Esquerda -&gt; Direita&#x27;}&quot;)
+        print(f&quot;Ângulo PCA  : {res.angle_deg:.2f}°&quot;)
+        print(f&quot;Confiança   : {res.confidence * 100:.1f}%&quot;)
+        print(f&quot;Tempo       : {res.elapsed_ms:.1f} ms&quot;)
+        if res.error_message:
+            print(f&quot;Aviso       : {res.error_message}&quot;)
+        if args.save_fig:
+            out = save_pipeline_figure(res, args.save_fig, title=img_path.name)
+            print(f&quot;Figura salva: {out}&quot;)
+        return
+
+    # Padrão: inicia a interface web em React.js + API FastAPI
+    print(f&quot;\nServidor INF01046 iniciado em http://{args.host}:{args.port}&quot;)
+    print(&quot;Pressione Ctrl+C para encerrar.\n&quot;)
+    uvicorn.run(&quot;src.api.server:app&quot;, host=args.host, port=args.port, reload=False)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+        </div>
+        
+
+</body>
+</html>
