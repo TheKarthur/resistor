@@ -32,11 +32,11 @@
 
 ## 3. Como Executar na Apresentação Oral
 ```bash
-# Interface gráfica interativa (recomendado para demonstração ao vivo)
-uv run python main.py --gui
+# Interface web interativa em React.js (http://127.0.0.1:8000)
+uv run python main.py
 
 # Reconhecimento via linha de comando com figura passo a passo
-uv run python main.py --image data/synthetic/res_01_clean_4b.png --save-fig results/demo.png
+uv run python main.py --image data/commercial/3.9k_5pct.jpg --save-fig results/demo.png
 
 # Reexecução completa do benchmark experimental
 uv run python main.py --evaluate

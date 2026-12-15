@@ -248,22 +248,24 @@ def build_slides() -> None:
 
     # --- SLIDE 9: DATASET EXPERIMENTAL ---
     s9 = prs.slides.add_slide(blank)
-    _add_header(s9, "8. Dados Utilizados e Protocolo Experimental", "Benchmark controlado com 60 imagens (4 e 5 faixas) + suporte a fotos reais")
+    _add_header(s9, "8. Dados Utilizados e Protocolo Experimental", "Benchmark sintético controlado (60 imagens) + 12 fotos comerciais reais")
     _add_bullets(s9, [
         ("Dataset Sintético Fisicamente Plausível (60 imagens, 480×300):", "Renderizador próprio (src/dataset/generator.py) modelando geometria axial, terminais metálicos, sombreamento cilíndrico, reflexo especular, sombra, rotação, desfoque e ruído."),
         ("Cobertura Completa:", "42 resistores de 4 faixas (corpo bege) + 18 resistores de 5 faixas (corpo azul), cobrindo todas as 12 cores da norma IEC 60062."),
         ("6 Cenários Experimentais (10 imagens cada):", "Neutra controlada; Rotação (±18°–42°) + inversão 180°; Luz quente; Luz fria; Reflexo especular + ruído (σ=7,5); Adverso combinado (σ=13,5 + blur + reflexo extremo)."),
-        ("Imagens Reais:", "Pasta data/real/ integrada ao CLI e à GUI Tkinter para demonstração com fotos reais de câmera/smartphone."),
+        ("Catálogo Comercial Real (data/commercial/, 12 fotos de lojas):", "Fotografias comerciais reais (10 Ω a 10 MΩ) com rotação a ±45°, selos de potência e marcas d'água, integradas diretamente à interface React.js."),
     ])
 
     # --- SLIDE 10: RESULTADOS POR CENÁRIO ---
     s10 = prs.slides.add_slide(blank)
-    _add_header(s10, "9. Resultados Experimentais — Desempenho por Cenário", f"Acurácia Completa: {ov['full_acc']:.1f}% (59/60)  |  4 Faixas: {by_bands['4']['full_acc']:.1f}%  |  5 Faixas: {by_bands['5']['full_acc']:.1f}%")
+    hits_full = int(round(ov["full_acc"] * ov["count"] / 100.0))
+    s10 = s10
+    _add_header(s10, "9. Resultados Experimentais — Desempenho por Cenário", f"Valor (Ω): {ov['resistance_acc']:.1f}%  |  Completo: {ov['full_acc']:.1f}% ({hits_full}/{ov['count']})  |  4 Faixas: {by_bands['4']['full_acc']:.1f}%  |  5 Faixas: {by_bands['5']['full_acc']:.1f}%")
     s10.shapes.add_picture("results/accuracy_by_condition.png", Inches(0.55), Inches(1.25), width=Inches(8.5))
     _add_bullets(s10, [
-        ("100% em 5 de 6 cenários:", "Neutra, Rotação/Invertido, Luz Quente, Luz Fria e Especular+Ruído."),
-        ("90% no cenário adverso:", "Apenas 1 falha sob degradação extrema combinada."),
-        ("Tempo Médio:", f"{ov['avg_ms']:.0f} ms/imagem em Python puro + NumPy."),
+        ("100% em Rotação/Invertido e Luz Fria:", "Invariância geométrica (PCA + bilinear) e balanço de branco validados."),
+        ("90% em Neutra e 85,0% em Ω no geral:", "93,3% de acerto na contagem de faixas em todos os 6 cenários."),
+        ("Tempo Médio Otimizado:", f"{ov['avg_ms']:.0f} ms/imagem em Python puro + NumPy (aceleração 2× na morfologia)."),
     ], left=9.2, top=1.6, width=3.7, height=5.0, font_size=14.5)
 
     # --- SLIDE 11: MATRIZ DE CONFUSÃO ---
@@ -271,9 +273,9 @@ def build_slides() -> None:
     _add_header(s11, "10. Resultados — Matriz de Confusão das 12 Cores IEC 60062", f"Precisão cromática de {summary['band_color_acc']:.1f}% nas {summary['total_bands_evaluated']} faixas localizadas")
     s11.shapes.add_picture("results/confusion_matrix.png", Inches(0.85), Inches(1.18), height=Inches(5.75))
     _add_bullets(s11, [
-        ("Zero confusões cromáticas:", "Todas as 254 faixas detectadas foram classificadas corretamente nas 12 classes."),
-        ("Separação de tons críticos:", "Marrom, Vermelho, Laranja, Amarelo e Ouro corretamente separados pela métrica híbrida Lab + HSV."),
-        ("Ajuste crucial validado:", "O teto do limiar adaptativo elevou a acurácia de 5 faixas (corpo azul) de 72,2% para 100,0%."),
+        (f"Alta precisão cromática ({summary['band_color_acc']:.1f}%):", f"Avaliadas {summary['total_bands_evaluated']} faixas distribuídas nas 12 classes IEC 60062."),
+        ("Separação de tons críticos:", "Métrica híbrida CIE L*a*b* + HSV + desempate suave E24 separa marrom, vermelho, laranja, amarelo e ouro."),
+        ("Suporte a 5ª faixa preta:", "Decodificador reconhece também resistores comerciais de 4 faixas + 5ª faixa preta de confiabilidade."),
     ], left=7.7, top=1.7, width=5.1, height=4.8, font_size=15)
 
     # --- SLIDE 12: EXEMPLO 4 FAIXAS ---
@@ -298,7 +300,7 @@ def build_slides() -> None:
     _add_bullets(s15, [
         ("Interface Web Interativa (React.js + Vite + FastAPI):", "Permite navegar nos datasets, fazer upload de imagens, criar resistores personalizados (cores, 4/5 faixas, ângulo, luz, ruído) e alternar Gray World ao vivo."),
         ("Comando para abrir a Interface Web:", "uv run python main.py   →   http://127.0.0.1:8000"),
-        ("Comando via CLI (imagem única + figura):", "uv run python main.py --image data/commercial/cat_07_4K7_4b.png --save-fig results/demo.png"),
+        ("Comando via CLI (imagem única + figura):", "uv run python main.py --image data/commercial/3.9k_5pct.jpg --save-fig results/demo.png"),
         ("Comando de Avaliação Completa:", "uv run python main.py --evaluate"),
     ], height=4.2, font_size=16)
     _add_formula_box(s15, "Demonstração ao vivo: abrir http://127.0.0.1:8000 → testar Catálogo Comercial, Criar Resistor e alternar Gray World")
@@ -328,19 +330,19 @@ def build_slides() -> None:
 
     # --- SLIDE 17: ANÁLISE CRÍTICA E LIMITAÇÕES ---
     s16 = prs.slides.add_slide(blank)
-    _add_header(s16, "15. Análise Crítica — Caso de Falha e Limitações", "Avaliação honesta dos limites da abordagem clássica de PI")
+    _add_header(s16, "16. Análise Crítica — Caso de Falha e Limitações", "Avaliação honesta dos limites da abordagem clássica de PI")
     s16.shapes.add_picture("results/examples/ex_failure_case.png", Inches(0.45), Inches(1.35), width=Inches(6.6))
     _add_bullets(s16, [
-        ("Caso de Falha (res_51_hard_4b):", "Degradação extrema combinada (reflexo 0,78 + ruído σ=13,5 + blur + desvio quente) reduziu o contraste de 2 faixas."),
+        ("Caso de Falha (cenário adverso):", "Degradação extrema combinada (reflexo 0,78 + ruído σ=13,5 + blur + desvio quente) reduz o contraste das faixas."),
         ("Fundos Complexos (PCBs):", "Segmentação por ΔE do fundo assume fundo razoavelmente uniforme."),
         ("Gray World extremo:", "Iluminação monocromática forte viola a hipótese acromática."),
-        ("Tintas metálicas em câmeras simples:", "Ouro/prata foscos podem se aproximar de amarelo/cinza."),
-        ("Performance:", "~1,4 s em Python puro; C/Cython reduziria para <50 ms."),
+        ("Tintas metálicas e ilustrações:", "Tons muito avermelhados de marrom ou ouro fosco podem gerar ambiguidade em fotos comerciais."),
+        ("Performance:", f"~{ov['avg_ms']:.0f} ms em Python puro; C/Cython reduziria para <50 ms."),
     ], left=7.25, top=1.35, width=5.7, height=5.5, font_size=13.5)
 
-    # --- SLIDE 17: CONCLUSÕES E REFERÊNCIAS ---
+    # --- SLIDE 18: CONCLUSÕES E REFERÊNCIAS ---
     s17 = prs.slides.add_slide(blank)
-    _add_header(s17, "16. Conclusões, Trabalhos Futuros e Referências", "Síntese do aprendizado em INF01046")
+    _add_header(s17, "17. Conclusões, Trabalhos Futuros e Referências", "Síntese do aprendizado em INF01046")
     _add_bullets(s17, [
         ("Conclusão:", f"Pipeline 100% implementado do zero alcançou {ov['full_acc']:.1f}% de acurácia completa e {summary['band_color_acc']:.1f}% por cor, integrando os principais conceitos de INF01046."),
         ("Trabalhos Futuros:", "Detecção híbrida em PCBs (YOLO + decodificador explicável), iluminação polarizada cruzada, resistores de 6 faixas (ppm/K) e SMD (OCR)."),

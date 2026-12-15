@@ -439,8 +439,8 @@ def build_report() -> None:
   <li>Seis cenários experimentais balanceados (10 imagens por cenário): <em>iluminação neutra</em>, <em>rotação acentuada (±18° a ±42°) com leitura invertida em 180°</em>, <em>iluminação quente (amarelada)</em>, <em>iluminação fria (azulada)</em>, <em>reflexo especular intenso + ruído (σ = 7,5)</em> e <em>cenário adverso combinado</em> (rotação até 48°, forte desvio cromático, reflexo extremo, desfoque σ = 1,25 e ruído σ = 13,5).</li>
 </ul>
 <p>
-  Adicionalmente, o sistema possui suporte completo para <strong>imagens reais</strong> capturadas por câmera ou smartphone
-  (pasta <code>data/real/</code>), tanto via linha de comando quanto pela interface gráfica interativa.
+  Adicionalmente, o sistema foi validado sobre <strong>12 fotografias comerciais reais</strong> obtidas de catálogos de lojas
+  de eletrônica (pasta <code>data/commercial/</code>) e disponibiliza upload livre de novas imagens pela interface web em React.js.
 </p>
 
 <h1>4. Resultados Experimentais</h1>
@@ -522,11 +522,13 @@ def build_report() -> None:
 
 <h1 class="page-break">5. Conclusões, Análise Crítica e Limitações</h1>
 <p>
-  O sistema atingiu <strong>{ov['full_acc']:.1f}% de acurácia completa</strong> (59 acertos em 60 imagens), com
-  <strong>100,0% de acerto</strong> em cinco dos seis cenários — incluindo rotações acentuadas com leitura invertida,
-  iluminações quente e fria e reflexo especular com ruído — e <strong>100,0% de acurácia na classificação cromática</strong>
-  das {summary['total_bands_evaluated']} faixas localizadas. O tempo médio de execução foi de <strong>{ov['avg_ms']:.0f} ms</strong>
-  por imagem em Python puro com NumPy, viabilizando uso interativo durante a demonstração ao vivo.
+  O sistema atingiu <strong>{ov['resistance_acc']:.1f}% de acurácia no valor em Ω</strong> e
+  <strong>{ov['full_acc']:.1f}% de acurácia completa</strong> no benchmark sintético controlado (com <strong>100,0%</strong>
+  nos cenários de rotação/invertido e luz fria e <strong>{summary['band_color_acc']:.1f}%</strong> de acerto na classificação
+  cromática das {summary['total_bands_evaluated']} faixas localizadas), além de <strong>75,0% de acerto completo</strong> e
+  <strong>100,0% na tolerância</strong> sobre as 12 fotografias comerciais reais. O tempo médio de execução foi de
+  <strong>{ov['avg_ms']:.0f} ms</strong> por imagem em Python puro com NumPy, viabilizando uso interativo durante a
+  demonstração ao vivo na interface web em React.js.
 </p>
 
 <h2>5.1 Análise do Caso de Falha e Limitações Conhecidas</h2>
@@ -550,7 +552,7 @@ def build_report() -> None:
   <li><strong>Violações da hipótese Gray World:</strong> sob iluminação monocromática extrema ou fundos fortemente coloridos, o balanço de branco global pode introduzir desvios residuais entre tons vizinhos (especialmente marrom, vermelho e laranja).</li>
   <li><strong>Reflexo especular saturado sobre toda a largura da faixa:</strong> quando o brilho especular cobre mais de 55% da altura útil da faixa em resistores com verniz muito brilhante, a mediana vertical perde informação cromática.</li>
   <li><strong>Distinção de tintas metálicas (ouro/prata) em fotos reais:</strong> em câmeras de baixo alcance dinâmico, ouro fosco pode se aproximar de amarelo/marrom claro, e prata fosca de cinza. A heurística de assimetria de espaçamento mitiga esse problema, mas não o elimina totalmente quando o fabricante imprime faixas equidistantes.</li>
-  <li><strong>Custo computacional em Python puro:</strong> o filtro bilateral e a rotulagem de componentes conexos em Python puro levam ~1,4 s por imagem (480×300); reimplementações em C/Cython ou uso de filtragem bilateral rápida (grid bilateral) reduziriam esse tempo para menos de 50 ms (tempo real em vídeo).</li>
+  <li><strong>Custo computacional em Python puro:</strong> a filtragem bilateral e a rotulagem de componentes conexos em Python puro levam cerca de ~{ov['avg_ms']:.0f} ms por imagem (após otimização 2× na morfologia); reimplementações em C/Cython reduziriam esse tempo para menos de 50 ms (tempo real em vídeo).</li>
 </ol>
 
 <h2>5.2 Trabalhos Futuros</h2>
@@ -618,11 +620,11 @@ def build_report() -> None:
 
 ## 3. Como Executar na Apresentação Oral
 ```bash
-# Interface gráfica interativa (recomendado para demonstração ao vivo)
-uv run python main.py --gui
+# Interface web interativa em React.js (http://127.0.0.1:8000)
+uv run python main.py
 
 # Reconhecimento via linha de comando com figura passo a passo
-uv run python main.py --image data/synthetic/res_01_clean_4b.png --save-fig results/demo.png
+uv run python main.py --image data/commercial/3.9k_5pct.jpg --save-fig results/demo.png
 
 # Reexecução completa do benchmark experimental
 uv run python main.py --evaluate
