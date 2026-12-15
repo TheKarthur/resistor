@@ -679,10 +679,10 @@ def build_slides() -> None:
         "Referências Bibliográficas Citadas",
         [
             "• Buchsbaum, G. (1980). A spatial processor model for object colour perception. J. Franklin Inst., 310(1), 1–26.",
-            "• CIE (1976). Colorimetry — Part 4: CIE 1976 L*a*b* Colour Space. ISO/CIE 11664-4.",
+            "• ISO/CIE (2019). Colorimetry — Part 4: CIE 1976 L*a*b* Colour Space. ISO/CIE 11664-4:2019.",
             "• Gonzalez, R. C., & Woods, R. E. (2018). Digital Image Processing (4th ed.). Pearson Education.",
             "• Hu, M. K. (1962). Visual pattern recognition by moment invariants. IRE Trans. Information Theory, 8(2), 179–187.",
-            "• IEC 60062:2016. Marking codes for resistors and capacitors (6th ed.)  |  IEC 60063 (E-series).",
+            "• IEC 60062:2016. Marking codes for resistors and capacitors (6th ed.)  |  IEC 60063:2015 (E-series).",
             "• Otsu, N. (1979). A Threshold Selection Method from Gray-Level Histograms. IEEE Trans. SMC, 9(1), 62–66.",
             "• Serra, J. (1982). Image Analysis and Mathematical Morphology. Academic Press.",
             "• Shafer, S. A. (1985). Using color to separate reflection components. Color Research & Application, 10(4), 210–218.",
